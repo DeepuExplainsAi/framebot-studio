@@ -23,6 +23,8 @@ jobs:
         run: |
           V=$(grep -oP 'WASM_BINDGEN: &str = "\K[^"]+' xtask/src/main.rs)
           cargo install wasm-bindgen-cli --version "$V" --locked
+      - name: binaryen
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq binaryen
       - name: Build
         run: CRAFT_FONTS_DIR="$PWD/craft-fonts" cargo xtask web
       - uses: actions/upload-artifact@v4
