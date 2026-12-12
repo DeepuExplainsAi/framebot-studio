@@ -37,12 +37,12 @@ impl DemoScene {
     pub const ALL: [DemoScene; 6] = [DemoScene::OceanSunset, DemoScene::Aurora, DemoScene::CityNight, DemoScene::Dunes, DemoScene::Forest, DemoScene::Plasma];
     pub fn file_name(self) -> &'static str {
         match self {
-            DemoScene::Aurora => "Northern_Lights.mp4",
-            DemoScene::OceanSunset => "Harbor_Sunset.mp4",
-            DemoScene::CityNight => "Night_Drive.mp4",
-            DemoScene::Dunes => "Dune_Run.mp4",
-            DemoScene::Plasma => "Neon_Pulse.mov",
-            DemoScene::Forest => "Forest_Mist.mp4",
+            DemoScene::Aurora => "Spectrum_Sweep.mp4",
+            DemoScene::OceanSunset => "Orange_Waves.mp4",
+            DemoScene::CityNight => "Grid_Pulse.mp4",
+            DemoScene::Dunes => "Ripple_Field.mp4",
+            DemoScene::Plasma => "Ember_Flow.mov",
+            DemoScene::Forest => "Prism_Rings.mp4",
         }
     }
 }
@@ -240,12 +240,12 @@ fn audio_sample(g: &Generator, t: f64, n: i64, sample_rate: u32, frame_rate: Fra
 fn demo_audio(scene: DemoScene, t: f64) -> (f32, f32) {
     // A slow pad: chord tones with gentle detune + scene texture.
     let chord: &[f32] = match scene {
-        DemoScene::OceanSunset => &[220.0, 277.18, 329.63, 440.0],
-        DemoScene::Aurora => &[196.0, 246.94, 293.66, 369.99],
-        DemoScene::CityNight => &[110.0, 164.81, 207.65, 246.94],
-        DemoScene::Dunes => &[146.83, 220.0, 261.63, 329.63],
-        DemoScene::Plasma => &[130.81, 196.0, 261.63, 311.13],
-        DemoScene::Forest => &[174.61, 220.0, 261.63, 349.23],
+        DemoScene::OceanSunset => &[261.63, 329.63, 392.0, 523.25],
+        DemoScene::Aurora => &[233.08, 293.66, 349.23, 466.16],
+        DemoScene::CityNight => &[98.0, 146.83, 196.0, 293.66],
+        DemoScene::Dunes => &[174.61, 261.63, 311.13, 392.0],
+        DemoScene::Plasma => &[123.47, 185.0, 246.94, 369.99],
+        DemoScene::Forest => &[196.0, 246.94, 293.66, 392.0],
     };
     let env = 0.6 + 0.4 * osc(1.0 / 8.0, t);
     let mut l = 0.0;
@@ -256,7 +256,7 @@ fn demo_audio(scene: DemoScene, t: f64) -> (f32, f32) {
         l += osc(f * 1.002, t) * trem;
         r += osc(f * 0.998, t) * trem;
     }
-    // scene texture (surf, rustle, city hum): soft noise well below the pad
+    // scene texture (soft air and hum): soft noise well below the pad
     let noise = soft_noise(t, 600.0)
         * match scene {
             DemoScene::OceanSunset => 0.08 * (0.5 + 0.5 * osc(1.0 / 6.0, t)).powi(2),
@@ -440,142 +440,69 @@ fn leader(px: &mut [u8], w: usize, h: usize, t: f32, _frame: i64, _rate: FrameRa
 }
 
 fn demo_pixel(scene: DemoScene, u: f32, v: f32, aspect: f32, t: f32) -> [f32; 3] {
+    let (x, y) = ((u - 0.5) * aspect, v - 0.5);
     match scene {
+        // Orange Waves: layered sine bands drifting over a warm gradient.
         DemoScene::OceanSunset => {
-            let horizon = 0.58;
-            let sun = [0.5 + 0.02 * (t * 0.05).sin(), 0.42 + t * 0.006];
-            if v < horizon {
-                let k = v / horizon;
-                let mut c = lerp3([0.16, 0.10, 0.32], [0.98, 0.52, 0.28], k.powf(1.6));
-                c = lerp3(c, [1.0, 0.82, 0.55], smoothstep(0.75, 1.0, k) * 0.6);
-                let dx = (u - sun[0]) * aspect;
-                let dy = v - sun[1];
-                let d = (dx * dx + dy * dy).sqrt();
-                let glow = (-d * 9.0).exp();
-                c = lerp3(c, [1.0, 0.93, 0.75], glow * 0.8);
-                if d < 0.055 {
-                    c = [1.0, 0.95, 0.82];
-                }
-                // wispy clouds
-                let cl = fbm(u * 4.0 + t * 0.02, v * 14.0, 4);
-                let cm = smoothstep(0.15, 0.45, cl) * smoothstep(0.1, 0.45, v) * (1.0 - smoothstep(0.45, 0.55, v));
-                lerp3(c, [0.55, 0.28, 0.35], cm * 0.55)
-            } else {
-                let k = (v - horizon) / (1.0 - horizon);
-                let mut c = lerp3([0.35, 0.18, 0.28], [0.03, 0.05, 0.12], k.powf(0.7));
-                let wave = fbm(u * 18.0 * (1.0 - k * 0.6) + t * 0.3, (v - horizon) * 90.0 / (0.3 + k) - t * 1.4, 3);
-                let dx = (u - sun[0]) * aspect;
-                let path = (-dx * dx * 160.0 / (0.2 + k * 2.0)).exp();
-                let sparkle = smoothstep(0.05, 0.4, wave) * path;
-                c = lerp3(c, [1.0, 0.78, 0.5], sparkle * (1.0 - k * 0.5));
-                lerp3(c, [0.9, 0.5, 0.35], path * 0.25 * (1.0 - k))
-            }
-        }
-        DemoScene::Aurora => {
-            let mut c = lerp3([0.01, 0.02, 0.08], [0.02, 0.1, 0.18], v);
-            // stars
-            let sx = (u * 900.0).floor();
-            let sy = (v * 500.0).floor();
-            let st = hash((sx as i64) * 7919 + sy as i64 * 104_729);
-            if st > 0.994 && v < 0.7 {
-                let tw = 0.6 + 0.4 * (t * 3.0 + st * 100.0).sin();
-                c = lerp3(c, [0.9, 0.95, 1.0], tw);
-            }
-            // aurora curtains
-            for (i, col) in [[0.2, 1.0, 0.55], [0.55, 0.3, 1.0], [0.1, 0.9, 0.8]].iter().enumerate() {
-                let fi = i as f32;
-                let base = 0.28 + 0.08 * fi + 0.06 * (u * 3.0 + t * 0.15 + fi).sin() + 0.05 * fbm(u * 3.0 + t * 0.05, fi, 3);
-                let dy = v - base;
-                let ray = 0.5 + 0.5 * fbm(u * 40.0 + t * 0.4 + fi * 10.0, fi, 2);
-                let a = (-dy * dy * 90.0).exp() * if dy > 0.0 { 1.0 } else { (dy * 12.0).exp() } * ray;
-                c = lerp3(c, *col, (a * 0.8).min(1.0));
-            }
-            // mountains
-            let m = 0.72 + 0.08 * fbm(u * 3.0, 3.3, 5) + 0.05 * (u * 5.0).sin();
-            if v > m {
-                let snow = smoothstep(0.02, 0.0, v - m) * 0.3;
-                c = lerp3([0.02, 0.03, 0.05], [0.4, 0.5, 0.6], snow);
-            }
-            // reflection lake
-            if v > 0.9 {
-                c = lerp3(c, [0.05, 0.25, 0.2], 0.3 * (1.0 + (v * 400.0 + t * 4.0).sin()) * 0.5);
-            }
-            c
-        }
-        DemoScene::CityNight => {
-            let mut c = lerp3([0.05, 0.02, 0.15], [0.55, 0.2, 0.35], v.powf(2.2));
-            let layers = [(0.15, 0.55, [0.12, 0.08, 0.2], 0.02), (0.28, 0.62, [0.07, 0.05, 0.12], 0.05), (0.45, 0.7, [0.03, 0.02, 0.06], 0.12)];
-            for (li, (bw, base, col, speed)) in layers.iter().enumerate() {
-                let x = u * aspect / bw + t * speed;
-                let bi = x.floor();
-                let hgt = base - 0.32 * (0.5 + 0.5 * hash(bi as i64 * 31 + li as i64));
-                if v > hgt {
-                    c = *col;
-                    let wx = (x.fract() * 6.0).floor();
-                    let wy = ((v - hgt) * 70.0).floor();
-                    let lit = hash((bi as i64) * 1000 + wx as i64 * 37 + wy as i64 * 101 + li as i64);
-                    if (x.fract() * 6.0).fract() < 0.55 && ((v - hgt) * 70.0).fract() < 0.5 && lit > 0.35 && x.fract() > 0.08 && x.fract() < 0.92 {
-                        let warm = [1.0, 0.8 + 0.1 * lit, 0.45];
-                        c = lerp3(c, warm, 0.35 + 0.35 * (li as f32 / 2.0));
-                    }
-                }
-            }
-            // light trails on the road
-            if v > 0.86 {
-                c = [0.04, 0.03, 0.06];
-                for k in 0..6 {
-                    let lane = 0.88 + k as f32 * 0.02;
-                    let d = (v - lane).abs();
-                    let streak = (u * 6.0 - t * (1.5 + k as f32 * 0.4) + k as f32).fract();
-                    let col = if k % 2 == 0 { [1.0, 0.25, 0.2] } else { [1.0, 0.9, 0.7] };
-                    c = lerp3(c, col, (-d * 900.0).exp() * smoothstep(0.0, 0.8, streak));
-                }
-            }
-            c
-        }
-        DemoScene::Dunes => {
-            let mut c = lerp3([0.35, 0.6, 0.9], [0.98, 0.85, 0.65], smoothstep(0.0, 0.5, v));
-            let sun_d = ((u - 0.75) * aspect).hypot(v - 0.22);
-            c = lerp3(c, [1.0, 0.97, 0.85], (-sun_d * 14.0).exp());
-            for k in 0..4 {
-                let fk = k as f32;
-                let x = u * (1.0 + fk * 0.6) + t * 0.01 * (fk + 1.0);
-                let ridge = 0.45 + fk * 0.12 + 0.06 * (x * 6.0 + fk).sin() + 0.03 * fbm(x * 4.0, fk, 3);
-                if v > ridge {
-                    let shade = 0.5 + 0.5 * ((x * 6.0 + fk).cos());
-                    let base = lerp3([0.78, 0.45, 0.22], [0.98, 0.72, 0.45], shade);
-                    c = lerp3(base, [0.55, 0.28, 0.15], (v - ridge).min(0.2) * 2.0 * (fk / 3.0));
-                }
-            }
-            c
-        }
-        DemoScene::Plasma => {
-            let x = u * aspect * 3.0;
-            let y = v * 3.0;
-            let p = (x + t).sin() + (y * 1.3 - t * 0.7).sin() + ((x + y + t * 0.5).sin()) + ((x * x + y * y).sqrt() * 2.0 - t * 1.2).sin();
-            let h = p * 0.25 + t * 0.05;
-            [0.5 + 0.5 * (PI * h).sin(), 0.5 + 0.5 * (PI * h + 2.1).sin() * 0.6, 0.5 + 0.5 * (PI * h + 4.2).sin()]
-        }
-        DemoScene::Forest => {
-            let mut c = lerp3([0.75, 0.82, 0.8], [0.35, 0.45, 0.4], v);
-            // god rays
-            let ray = 0.5 + 0.5 * fbm(u * 8.0 - v * 3.0 + t * 0.05, 1.0, 2);
-            c = lerp3(c, [1.0, 0.97, 0.85], ray * (1.0 - v) * 0.35);
+            let mut c = lerp3([0.10, 0.04, 0.02], [0.95, 0.42, 0.06], v);
             for k in 0..5 {
                 let fk = k as f32;
-                let depth = 1.0 - fk / 5.0;
-                let spacing = 0.12 + fk * 0.03;
-                let x = u / spacing + t * 0.03 * (fk + 1.0) + fk * 3.3;
-                let trunk_x = x.fract();
-                let tw = 0.08 + 0.05 * (1.0 - depth);
-                let id = x.floor();
-                if (trunk_x - 0.5).abs() < tw && hash(id as i64 * 13 + k) > -0.2 {
-                    let dark = lerp3([0.45, 0.5, 0.48], [0.05, 0.07, 0.05], 1.0 - depth * 0.8);
-                    c = lerp3(c, dark, 0.85);
-                }
+                let line = 0.18 + fk * 0.17 + 0.07 * (u * (3.0 + fk) * PI + t * (0.5 + fk * 0.2)).sin();
+                let band = smoothstep(0.045, 0.0, (v - line).abs());
+                c = lerp3(c, [1.0, 0.78 - fk * 0.06, 0.35 + fk * 0.08], band * 0.85);
             }
-            let mist = smoothstep(0.55, 1.0, v) * (0.6 + 0.4 * fbm(u * 3.0 + t * 0.1, v * 5.0, 3));
-            lerp3(c, [0.85, 0.88, 0.86], mist * 0.6)
+            c
+        }
+        // Spectrum Sweep: a hue ramp scrolling across diagonal bars.
+        DemoScene::Aurora => {
+            let d = (u * aspect + v * 0.6 - t * 0.12).fract();
+            let bar = smoothstep(0.0, 0.04, d) * smoothstep(1.0, 0.96, d);
+            let h = d * TAU;
+            let col = [0.5 + 0.5 * h.sin(), 0.5 + 0.5 * (h + 2.1).sin(), 0.5 + 0.5 * (h + 4.2).sin()];
+            lerp3([0.03, 0.03, 0.05], col, 0.25 + 0.75 * bar)
+        }
+        // Grid Pulse: a flat perspective grid with a light pulse travelling toward the camera.
+        DemoScene::CityNight => {
+            let mut c = lerp3([0.02, 0.01, 0.06], [0.30, 0.10, 0.02], (1.0 - v).powf(2.0));
+            if v > 0.5 {
+                let depth = 0.5 / (v - 0.5 + 0.02);
+                let gx = (x * depth * 2.0).fract().abs();
+                let gz = (depth * 0.6 - t * 0.8).fract();
+                let line = smoothstep(0.06, 0.0, gx.min(1.0 - gx)).max(smoothstep(0.08, 0.0, gz.min(1.0 - gz)));
+                let pulse = smoothstep(0.1, 0.0, (depth * 0.15 - (t * 0.25).fract()).abs());
+                c = lerp3(c, [1.0, 0.6, 0.15], (line * (0.9 / (1.0 + depth * 0.15)) + pulse * 0.5).min(1.0));
+            }
+            c
+        }
+        // Ripple Field: rings spreading from two moving centres.
+        DemoScene::Dunes => {
+            let p1 = [0.3 * (t * 0.3).sin(), 0.2 * (t * 0.23).cos()];
+            let p2 = [-0.35 * (t * 0.2).cos(), 0.18 * (t * 0.27).sin()];
+            let r1 = ((x - p1[0]).powi(2) + (y - p1[1]).powi(2)).sqrt();
+            let r2 = ((x - p2[0]).powi(2) + (y - p2[1]).powi(2)).sqrt();
+            let w = (r1 * 38.0 - t * 2.4).sin() + (r2 * 30.0 - t * 1.8).sin();
+            let k = 0.5 + 0.25 * w;
+            lerp3([0.06, 0.03, 0.02], [1.0, 0.62, 0.18], k.clamp(0.0, 1.0))
+        }
+        // Ember Flow: domain-warped noise in glowing reds and golds.
+        DemoScene::Plasma => {
+            let wx = fbm(x * 2.2 + t * 0.15, y * 2.2, 3);
+            let wy = fbm(x * 2.2, y * 2.2 - t * 0.12, 3);
+            let n = fbm(x * 2.0 + wx * 1.6, y * 2.0 + wy * 1.6 + t * 0.08, 4);
+            let k = smoothstep(0.1, 0.9, n * 0.5 + 0.5);
+            let c = lerp3([0.08, 0.01, 0.01], [0.85, 0.2, 0.03], k);
+            lerp3(c, [1.0, 0.85, 0.4], smoothstep(0.7, 1.0, k))
+        }
+        // Prism Rings: rotating segmented rings.
+        DemoScene::Forest => {
+            let r = (x * x + y * y).sqrt();
+            let ang = y.atan2(x) + t * 0.25;
+            let ring = (r * 9.0).floor();
+            let seg = ((ang / TAU + 1.0) * (6.0 + ring * 2.0) + if (ring as i64) % 2 == 0 { t * 0.4 } else { -t * 0.4 }).fract();
+            let edge = smoothstep(0.0, 0.06, seg) * smoothstep(1.0, 0.94, seg) * smoothstep(0.0, 0.1, (r * 9.0).fract());
+            let h = ring * 0.7 + t * 0.3;
+            let col = [0.75 + 0.25 * h.sin(), 0.45 + 0.25 * (h + 1.0).sin(), 0.1 + 0.1 * (h + 2.0).sin()];
+            lerp3([0.02, 0.02, 0.03], col, edge * smoothstep(1.1, 0.2, r))
         }
     }
 }
