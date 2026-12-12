@@ -194,7 +194,7 @@ pub const UI_COMMANDS: &[UiCommand] = &[
     uic!("help.discord", "FrameBot AI Website…", ["Help"], None),
     uic!("help.website", "FrameBot AI Website", ["Help"], None),
     uic!("help.appPage", "FrameBot AI website", ["Help"], None),
-    uic!("help.github", "FrameBot AI on GitHub", ["Help"], None),
+    uic!("help.github", "FrameBot AI home", ["Help"], None),
     uic!("help.reportIssue", "Report an Issue…", ["Help"], None),
     uic!("help.revealLogFiles", "Reveal Log Files…", ["Help"], None),
     uic!("help.systemInfo", "System Info…", ["Help"], None),

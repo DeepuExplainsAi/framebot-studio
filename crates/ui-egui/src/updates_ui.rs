@@ -297,7 +297,7 @@ mod tests {
         use craft::ui::runtime::open::OpenRequest;
         let ctx = egui::Context::default();
         let mut app = FilmcraftApp::new(filmcraft_engine::Session::default(), &ctx);
-        let url = "https://github.com/DeepuExplainsAi/framebotai/releases/tag/v99.0.0";
+        let url = "https://www.framebotai.com";
         offer_and_wait(
             &mut app.updates_rt.updater,
             craft::update::Release { tag: "v99.0.0".into(), version: craft::update::parse_version("99.0.0"), html_url: url.into(), ..Default::default() },

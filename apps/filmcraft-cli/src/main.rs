@@ -118,7 +118,7 @@ OPTIONS
   --bridge <127.0.0.1:PORT>     send commands to the running app (`filmcraft --control PORT`);
                                 needs FILMCRAFT_CONTROL_TOKEN, 64 hex characters, the same value
                                 as the app's (see
-                                https://github.com/DeepuExplainsAi/framebotai/blob/main/docs/control-protocol.md)
+                                https://www.framebotai.com)
   --data-dir <dir>              FilmCraft data directory for user export presets (headless;
                                 default: the app's data directory)
   --keep-going                  `run`: report failing lines and continue; without it a run stops

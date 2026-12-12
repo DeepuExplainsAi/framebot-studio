@@ -136,7 +136,7 @@
 	File…	Fil…
 	Fill frame	Fyll bildrutan
 	FrameBot AI Help…	FrameBot AI-hjälp…
-	FrameBot AI on GitHub	FrameBot AI på GitHub
+	FrameBot AI home	FrameBot AI på GitHub
 	FrameBot AI website	FrameBot AI på getartcraft.com
 	Find Next	Sök nästa
 	Find…	Sök…
@@ -420,7 +420,7 @@
 	Version {version}	Version {version}
 	A clean-room, pure-Rust non-linear video editor. Part of the ArtCraft family.	En icke-linjär videoredigerare i ren Rust, utvecklad enligt clean room-metoden. En del av ArtCraft-familjen.
 	Join the ArtCraft Discord	Gå med i ArtCraft på Discord
-	Source code on GitHub	Källkod på GitHub
+	FrameBot AI website	Källkod på GitHub
 	Report an issue	Rapportera ett problem
 	MIT OR Apache-2.0. Fonts: Inter, Noto Serif and JetBrains Mono (SIL OFL 1.1).	MIT OR Apache-2.0. Typsnitt: Inter, Noto Serif och JetBrains Mono (SIL OFL 1.1).
 	just now	nyss

@@ -24,18 +24,18 @@ pub const WEBSITE: &str = "https://www.framebotai.com";
 /// FrameBot AI's page on the FrameBot AI website.
 pub const APP_PAGE: &str = "https://www.framebotai.com";
 /// FrameBot AI's source repository.
-pub const GITHUB: &str = "https://github.com/DeepuExplainsAi/framebotai";
+pub const GITHUB: &str = "https://www.framebotai.com";
 /// New issue on FrameBot AI's repository.
-pub const ISSUES: &str = "https://github.com/DeepuExplainsAi/framebotai/issues";
+pub const ISSUES: &str = "https://www.framebotai.com";
 /// The Lined Script guide, which the Lined Script's help opens.
-pub const LINED_SCRIPT_HELP: &str = "https://github.com/DeepuExplainsAi/framebotai/blob/main/docs/lined-script.md";
+pub const LINED_SCRIPT_HELP: &str = "https://www.framebotai.com";
 
 /// (command id, label, url) for every link, in menu order.
 pub const ALL: [(&str, &str, &str); 5] = [
     ("help.discord", "FrameBot AI Website…", DISCORD),
     ("help.website", "FrameBot AI Website", WEBSITE),
     ("help.appPage", "FrameBot AI website", APP_PAGE),
-    ("help.github", "FrameBot AI on GitHub", GITHUB),
+    ("help.github", "FrameBot AI home", GITHUB),
     ("help.reportIssue", "Report an Issue…", ISSUES),
 ];
 

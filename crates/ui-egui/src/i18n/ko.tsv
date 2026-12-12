@@ -1172,7 +1172,7 @@
 	FrameBot AI hit an error	FrameBot AI 오류 발생
 	FrameBot AI keeps the rest of the RAM free for other applications.	FrameBot AI는 나머지 RAM을 다른 앱용으로 비워 둡니다.
 	FrameBot AI website	getartcraft.com의 FrameBot AI
-	FrameBot AI on GitHub	GitHub의 FrameBot AI
+	FrameBot AI home	GitHub의 FrameBot AI
 	FrameBot AI Project	FrameBot AI 프로젝트
 	FrameBot AI quit unexpectedly while “{name}” had unsaved changes.	“{name}”의 변경 사항을 저장하지 않은 채 FrameBot AI가 비정상 종료되었습니다.
 	FrameBot AI was closed while “{name}” had unsaved changes.	“{name}”의 변경 사항을 저장하지 않은 채 FrameBot AI가 닫혔습니다.
@@ -2951,7 +2951,7 @@
 	Sort Order	정렬 순서
 	Source	소스
 	Source channels the selected audio clips play:	선택한 오디오 클립이 재생할 소스 채널:
-	Source code on GitHub	GitHub 소스 코드
+	FrameBot AI website	GitHub 소스 코드
 	Source In/Out	소스 시작/끝
 	Source Play/Stop	소스 재생/정지
 	Source Point	소스 지점
