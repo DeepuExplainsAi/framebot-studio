@@ -6,7 +6,7 @@
 # localization resources were used. AI-assisted, not yet reviewed by a native speaker;
 # the wording is shared with framebot/craft-i18n (locales/bs/filmcraft.tsv and common.tsv).
 
-	About FrameBot AI	O FilmCraftu
+	About FrameBot AI	O FrameBot AIu
 	Add Audio Submix Track	Dodaj audio podmiks traku
 	Add Caption at Playhead	Dodaj titl na glavu za reprodukciju
 	Add Chapter Marker…	Dodaj marker poglavlja…
@@ -1098,7 +1098,7 @@
 	Video Frame	Video sličica
 	Pin To	Prikvači uz
 	Pinned Edges	Prikvačene ivice
-	FrameBot AI Graphics Template	Grafički predložak FilmCrafta
+	FrameBot AI Graphics Template	Grafički predložak FrameBot AIa
 	{n} Font	{n} font
 	{n} Size	{n} veličina
 	{n} Color	{n} boja
@@ -1108,7 +1108,7 @@
 	Export As Motion Graphics Template	Izvezi kao predložak animirane grafike
 	Category:	Kategorija:
 	Editable properties:	Svojstva koja se mogu uređivati:
-	Saved as a FrameBot AI graphics template (.fcgt) in your templates folder.	Sačuvano kao grafički predložak FilmCrafta (.fcgt) u vašem folderu predložaka.
+	Saved as a FrameBot AI graphics template (.fcgt) in your templates folder.	Sačuvano kao grafički predložak FrameBot AIa (.fcgt) u vašem folderu predložaka.
 	Exported graphics template to {path}	Grafički predložak izvezen u {path}
 	Replace Fonts in Projects	Zamijeni fontove u projektima
 	Fonts used in the project:	Fontovi korišteni u projektu:
@@ -1848,7 +1848,7 @@
 	Hard Limiter	Tvrdi limiter
 	Hard Mix	Tvrdo miješanje
 	Hardware decoding	Hardversko dekodiranje
-	Hardware decoding: Auto uses the system's video decoder (VideoToolbox on macOS, Media Foundation on Windows, VA-API or NVDEC for H.264 and HEVC on Linux) for the streams it supports, and FrameBot AI's own decoder for everything else or if the hardware fails. Media that is already open keeps its decoder until it is reopened.	Hardversko dekodiranje: Automatski koristi video dekoder sistema (VideoToolbox na macOS-u, Media Foundation na Windowsu, VA-API ili NVDEC za H.264 i HEVC na Linuxu) za tokove koje podržava, a FilmCraftov vlastiti dekoder za sve ostalo ili ako hardver zakaže. Mediji koji su već otvoreni zadržavaju svoj dekoder dok se ponovo ne otvore.
+	Hardware decoding: Auto uses the system's video decoder (VideoToolbox on macOS, Media Foundation on Windows, VA-API or NVDEC for H.264 and HEVC on Linux) for the streams it supports, and FrameBot AI's own decoder for everything else or if the hardware fails. Media that is already open keeps its decoder until it is reopened.	Hardversko dekodiranje: Automatski koristi video dekoder sistema (VideoToolbox na macOS-u, Media Foundation na Windowsu, VA-API ili NVDEC za H.264 i HEVC na Linuxu) za tokove koje podržava, a FrameBot AIov vlastiti dekoder za sve ostalo ili ako hardver zakaže. Mediji koji su već otvoreni zadržavaju svoj dekoder dok se ponovo ne otvore.
 	Head Size	Veličina glave
 	Heart	Srce
 	Height	Visina
@@ -2120,7 +2120,7 @@
 	Night	Noć
 	No Motion	Bez pokreta
 	No Scroll	Bez pomjeranja
-	No plugins are installed. Changes will take effect the next time you start FrameBot AI.	Nema instaliranih dodataka. Promjene će stupiti na snagu pri sljedećem pokretanju FilmCrafta.
+	No plugins are installed. Changes will take effect the next time you start FrameBot AI.	Nema instaliranih dodataka. Promjene će stupiti na snagu pri sljedećem pokretanju FrameBot AIa.
 	Noise	Šum
 	Noise & Grain	Šum i zrno
 	Noise (Legacy)	Šum (naslijeđeno)
@@ -2888,7 +2888,7 @@
 	Start Queue	Pokreni red
 	Stop	Zaustavi
 	Clear Finished	Očisti završene
-	Not supported by FrameBot AI's encoders yet	FilmCraftovi koderi to još ne podržavaju
+	Not supported by FrameBot AI's encoders yet	FrameBot AIovi koderi to još ne podržavaju
 	Sequence name	Naziv sekvence
 	Folder	Folder
 	Preset	Unaprijed postavljeno
@@ -3541,7 +3541,7 @@
 	Composite in Linear Color	Kompozit u linearnoj boji
 	Auto Tone Map Media (HDR and log into SDR)	Automatsko tonsko mapiranje medija (HDR i log u SDR)
 	Configure…	Podesi…
-	Not supported in FrameBot AI yet	Još nije podržano u FilmCraftu
+	Not supported in FrameBot AI yet	Još nije podržano u FrameBot AIu
 	FrameBot AI always composites in linear light	FrameBot AI uvijek kompozitira u linearnom svjetlu
 	Loop marked range	Ponavljaj označeni raspon
 	Play Source	Reprodukuj izvor
@@ -3621,7 +3621,7 @@
 	Set Playhead	Postavi glavu za reprodukciju
 	H.265 (HEVC) needs a hardware encoder (NVENC on NVIDIA GPUs, VideoToolbox on macOS); none was found on this machine, and FrameBot AI has no software H.265 encoder yet. Choose H.264 or ProRes instead.	H.265 (HEVC) zahtijeva hardverski enkoder (NVENC na NVIDIA GPU-ovima, VideoToolbox na macOS-u); na ovom računaru nije pronađen nijedan, a FrameBot AI još nema softverski H.265 enkoder. Umjesto toga odaberite H.264 ili ProRes.
 	AV1 needs a hardware encoder; none was found on this machine, and FrameBot AI has no software AV1 encoder yet.	AV1 zahtijeva hardverski enkoder; na ovom računaru nije pronađen nijedan, a FrameBot AI još nema softverski AV1 enkoder.
-	Hardware decoding: Auto uses the system's video decoder (VideoToolbox on macOS, Media Foundation on Windows, VA-API for H.264 and HEVC on Linux) for the streams it supports, and FrameBot AI's own decoder for everything else or if the hardware fails. Media that is already open keeps its decoder until it is reopened.	Hardversko dekodiranje: Automatski koristi video dekoder sistema (VideoToolbox na macOS-u, Media Foundation na Windowsu, VA-API za H.264 i HEVC na Linuxu) za tokove koje podržava, a FilmCraftov vlastiti dekoder za sve ostalo ili ako hardver zakaže. Mediji koji su već otvoreni zadržavaju svoj dekoder dok se ponovo ne otvore.
+	Hardware decoding: Auto uses the system's video decoder (VideoToolbox on macOS, Media Foundation on Windows, VA-API for H.264 and HEVC on Linux) for the streams it supports, and FrameBot AI's own decoder for everything else or if the hardware fails. Media that is already open keeps its decoder until it is reopened.	Hardversko dekodiranje: Automatski koristi video dekoder sistema (VideoToolbox na macOS-u, Media Foundation na Windowsu, VA-API za H.264 i HEVC na Linuxu) za tokove koje podržava, a FrameBot AIov vlastiti dekoder za sve ostalo ili ako hardver zakaže. Mediji koji su već otvoreni zadržavaju svoj dekoder dok se ponovo ne otvore.
 	1/2	1/2
 	Audio Names	Nazivi zvuka
 	Audio output failed: playing without sound (check Settings ▸ Audio Hardware)	Audio izlaz nije uspio: reprodukcija bez zvuka (provjerite Postavke ▸ Audio hardver)
@@ -3646,7 +3646,7 @@
 	In:	Ulaz:
 	Invalid duration: {error}	Nevažeće trajanje: {error}
 	Keep Existing Settings	Zadrži postojeće postavke
-	Looks for a newer FrameBot AI release and offers to update.	Traži noviju verziju FilmCrafta i nudi ažuriranje.
+	Looks for a newer FrameBot AI release and offers to update.	Traži noviju verziju FrameBot AIa i nudi ažuriranje.
 	Marker Color:	Boja markera:
 	Options:	Opcije:
 	Replace	Zamijeni

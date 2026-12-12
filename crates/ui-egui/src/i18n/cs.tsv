@@ -3636,7 +3636,7 @@
 	Checking for updates…	Kontroluje se aktualizace…
 	Could not check for updates:\n{error}	Aktualizace se nepodařilo zkontrolovat:\n{error}
 	FrameBot AI {version} is currently the newest version available.	FrameBot AI {version} je nejnovější dostupná verze.
-	Looks for a newer FrameBot AI release and offers to update.	Vyhledá novější vydání FilmCraftu a nabídne aktualizaci.
+	Looks for a newer FrameBot AI release and offers to update.	Vyhledá novější vydání FrameBot AIu a nabídne aktualizaci.
 
 # Export: H.264 High 10 and all-intra (#1221).
 	High 10	High 10

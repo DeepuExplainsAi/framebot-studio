@@ -1,6 +1,6 @@
 //! Adobe VE FrameBot AI effect preset (`.prfpset`) reader.
 //!
-//! A `.prfpset` is an XML `<PremiereData>` object graph: a bin tree whose leaves are
+//! A `.prfpset` is an XML `<Pro NLEData>` object graph: a bin tree whose leaves are
 //! `FilterPresetItem`s. Each item holds one or more `FilterPreset`s, and each `FilterPreset`
 //! names an effect (`FilterMatchName`) and points at a `VideoFilterComponent` /
 //! `AudioFilterComponent` carrying the parameter values and keyframes.
@@ -83,8 +83,8 @@ pub fn parse_prfpset(text: &str) -> Result<PrfpsetImport, String> {
     let text = text.strip_prefix('\u{feff}').unwrap_or(text);
     let doc = Document::parse(text).map_err(|e| format!("not valid XML: {e}"))?;
     let root = doc.root_element();
-    if root.tag_name().name() != "PremiereData" {
-        return Err("not a VE FrameBot AI preset file (expected a <PremiereData> document)".into());
+    if root.tag_name().name() != "Pro NLEData" {
+        return Err("not a VE FrameBot AI preset file (expected a <Pro NLEData> document)".into());
     }
 
     let mut objects: Objects<'_, '_> = HashMap::new();

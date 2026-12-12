@@ -522,7 +522,7 @@ pub fn is_preset_file(path: &Path, bytes: &[u8]) -> bool {
         Err(_) => return false,
     }
     .trim_start();
-    if s.starts_with('<') && s.contains("<PremiereData") {
+    if s.starts_with('<') && s.contains("<Pro NLEData") {
         return true;
     }
     if s.starts_with('{') && s.contains(FILE_FORMAT) {
@@ -542,7 +542,7 @@ pub fn parse_file_detailed(bytes: &[u8]) -> std::result::Result<crate::prfpset::
     let text = text.strip_prefix('\u{feff}').unwrap_or(text);
     let trimmed = text.trim_start();
     if trimmed.starts_with('<') {
-        if !trimmed.contains("<PremiereData") {
+        if !trimmed.contains("<Pro NLEData") {
             return Err("not an effect preset file (unrecognised XML document)".into());
         }
         return crate::prfpset::parse_prfpset(text);
