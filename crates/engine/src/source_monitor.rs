@@ -117,7 +117,7 @@ pub(crate) fn has_source_clip(s: &Session) -> std::result::Result<(), String> {
 }
 
 /// Source panel ▸ Close (`all`: Close All). The open clip leaves the Source monitor and its list
-/// of recent clips, and the next most recent one opens in its place, as in Premiere; Close All
+/// of recent clips, and the next most recent one opens in its place, as in VE FrameBot AI; Close All
 /// empties the list and the monitor.
 pub(crate) fn close(s: &mut Session, all: bool) -> Result<Value> {
     if all {
@@ -240,7 +240,7 @@ pub(crate) fn route(s: &mut Session, id: &str, p: &Value) -> Result<Option<Value
     Ok(Some(Value::Null))
 }
 
-/// `source.open {"clip"}` (double-clicking a Timeline clip, as in Premiere): the clip's media
+/// `source.open {"clip"}` (double-clicking a Timeline clip, as in VE FrameBot AI): the clip's media
 /// opens in the Source monitor, parked on the frame shown under the playhead when the playhead
 /// is over the clip, otherwise on the clip's first frame.
 pub(crate) fn open_clip(s: &mut Session, clip: ClipId) -> Result<Value> {

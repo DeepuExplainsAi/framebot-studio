@@ -1,4 +1,4 @@
-//! FilmCraft headless CLI: every engine command is one shell call away, for scripts and AI agents.
+//! VE FrameBot AI headless CLI: every engine command is one shell call away, for scripts and AI agents.
 //!
 //! Run `filmcraft-cli help` for the full reference (also in docs/agents.md).
 
@@ -62,7 +62,7 @@ fn stdout_failed(e: std::io::Error) {
 }
 
 const HELP: &str = "\
-filmcraft-cli: drive FilmCraft from the shell (headless engine, or the open app)
+filmcraft-cli: drive VE FrameBot AI from the shell (headless engine, or the open app)
 
 USAGE
   filmcraft-cli [OPTIONS] <SUBCOMMAND> [ARGS]
@@ -76,7 +76,7 @@ SUBCOMMANDS
   commands [filter] [--json]    list commands (id, label, shortcut, params)
   describe <id>                 one command as JSON (menu, shortcut, params, enabled now)
   inspect [project|sequence]    project tree or active sequence as JSON (default: both)
-  import <file>...              import media or FilmCraft projects into the current project
+  import <file>...              import media or VE FrameBot AI projects into the current project
   export <out> [--preset name] [--format f] [--range r] [--start s --end s] [--settings json]
          [--gpu-rendering auto|off]
          [--scale f] [--quality 0-100] [--no-audio] [--queue] [--allow-offline]
@@ -99,11 +99,11 @@ SUBCOMMANDS
                                 --image-sequence <media> is the first numbered still of a sequence
   bench-decode <media> [--frames N]
   mcp [--headless] [--when-closed launch|headless|error]
-                                MCP server on stdio. While agents may use FilmCraft (Settings ›
+                                MCP server on stdio. While agents may use VE FrameBot AI (Settings ›
                                 AI Integrations), each tool call goes to the open window (found by
                                 itself: no port or token to configure); otherwise, and
                                 with --headless, --project or --demo, to a session without a window.
-                                While FilmCraft is closed, Settings › AI Integrations › When FilmCraft
+                                While VE FrameBot AI is closed, Settings › AI Integrations › When VE FrameBot AI
                                 Is Closed decides (--when-closed overrides it): open it, work without
                                 a window, or report an error. `mcp --bridge` is deprecated
   help                          this text
@@ -119,7 +119,7 @@ OPTIONS
                                 needs FILMCRAFT_CONTROL_TOKEN, 64 hex characters, the same value
                                 as the app's (see
                                 https://www.framebotai.com)
-  --data-dir <dir>              FilmCraft data directory for user export presets (headless;
+  --data-dir <dir>              VE FrameBot AI data directory for user export presets (headless;
                                 default: the app's data directory)
   --keep-going                  `run`: report failing lines and continue; without it a run stops
                                 at the first failure and skips --save / --save-as

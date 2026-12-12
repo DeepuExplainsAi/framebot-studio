@@ -1,7 +1,7 @@
 //! OS media integration (layer L5): hardware video decoding and encoding through the operating
 //! system's codecs.
 //!
-//! [`register`] puts the platform's hardware decoder factory in front of FilmCraft's own decoders
+//! [`register`] puts the platform's hardware decoder factory in front of VE FrameBot AI's own decoders
 //! (`filmcraft_codecs::register_video_decoder`). Today that is VideoToolbox on macOS for H.264
 //! (`avcC`) and HEVC (`hvcC`) streams, 8- and 10-bit, 4:2:0 and 4:2:2; Media Foundation / DXVA on
 //! Windows; NVDEC ([`nvdec`], NVIDIA's driver) and VA-API ([`vaapi`]) on Linux for H.264 and HEVC; on other systems (and on
@@ -73,7 +73,7 @@ pub enum Availability {
 
 /// Register the platform's hardware video decoders and scale the default GOP frame budget
 /// with physical RAM (call once at startup; repeated calls are harmless). Streams they do not
-/// take, and every stream while hardware decoding is Off, keep using FilmCraft's own decoders.
+/// take, and every stream while hardware decoding is Off, keep using VE FrameBot AI's own decoders.
 pub fn register() -> Availability {
     static MEM_BUDGET_INIT: std::sync::Once = std::sync::Once::new();
     MEM_BUDGET_INIT.call_once(|| {
@@ -106,7 +106,7 @@ pub fn register() -> Availability {
         filmcraft_codecs::hw::set_hw_backend("VideoToolbox");
         Availability::Available("VideoToolbox")
     }
-    // Export ▸ H.265: NVENC and AMD AMF are FilmCraft's hardware encoders on Windows
+    // Export ▸ H.265: NVENC and AMD AMF are VE FrameBot AI's hardware encoders on Windows
     // (AMD AMF AV1 export is deferred to a follow-up pending RDNA 3/4 hardware verification).
     #[cfg(target_os = "windows")]
     {

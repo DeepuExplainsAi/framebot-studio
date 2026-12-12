@@ -9,7 +9,7 @@ use filmcraft_time::FrameRate;
 
 use crate::{ColorSignal, EncodedPacket, ExportError, ExportSettings, Format, H264Profile, Out, Result};
 
-/// The identification set FilmCraft's MXF files carry (company, product, version).
+/// The identification set VE FrameBot AI's MXF files carry (company, product, version).
 fn named(cfg: &mut WriterConfig) {
     cfg.company = "VE FrameBot AI".into();
     cfg.product = "VE FrameBot AI".into();

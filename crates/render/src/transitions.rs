@@ -1,7 +1,7 @@
 //! Video transitions: combine the outgoing (A) and incoming (B) layers at progress `p` ∈ `[0,1]`.
 //!
-//! Every transition is procedural maths written for FilmCraft (no third-party artwork, no masks
-//! or textures from other products). The folders follow Premiere 26's Effects panel (see
+//! Every transition is procedural maths written for VE FrameBot AI (no third-party artwork, no masks
+//! or textures from other products). The folders follow VE FrameBot AI 26's Effects panel (see
 //! `filmcraft_project::vtransition`). Shared building blocks:
 //!
 //! - `Tx`: the inputs plus typed parameter access (defaults come from the definition, so older

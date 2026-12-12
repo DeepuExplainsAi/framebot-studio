@@ -247,7 +247,7 @@ fn color_from(entry: &filmcraft_isobmff::SampleEntry, w: u32, h: u32) -> (ColorI
         codec => crate::stream_color::from_codec_config(codec),
     };
     // A bitstream that says full range wins over a `colr` box that says limited (#4476): the decoders
-    // output what the bitstream signals, and ffmpeg and Premiere Pro show such files as full range.
+    // output what the bitstream signals, and ffmpeg and VE FrameBot AI show such files as full range.
     // Some Android phones write this combination (`nclx` limited, VUI full range); taking the box's range
     // stretched their pictures a second time and crushed everything below code 16. A VUI can only
     // say full range when it signals the range at all (`video_signal_type_present_flag`).

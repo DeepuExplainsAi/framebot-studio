@@ -31,7 +31,7 @@ pub(super) fn replace_with(s: &mut Session, p: &Value, how: Replace) -> Result<V
         Replace::Bin => item_range(&s.project, new_item, s.prefs.timeline.still_duration(s.sequence_rate())).map(|r| r.start).unwrap_or_default(),
         _ => source_range(s).map(|(_, r)| r.start).unwrap_or_default(),
     };
-    // From Bin starts at the item's In point, as Premiere does; `keepSourceIn` keeps each clip's own
+    // From Bin starts at the item's In point, as VE FrameBot AI does; `keepSourceIn` keeps each clip's own
     let keep_in = how == Replace::Bin && bool_p(p, "keepSourceIn").unwrap_or(false);
     // ...but a subclip that restricts trims has no media outside its range: a kept In stays on
     // one of its frames (first frame, last frame)

@@ -1,4 +1,4 @@
-//! The Slip Monitor (Premiere's four-up slip view): while the Slip tool drags a clip, the Program
+//! The Slip Monitor (VE FrameBot AI's four-up slip view): while the Slip tool drags a clip, the Program
 //! monitor shows the previous clip's last frame, the slipped clip's new first and last frames and
 //! the next clip's first frame, with the new source timecodes and the slip offset.
 //!

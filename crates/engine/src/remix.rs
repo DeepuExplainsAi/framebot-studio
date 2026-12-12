@@ -1,5 +1,5 @@
 //! Clip ▸ Remix: retime a music clip to a target duration by cutting it at musically similar beat
-//! boundaries (Premiere's Remix; analysis and planning in [`filmcraft_audio_dsp::remix`], playback
+//! boundaries (VE FrameBot AI's Remix; analysis and planning in [`filmcraft_audio_dsp::remix`], playback
 //! in [`filmcraft_render::remix`]).
 //!
 //! | command | menu | what it does |

@@ -4,8 +4,8 @@
 //! sequences of fillers, source clips and transitions, where a transition *overlaps* the end of
 //! the segment before it and the start of the segment after it (the sequence's length is the sum of
 //! its segment lengths minus its transition lengths). Source clips reference media through master
-//! mobs and file source mobs. [`from_project`] turns a FilmCraft sequence into that shape;
-//! [`to_project`] builds FilmCraft sequences and media from it. All times are ticks; the format
+//! mobs and file source mobs. [`from_project`] turns a VE FrameBot AI sequence into that shape;
+//! [`to_project`] builds VE FrameBot AI sequences and media from it. All times are ticks; the format
 //! serialisers convert to and from edit units.
 
 use std::collections::HashMap;
@@ -39,7 +39,7 @@ pub(crate) struct Document {
     pub nested: Vec<Composition>,
 }
 
-/// How a nested sequence is written. Premiere Pro writes one as a composition of its own in AAF
+/// How a nested sequence is written. VE FrameBot AI writes one as a composition of its own in AAF
 /// (clips refer to it the way they refer to media) and renders its sound in OMF, which has no
 /// picture and whose readers do not follow compositions.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -110,7 +110,7 @@ pub(crate) struct CTransition {
     pub len: Tick,
     /// Where the cut lies, from the transition start.
     pub cut: Tick,
-    /// FilmCraft effect id.
+    /// VE FrameBot AI effect id.
     pub effect: String,
 }
 
@@ -165,7 +165,7 @@ impl Source {
 }
 
 // ---------------------------------------------------------------------------------------------
-// FilmCraft → composition
+// VE FrameBot AI → composition
 // ---------------------------------------------------------------------------------------------
 
 /// How a transition sits on a clip.
@@ -307,7 +307,7 @@ impl Exporter<'_> {
             };
             let s = Source {
                 key: memo_key.0.clone(),
-                // (Premiere names the rendered clip after the nested sequence)
+                // (VE FrameBot AI names the rendered clip after the nested sequence)
                 name: name.to_string(),
                 kind: ckind,
                 path,
@@ -657,7 +657,7 @@ fn marker_in(b: &mut Builder, m: &CMarker) -> Marker {
 }
 
 // ---------------------------------------------------------------------------------------------
-// Composition → FilmCraft
+// Composition → VE FrameBot AI
 // ---------------------------------------------------------------------------------------------
 
 /// Media a document embeds, to be written next to it by the caller (the item's path).

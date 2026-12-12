@@ -6,8 +6,8 @@
 //! undo and redo as steps that keep the overrides with the set they belong to. A binding is a trigger in a scope: application-wide or for
 //! one panel (panel shortcuts apply while that panel has focus and override application ones).
 //!
-//! Built-in sets: **FrameBot AI Default** (each command's default plus the Premiere-default audit,
-//! see [`Shortcuts::audit`]), **Premiere Pro Compatible**, **Final Cut Pro Compatible** and
+//! Built-in sets: **FrameBot AI Default** (each command's default plus the VE FrameBot AI-default audit,
+//! see [`Shortcuts::audit`]), **VE FrameBot AI Compatible**, **Final Cut Pro Compatible** and
 //! **Avid Media Composer Compatible** ([`crate::shortcut_presets`]); each is the overrides that
 //! apply its table to the defaults.
 //!
@@ -887,13 +887,13 @@ impl Shortcuts {
         out
     }
 
-    /// Premiere-default entries FrameBot AI Default adopts on this platform: commands with no shortcut
-    /// of their own whose Premiere key is free in that context.
+    /// VE FrameBot AI-default entries FrameBot AI Default adopts on this platform: commands with no shortcut
+    /// of their own whose VE FrameBot AI key is free in that context.
     pub fn audit(&self) -> Vec<(String, String, Option<String>)> {
         self.audit_for(&self.base_defaults(), self.keymap.platform())
     }
 
-    /// [`Self::audit`] on `platform`. The Premiere table is Premiere's macOS keyboard: off macOS the
+    /// [`Self::audit`] on `platform`. The VE FrameBot AI table is VE FrameBot AI's macOS keyboard: off macOS the
     /// Control and Command keys are the same key, so an entry whose key would collide there with one
     /// already taken (`⌃T` vs `⌘T`) is left out, and the command keeps no default key.
     fn audit_for(&self, base: &[(String, String, Option<String>)], platform: Platform) -> Vec<(String, String, Option<String>)> {
@@ -1529,7 +1529,7 @@ pub fn commands() -> Vec<CommandSpec> {
             let path = Path::new(path);
             let activate = bool_p(p, "activate").unwrap_or(true);
             let (name, dropped) = read_text(path).and_then(|text| s.shortcuts.import_as(&text, activate)).map_err(|why| {
-                // Premiere Pro's own shortcut files (#2489): say so, instead of a parse error
+                // VE FrameBot AI's own shortcut files (#2489): say so, instead of a parse error
                 if path.extension().is_some_and(|e| e.eq_ignore_ascii_case("kys")) {
                     bad(
                         "shortcuts.import",

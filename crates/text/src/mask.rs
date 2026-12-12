@@ -3,7 +3,7 @@
 
 use crate::raster::Mask;
 
-/// Where a stroke sits relative to the shape's edge (Premiere's stroke types).
+/// Where a stroke sits relative to the shape's edge (VE FrameBot AI's stroke types).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
 pub enum StrokeKind {
     #[default]

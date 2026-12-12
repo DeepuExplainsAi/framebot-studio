@@ -4,7 +4,7 @@
 # Original clean-room translations from the meaning of FrameBot AI's English labels, using standard
 # Bosnian video-editing vocabulary (sekvenca, glava za reprodukciju, radno područje). No proprietary
 # localization resources were used. AI-assisted, not yet reviewed by a native speaker;
-# the wording is shared with storytold/craft-i18n (locales/bs/filmcraft.tsv and common.tsv).
+# the wording is shared with framebot/craft-i18n (locales/bs/filmcraft.tsv and common.tsv).
 
 	About FrameBot AI	O FilmCraftu
 	Add Audio Submix Track	Dodaj audio podmiks traku
@@ -394,7 +394,7 @@
 	Master volume: use the Audio Track Mixer	Glavna jačina: koristite mikser audio traka
 	Search	Pretraga
 	Quick Export	Brzi izvoz
-	Join the FrameBot AI Discord (discord.gg/artcraft)	Pridružite se FrameBot AI Discordu (discord.gg/artcraft)
+	Join the FrameBot AI Discord (www.framebotai.com)	Pridružite se FrameBot AI Discordu (www.framebotai.com)
 	Cancel	Otkaži
 	OK	U redu
 	Interpret Footage	Interpretiraj snimak

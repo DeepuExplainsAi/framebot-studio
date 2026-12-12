@@ -6,7 +6,7 @@ use super::{Path, PathBuf, Session};
 /// The folder FrameBot AI makes inside a custom media cache location.
 pub const CUSTOM_CACHE_FOLDER: &str = "FrameBot AI Media Cache";
 
-/// The media cache folder: a folder of its own inside the configured location (as Premiere keeps
+/// The media cache folder: a folder of its own inside the configured location (as VE FrameBot AI keeps
 /// its cache in a dedicated subfolder), else `<data dir>/Media Cache`. The cache policy and
 /// "Delete…" remove every file in this folder, so it must never be a folder the user chose: a
 /// location like the home folder or a footage folder would lose unrelated files (#2772).

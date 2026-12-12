@@ -477,7 +477,7 @@ pub(crate) mod tests {
         addr
     }
 
-    /// A non-FilmCraft reply used to surface as `bad reply: …` (a JSON parse error) or a bare
+    /// A non-VE FrameBot AI reply used to surface as `bad reply: …` (a JSON parse error) or a bare
     /// `app: error`; the port's real owner is named instead (#3313).
     #[tokio::test]
     async fn a_reply_from_another_program_is_named() {
@@ -648,7 +648,7 @@ pub(crate) mod tests {
     }
 
     /// An agent connection that can't be reached (the app quit after publishing it) points to
-    /// opening FilmCraft and the launcher's switch, not to `--control` and its token.
+    /// opening VE FrameBot AI and the launcher's switch, not to `--control` and its token.
     #[tokio::test]
     async fn a_lost_agent_connection_says_to_open_filmcraft() {
         let listener = tokio::net::TcpListener::bind(("127.0.0.1", 0)).await.unwrap();

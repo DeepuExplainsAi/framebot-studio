@@ -6,7 +6,7 @@
 //! then reads the cached camera path; it never starts an analysis on its own.
 //!
 //! Changing any other parameter of the effect clears `stabilize` and stops the running analysis
-//! ([`cancel`]), so the button has to be pressed again — as in Premiere. `effects.stopStabilize`
+//! ([`cancel`]), so the button has to be pressed again — as in VE FrameBot AI. `effects.stopStabilize`
 //! stops the job and clears the flag in one step.
 //!
 //! The invariant behind all of it: an effect's `stabilize` flag is on only while an analysis runs

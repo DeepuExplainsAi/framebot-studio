@@ -1,4 +1,4 @@
-//! FilmCraft desktop app.
+//! VE FrameBot AI desktop app.
 //!
 //! Usage: `filmcraft [--control <port>] [--demo|--empty] [--recover|--no-recover] [--data-dir <dir>]
 //! [project.fcproj | media files…]`; `--help` prints the options, `--version` the version. An
@@ -284,7 +284,7 @@ fn main() -> eframe::Result {
     let mut graphics = Start::begin(data_root.as_deref(), launch.graphics, version_text());
     // Windows: test the mode in a child process first when anything changed since the last start
     // that worked, so a driver that hangs moves on to the next mode, or ends in a message saying
-    // what each mode did, instead of a FilmCraft that runs with no window (#1061, #2634).
+    // what each mode did, instead of a VE FrameBot AI that runs with no window (#1061, #2634).
     // A Nightly's test child runs under the same private profile: its arguments follow the mode, and
     // `prepare_launch` reads them there.
     let child_args = launch_profile::current().root().map(|root| launch_profile::launch_arguments(root, &[])).unwrap_or_default();
@@ -336,7 +336,7 @@ fn main() -> eframe::Result {
     let os_requests = OsRequests::new();
     #[cfg(target_os = "macos")]
     let _apple_events = craft::platform::open::apple_events::install(os_requests.intake.sender());
-    // A panic in a FilmCraft started again for it saved the next mode for the next launch.
+    // A panic in a VE FrameBot AI started again for it saved the next mode for the next launch.
     let mut next_saved = false;
     let started = loop {
         let mut options = native_options(launch.control.port.is_some());
@@ -456,10 +456,10 @@ fn native_options(agent: bool) -> eframe::NativeOptions {
 
 /// Who draws the main window's frame: the window opens with it (`native_options`) and the runtime is told it
 /// (`app_creator`), so the header keeps the room of the macOS traffic lights over a full-size content view. Where
-/// FilmCraft draws its own caption buttons they are the Windows family on every desktop.
+/// VE FrameBot AI draws its own caption buttons they are the Windows family on every desktop.
 fn frame_decision() -> craft::window::policy::Decision {
     let backend = craft::host::target::Backend::from_env();
-    // FilmCraft's caption buttons are the Windows ones wherever it draws them (KDE and GNOME too): 46 points wide, the
+    // VE FrameBot AI's caption buttons are the Windows ones wherever it draws them (KDE and GNOME too): 46 points wide, the
     // bar's height, flush with the window's edge, a line, a square and a cross, Close red under the pointer.
     craft::window::policy::decide_for_family(
         craft::window::Prefix::new("FILMCRAFT"),
@@ -695,7 +695,7 @@ fn app_creator(
     })
 }
 
-/// Agents in the open window: while agents may use FilmCraft (Settings ▸ AI Integrations; with the
+/// Agents in the open window: while agents may use VE FrameBot AI (Settings ▸ AI Integrations; with the
 /// suite's `AI-MCP` flag the FrameBot AI's switch, Settings › AI agents), the agent link serves the control channel for `filmcraft-cli mcp` and publishes
 /// `agent-connection.json` in the data folder (`filmcraft_ui_egui::agents`). `--control` manages its
 /// own server for the whole run instead. A Nightly build is not the app the launcher's switch names,
@@ -710,7 +710,7 @@ fn agents(control_port: Option<u16>, data_dir: Option<std::path::PathBuf>, ctx: 
         remove_stale_connection(dir);
     }
     let wake = ctx.clone();
-    // The launcher's app list names FilmCraft by its catalog id, the same as the Nightly profile's.
+    // The launcher's app list names VE FrameBot AI by its catalog id, the same as the Nightly profile's.
     let switch = AgentSwitch::watch(profile_root::APP_ID, move || wake.request_repaint());
     match control_port {
         Some(port) => filmcraft_ui_egui::agents::Agents::managed_by_launch(port, switch),

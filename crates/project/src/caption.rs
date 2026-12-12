@@ -1,6 +1,6 @@
 //! Caption tracks.
 //!
-//! Premiere keeps captions in their own track area above the video tracks. A [`CaptionTrack`] has a
+//! VE FrameBot AI keeps captions in their own track area above the video tracks. A [`CaptionTrack`] has a
 //! format (Subtitle, CEA-608, CEA-708, Teletext), a track style (font, size, colour, background box,
 //! position) and a list of [`Caption`] blocks with exact in/out times in sequence ticks. Captions on
 //! one track never overlap (like track items); [`CaptionTrack::check`] verifies it.
@@ -13,7 +13,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::{ClipId, TrackId};
 
-/// Caption stream format of a track (Premiere's "Caption Format" choices).
+/// Caption stream format of a track (VE FrameBot AI's "Caption Format" choices).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum CaptionFormat {
     /// Open/sidecar subtitles (SRT, WebVTT).
@@ -70,7 +70,7 @@ pub enum CaptionAnchor {
     Bottom,
 }
 
-/// Track-level caption style (Premiere's caption track style / Essential Graphics text settings).
+/// Track-level caption style (VE FrameBot AI's caption track style / Essential Graphics text settings).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct CaptionStyle {

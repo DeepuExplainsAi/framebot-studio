@@ -1,5 +1,5 @@
 //! Camera raw source settings: how DNG footage (stills, CinemaDNG folders and CinemaDNG in MXF) is
-//! developed. The parity reference is Premiere's Source Settings for camera raw formats (white
+//! developed. The parity reference is VE FrameBot AI's Source Settings for camera raw formats (white
 //! balance, exposure, highlights, decode quality, output colour space), taken from Adobe's public
 //! help only. A project stores them per media item (`Interpretation::raw`); the media pool opens
 //! the item's source and asks it for a copy developed with them

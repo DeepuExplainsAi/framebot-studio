@@ -412,7 +412,7 @@ fn toggle_animation_seeds_a_key_with_explicit_interpolation() {
 
 /// `effects.addKeyframe` is the keyframe diamond of Effect Controls and Properties: it adds a
 /// keyframe at the playhead or removes the one there, and the value then follows the keyframes
-/// that are left (Premiere's Add/Remove Keyframe), unlike the stopwatch, which drops them all.
+/// that are left (VE FrameBot AI's Add/Remove Keyframe), unlike the stopwatch, which drops them all.
 #[test]
 fn add_keyframe_toggles_the_keyframe_at_the_playhead() {
     let mut s = demo();
@@ -1534,7 +1534,7 @@ fn applying_a_transition_respects_the_alignment() {
     assert_eq!(*s.project, before);
 }
 
-/// #484: Enable flips each selected clip on its own, as in Premiere. With one enabled and one
+/// #484: Enable flips each selected clip on its own, as in VE FrameBot AI. With one enabled and one
 /// disabled clip selected it swaps them, instead of first making both the same.
 #[test]
 fn enable_flips_each_selected_clip() {

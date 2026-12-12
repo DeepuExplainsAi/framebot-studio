@@ -465,7 +465,7 @@ pub fn source_par(project: &Project, item: ItemId) -> Option<(u32, u32)> {
 ///
 /// `src` is the source's size in its own (storage) pixels and `src_par` their pixel aspect ratio
 /// (`None`: the sequence's, for graphics and adjustment layers). Motion works in square display
-/// units, as Premiere's does: the Anchor Point is in source pixels and the Position in sequence
+/// units, as VE FrameBot AI's does: the Anchor Point is in source pixels and the Position in sequence
 /// pixels, but Scale and Rotation see the picture at its display aspect, so a 1440 x 1080 clip with
 /// 4:3 pixels covers a 1920 x 1080 square-pixel frame at 100 %, and a square-pixel clip in a 4:3
 /// sequence is narrowed to its display width. Scale to Frame Size fits the display size too.
@@ -781,7 +781,7 @@ pub(crate) fn base_layer(
                     }
                 },
                 // A nested sequence shows its captions wherever it is nested, as part of its
-                // picture (Premiere does the same), whether or not the outer sequence shows its own.
+                // picture (VE FrameBot AI does the same), whether or not the outer sequence shows its own.
                 None => render_seq(project, nested, ft, RenderOptions { captions: true, ..sub }, sources),
             }
         }

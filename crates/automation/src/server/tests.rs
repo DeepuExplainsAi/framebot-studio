@@ -562,7 +562,7 @@ async fn live_without_the_switch_works_without_a_window() {
 }
 
 /// Switch on but the app closed (a connection file a crashed launch left, nothing listening): the
-/// closed-app choice saved in FilmCraft's preferences decides.
+/// closed-app choice saved in VE FrameBot AI's preferences decides.
 #[tokio::test]
 async fn live_with_the_app_closed_follows_the_saved_choice() {
     let dir = tempfile::tempdir().unwrap();
@@ -578,7 +578,7 @@ async fn live_with_the_app_closed_follows_the_saved_choice() {
 }
 
 /// `agent_folders` tells the folders the window gives agents (the person's, else the default
-/// agent folder) and that FilmCraft doesn't hold agents to them.
+/// agent folder) and that VE FrameBot AI doesn't hold agents to them.
 #[tokio::test]
 async fn agent_folders_names_the_saved_folders_and_that_they_are_not_enforced() {
     let dir = tempfile::tempdir().unwrap();

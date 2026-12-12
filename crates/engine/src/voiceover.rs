@@ -1,6 +1,6 @@
 //! Voice-over recording (the timeline track header's Voice-over Record button).
 //!
-//! Recording follows Premiere's model: a *record point* R (the playhead, or the sequence In point
+//! Recording follows VE FrameBot AI's model: a *record point* R (the playhead, or the sequence In point
 //! when In/Out are set: punch-in / punch-out), playback starts a pre-roll before it at the
 //! *capture start* C = max(0, R − pre-roll), the input is captured from C, and when recording stops
 //! (or playback reaches the Out point) the audio from R on is written to a WAV file, imported and

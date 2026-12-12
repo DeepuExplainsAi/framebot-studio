@@ -316,13 +316,13 @@ impl FilmcraftMcp {
     /// Why a tool that needs the open window has none in this session.
     fn no_window(&self) -> String {
         match &*self.backend {
-            Backend::Live(_) => "this tool needs the open FilmCraft window, and this MCP session works without one: agents aren't turned on \
-                 for FilmCraft (Settings ▸ AI Integrations, or with the suite's AI-MCP flag the FrameBot AI's AI agents switch), \
-                 or FilmCraft was closed and Settings ▸ AI Integrations ▸ When FilmCraft \
+            Backend::Live(_) => "this tool needs the open VE FrameBot AI window, and this MCP session works without one: agents aren't turned on \
+                 for VE FrameBot AI (Settings ▸ AI Integrations, or with the suite's AI-MCP flag the FrameBot AI's AI agents switch), \
+                 or VE FrameBot AI was closed and Settings ▸ AI Integrations ▸ When VE FrameBot AI \
                  Is Closed is set to work without a window (or `--when-closed headless`). The session stays without a window; start a new \
-                 MCP session once FilmCraft is open"
+                 MCP session once VE FrameBot AI is open"
                 .into(),
-            _ => "this tool needs the open FilmCraft window: turn on agents in FilmCraft's Settings ▸ AI Integrations (with the suite's \
+            _ => "this tool needs the open VE FrameBot AI window: turn on agents in VE FrameBot AI's Settings ▸ AI Integrations (with the suite's \
                  AI-MCP flag: FrameBot AI › Settings › AI agents) and run plain `filmcraft-cli mcp` (without --headless)"
                 .into(),
         }
@@ -623,7 +623,7 @@ fn headless_folders(f: &craft::control::agents::HeadlessFolders) -> craft::contr
     folders
 }
 
-/// `agent_folders`' answer: the folders, and that FilmCraft does not hold agents to them yet, so the
+/// `agent_folders`' answer: the folders, and that VE FrameBot AI does not hold agents to them yet, so the
 /// agent is not told a limit is enforced that isn't.
 fn folders_reply(mut folders: Value) -> Value {
     folders["confined"] = json!(false);

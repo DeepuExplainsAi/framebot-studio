@@ -3,7 +3,7 @@
 //! A project file is UTF-8 JSON with an explicit schema version:
 //!
 //! ```json
-//! { "format": "filmcraft.project", "schema_version": 2, "generator": "FilmCraft 0.1.0", "project": { … } }
+//! { "format": "filmcraft.project", "schema_version": 2, "generator": "VE FrameBot AI 0.1.0", "project": { … } }
 //! ```
 //!
 //! - **Versioning.** [`SCHEMA_VERSION`] is the version this build writes. Older files are upgraded on
@@ -42,11 +42,11 @@
 //! - **v16**: marker authors, named project swatches, and exact marker/clip hex colors.
 //! - **v17**: optional marker URLs, independent of notes and retained across marker-type changes.
 //! - **v18**: camera raw Source Settings on media items (`Interpretation::raw`, #1078), defined in
-//!   storytold/craft-libs. Absent settings use the values from the footage. Builds from before the
+//!   framebot/craft-libs. Absent settings use the values from the footage. Builds from before the
 //!   craft-libs pin move also wrote Script items as v18; those files read as v18 here and upgrade.
 //! - **v19**: Script Project items with linked takes, marks, and independently positioned thumbnails
-//!   (#2726), defined in storytold/craft-libs.
-//! - **v20**: mask colour ranges, defined in storytold/craft-libs. This build keeps a mask's range as read
+//!   (#2726), defined in framebot/craft-libs.
+//! - **v20**: mask colour ranges, defined in framebot/craft-libs. This build keeps a mask's range as read
 //!   (`Mask::color`) and writes it back unchanged; it does not apply it yet.
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]

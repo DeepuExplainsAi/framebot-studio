@@ -54,9 +54,9 @@ pub fn pan51_default(key: &str, channels: crate::AudioChannels) -> Option<f64> {
     }
 }
 
-/// At most this many insert effects per strip (Premiere's effect slots 1–5).
+/// At most this many insert effects per strip (VE FrameBot AI's effect slots 1–5).
 pub const MAX_INSERTS: usize = 5;
-/// At most this many sends per strip (Premiere's send slots 1–5).
+/// At most this many sends per strip (VE FrameBot AI's send slots 1–5).
 pub const MAX_SENDS: usize = 5;
 /// Fader range (dB): the Track Mixer's scale runs from −∞ to +15 dB (Clip Mixer and Mix too).
 pub const FADER_MAX_DB: f64 = 15.0;

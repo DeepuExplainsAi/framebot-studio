@@ -395,7 +395,7 @@ pub(crate) fn bounded_sample_rate(rate: u32) -> u32 {
     rate.clamp(1_000, 768_000)
 }
 
-/// Fastest varispeed a clip is read at (Premiere's 10 000 %): a project can store any number, and
+/// Fastest varispeed a clip is read at (VE FrameBot AI's 10 000 %): a project can store any number, and
 /// the speed multiplies the source window a playback block requests.
 const MAX_CLIP_SPEED: f64 = 100.0;
 

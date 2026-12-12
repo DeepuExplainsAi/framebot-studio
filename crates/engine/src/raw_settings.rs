@@ -1,5 +1,5 @@
 //! Camera raw Source Settings (Clip ▸ Source Settings…): how DNG footage (stills, CinemaDNG
-//! folders, CinemaDNG in MXF) is developed, per media item. Behaviour follows Premiere's Source
+//! folders, CinemaDNG in MXF) is developed, per media item. Behaviour follows VE FrameBot AI's Source
 //! Settings for camera raw formats as Adobe's public help describes it: the settings belong to
 //! the source, so every clip of the item changes, and they are one undoable change.
 //!

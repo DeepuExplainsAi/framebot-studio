@@ -332,7 +332,7 @@ fn has_footage(s: &Session) -> std::result::Result<(), String> {
 
 /// Media items addressed by `items`, else the Project panel selection, else the media of the
 /// selected timeline clips. A subclip stands for the media its chain of subclips ends in, whose
-/// footage it shows, as in Premiere.
+/// footage it shows, as in VE FrameBot AI.
 pub(crate) fn footage_targets(s: &Session, p: &Value) -> Vec<ItemId> {
     let media = |i: &ItemId| s.project.item(*i).is_some_and(|it| matches!(it.kind, ItemKind::Media(_)));
     let footage = |i: ItemId| s.project.resolve_media(i).map(|(root, _, _)| root);

@@ -935,7 +935,7 @@ impl SettingsModel<'_> {
             );
         } else if !mcp_flag {
             // Without the flag FrameBot AI's own consent lets agents in (`integrations.connectAgents`, off by
-            // default, as PhotoCraft's); the shared page below then shows Allow Agent Control and Control
+            // default, as FrameBot AI's); the shared page below then shows Allow Agent Control and Control
             // Port. This checkbox, a line on what it does and where the link stands come first.
             let key = "integrations.connectAgents";
             let on = get(&self.draft.values, key).as_bool().unwrap_or(false);

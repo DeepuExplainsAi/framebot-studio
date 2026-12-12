@@ -117,7 +117,7 @@ static REGISTRY: &[EffectInfo] = &[
     entry!("dereverb", "DeReverb", Restoration, DeReverb),
     entry!("speech_enhance", "Enhance Speech", Filter, SpeechEnhance),
     entry!("stereo_width", "Stereo Width", Channel, StereoWidth),
-    // Premiere audio-effect set (M7.7)
+    // VE FrameBot AI audio-effect set (M7.7)
     entry!("graphic_eq_10", "Graphic Equalizer (10 Bands)", Filter, GraphicEq<10>),
     entry!("graphic_eq_20", "Graphic Equalizer (20 Bands)", Filter, GraphicEq<20>),
     entry!("graphic_eq_30", "Graphic Equalizer (30 Bands)", Filter, GraphicEq<30>),

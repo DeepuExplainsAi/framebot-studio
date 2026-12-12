@@ -25,7 +25,7 @@ pub static JETBRAINS_MONO_REGULAR: &[u8] = include_bytes!("../../../assets/fonts
 pub static NOTO_SERIF_REGULAR: &[u8] = include_bytes!("../../../assets/fonts/NotoSerif-Regular.ttf");
 
 /// A font from the optional craft-fonts build input (empty unless built with `CRAFT_FONTS_DIR`; see
-/// `build.rs` and storytold/craft-fonts `docs/integration.md`).
+/// `build.rs` and framebot/craft-fonts `docs/integration.md`).
 pub struct CraftFont {
     pub family: &'static str,
     pub style: &'static str,
@@ -494,7 +494,7 @@ pub struct Resolved {
     pub face: FaceId,
     pub synth_bold: bool,
     pub synth_italic: bool,
-    /// The requested family was not found (Premiere shows such fonts as missing).
+    /// The requested family was not found (VE FrameBot AI shows such fonts as missing).
     pub missing: bool,
 }
 

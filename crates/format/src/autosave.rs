@@ -1,4 +1,4 @@
-//! Auto-save file naming and rotation (Premiere behaviour).
+//! Auto-save file naming and rotation (VE FrameBot AI behaviour).
 //!
 //! Auto-saves go to an `Auto-Save` folder next to the project, named
 //! `<project name>-YYYY-MM-DD_HH-MM-SS-<unix seconds>.fcproj` (local wall-clock time, then the real

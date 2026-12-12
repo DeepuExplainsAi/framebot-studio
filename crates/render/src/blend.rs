@@ -1,4 +1,4 @@
-//! Blend modes (Premiere's 27), composited on premultiplied linear-light images.
+//! Blend modes (VE FrameBot AI's 27), composited on premultiplied linear-light images.
 //!
 //! Normal is computed in linear light. The other modes are defined on display-encoded values (as
 //! artists expect from every editing app), so their math runs on sRGB-encoded straight colour and

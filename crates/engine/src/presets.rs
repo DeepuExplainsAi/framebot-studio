@@ -1,4 +1,4 @@
-//! Effect presets (Premiere's Presets bin): one or more configured effects — parameters,
+//! Effect presets (VE FrameBot AI's Presets bin): one or more configured effects — parameters,
 //! keyframes and masks — saved under a name and applied to clips.
 //!
 //! - **Keyframes.** Times are stored relative to the in point of the clip the preset was saved
@@ -32,7 +32,7 @@ use crate::{EngineError, Result, Session};
 
 pub const FILE_FORMAT: &str = "filmcraft.effect-presets";
 const LIBRARY_FILE: &str = "effect-presets.json";
-/// Premiere `.prfpset` (and FrameBot AI `.json`) files dropped in this folder are detected and
+/// VE FrameBot AI `.prfpset` (and FrameBot AI `.json`) files dropped in this folder are detected and
 /// loaded automatically on start-up (and by `presets.scan`).
 pub const LIBRARY_DIR: &str = "Effect Presets";
 const LIBRARY_INDEX: &str = "effect-preset-library.json";
@@ -508,7 +508,7 @@ fn file_bytes(presets: &[EffectPreset]) -> Vec<u8> {
     serde_json::to_vec_pretty(&f).unwrap_or_default()
 }
 
-/// Whether `path` or `bytes` represents an effect preset file (Premiere `.prfpset` XML or FrameBot AI JSON).
+/// Whether `path` or `bytes` represents an effect preset file (VE FrameBot AI `.prfpset` XML or FrameBot AI JSON).
 pub fn is_preset_file(path: &Path, bytes: &[u8]) -> bool {
     if path.extension().and_then(|e| e.to_str()).is_some_and(|e| e.eq_ignore_ascii_case("prfpset")) {
         return true;
@@ -531,7 +531,7 @@ pub fn is_preset_file(path: &Path, bytes: &[u8]) -> bool {
     false
 }
 
-/// Read a preset file, detecting Premiere `.prfpset` XML and FrameBot AI JSON by content (the
+/// Read a preset file, detecting VE FrameBot AI `.prfpset` XML and FrameBot AI JSON by content (the
 /// extension is not trusted). The XML path reports presets it had to skip and parameters the
 /// target effects do not have.
 pub fn parse_file_detailed(bytes: &[u8]) -> std::result::Result<crate::prfpset::PrfpsetImport, String> {

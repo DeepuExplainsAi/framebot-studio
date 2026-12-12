@@ -1,21 +1,21 @@
-//! Adobe Premiere Pro effect preset (`.prfpset`) reader.
+//! Adobe VE FrameBot AI effect preset (`.prfpset`) reader.
 //!
 //! A `.prfpset` is an XML `<PremiereData>` object graph: a bin tree whose leaves are
 //! `FilterPresetItem`s. Each item holds one or more `FilterPreset`s, and each `FilterPreset`
 //! names an effect (`FilterMatchName`) and points at a `VideoFilterComponent` /
 //! `AudioFilterComponent` carrying the parameter values and keyframes.
 //!
-//! FrameBot AI has no plugin API, so this reader maps Premiere effects and parameters onto the
+//! FrameBot AI has no plugin API, so this reader maps VE FrameBot AI effects and parameters onto the
 //! built-in ones:
 //!
 //! * effects: known match names first, then a normalised comparison with the built-in display
 //!   names (so `AE.ADBE Black & White`, `AE.BCC_BLACKANDWHITE` and a component display name of
 //!   `BCC+Black and White` all reach the same effect);
-//! * parameters: stable Premiere parameter ids where we know them, otherwise parameter names in
+//! * parameters: stable VE FrameBot AI parameter ids where we know them, otherwise parameter names in
 //!   English and Spanish (and common synonyms), so localised presets work too.
 //!
 //! A preset whose effects have no FrameBot AI counterpart is *skipped*, not fatal: the import
-//! reports which effects were missing (Premiere itself refuses to apply a preset when a third-party
+//! reports which effects were missing (VE FrameBot AI itself refuses to apply a preset when a third-party
 //! plugin is not installed). Parameters the target effect does not have are reported per preset.
 //!
 //! The reader treats the file as hostile input: bounded recursion, checked arithmetic, no panics,
@@ -48,7 +48,7 @@ const DEFAULT_DURATION: i64 = 5 * TICKS_PER_SECOND;
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct SkippedPreset {
     pub name: String,
-    /// The effects as Premiere names them, e.g. `BCC+Black and White (AE.BCC_BLACKANDWHITE)`.
+    /// The effects as VE FrameBot AI names them, e.g. `BCC+Black and White (AE.BCC_BLACKANDWHITE)`.
     pub effects: Vec<String>,
     pub reason: String,
 }
@@ -78,7 +78,7 @@ impl PrfpsetImport {
 
 type Objects<'a, 'input> = HashMap<&'input str, Node<'a, 'input>>;
 
-/// Parse a Premiere `.prfpset` XML document.
+/// Parse a VE FrameBot AI `.prfpset` XML document.
 pub fn parse_prfpset(text: &str) -> Result<PrfpsetImport, String> {
     let text = text.strip_prefix('\u{feff}').unwrap_or(text);
     let doc = Document::parse(text).map_err(|e| format!("not valid XML: {e}"))?;
@@ -134,7 +134,7 @@ pub fn parse_prfpset(text: &str) -> Result<PrfpsetImport, String> {
         }
     }
 
-    // Premiere allows two presets with the same name in the same bin. Keep both by giving the
+    // VE FrameBot AI allows two presets with the same name in the same bin. Keep both by giving the
     // later ones a numeric suffix (the import is still idempotent because the suffix is stable).
     let mut names: HashSet<String> = HashSet::new();
     for preset in &mut out.presets {
@@ -214,7 +214,7 @@ fn collect_entries<'a, 'input>(doc: &'a Document<'input>, objects: &Objects<'a, 
     out
 }
 
-/// Recursively traverse a Premiere bin hierarchy to collect leaf preset items.
+/// Recursively traverse a VE FrameBot AI bin hierarchy to collect leaf preset items.
 fn walk_tree<'a, 'input>(
     node: Node<'a, 'input>,
     path: &mut Vec<String>,
@@ -233,7 +233,7 @@ fn walk_tree<'a, 'input>(
                 return;
             }
             let name = tree_item_name(node).unwrap_or_default();
-            // The outer "Root"/"Presets" containers are Premiere's scaffolding, not user bins.
+            // The outer "Root"/"Presets" containers are VE FrameBot AI's scaffolding, not user bins.
             let scaffold = is_scaffold_bin(node, &name, path.is_empty());
             let push = !name.is_empty() && !scaffold;
             if push {
@@ -285,7 +285,7 @@ fn is_scaffold_bin(node: Node<'_, '_>, name: &str, path_is_empty: bool) -> bool 
     false
 }
 
-/// Match localized names of the top-level Premiere Presets folder.
+/// Match localized names of the top-level VE FrameBot AI Presets folder.
 fn is_presets_bin(name: &str) -> bool {
     let lower = name.trim().to_ascii_lowercase();
     matches!(
@@ -444,7 +444,7 @@ fn unsupported_name(match_name: &str, display: &str) -> String {
 
 // ---------------------------------------------------------------- components
 
-/// Parse a Premiere component node into a FrameBot AI `EffectInstance`.
+/// Parse a VE FrameBot AI component node into a FrameBot AI `EffectInstance`.
 fn parse_component<'a, 'input>(
     effect_id: &str,
     match_name: &str,
@@ -476,7 +476,7 @@ fn parse_component<'a, 'input>(
         let Some(node) = param.attribute("ObjectRef").and_then(|r| objects.get(r)).copied() else { continue };
         let Some(raw) = RawParam::read(node) else { continue };
         // Known ids that map to nothing on purpose (a duplicate blend-mode control, sampling
-        // options Premiere stores but the built-in effect does not expose): ignore silently.
+        // options VE FrameBot AI stores but the built-in effect does not expose): ignore silently.
         if is_adbe && matches!(param_by_premiere_id(effect_id, raw.id), Some("")) {
             continue;
         }
@@ -527,7 +527,7 @@ impl RawParam {
 
 // ---------------------------------------------------------------- effect mapping
 
-/// Resolve a Premiere match name or display name to a FrameBot AI effect ID.
+/// Resolve a VE FrameBot AI match name or display name to a FrameBot AI effect ID.
 fn resolve_effect(match_name: &str, display: &str) -> Option<&'static str> {
     if let Some(id) = explicit_effect(match_name)
         && let Some(def) = find_effect(id).filter(|d| !is_layer_id(d.id))
@@ -555,7 +555,7 @@ fn resolve_effect(match_name: &str, display: &str) -> Option<&'static str> {
     None
 }
 
-/// Match names whose stable Premiere name is not the built-in display name.
+/// Match names whose stable VE FrameBot AI name is not the built-in display name.
 fn explicit_effect(match_name: &str) -> Option<&'static str> {
     let m = match_name.trim();
     let lower = m.to_ascii_lowercase();
@@ -584,7 +584,7 @@ fn explicit_effect(match_name: &str) -> Option<&'static str> {
         "ae.bcc_glow" | "ae.s_glow" => "wonder_glow",
         "ae.bcc_blur" | "ae.s_blur" => "gaussian_blur",
         "ae.bcc_sharpen" | "ae.s_sharpen" => "sharpen",
-        // Audio filters whose Premiere match names are internal identifiers.
+        // Audio filters whose VE FrameBot AI match names are internal identifiers.
         "internal lowpass stereo" | "internal lowpass mono" | "internal lowpass 5.1" => "lowpass",
         "internal highpass stereo" | "internal highpass mono" | "internal highpass 5.1" => "highpass",
         "internal bass stereo" | "internal bass mono" | "internal bass 5.1" => "bass",
@@ -666,7 +666,7 @@ fn loose_effect_eq(a: &str, b: &str) -> bool {
 
 // ---------------------------------------------------------------- param mapping
 
-/// Resolve a Premiere parameter name or ID to an effect's parameter definition.
+/// Resolve a VE FrameBot AI parameter name or ID to an effect's parameter definition.
 fn resolve_param(
     def: &filmcraft_project::EffectDef,
     effect_id: &str,
@@ -697,7 +697,7 @@ fn resolve_param(
             }
         }
     }
-    // Last resort: a few effects use an unnamed first parameter in Premiere (e.g. Crop's zoom),
+    // Last resort: a few effects use an unnamed first parameter in VE FrameBot AI (e.g. Crop's zoom),
     // so fall back to the parameter at the same index only when the names gave us nothing and the
     // effect is small enough that a positional match cannot silently mix up a large parameter list.
     if key.is_empty()
@@ -710,7 +710,7 @@ fn resolve_param(
     None
 }
 
-/// Stable Premiere parameter ids, for effects whose ids are known. `""` means "known, ignore".
+/// Stable VE FrameBot AI parameter ids, for effects whose ids are known. `""` means "known, ignore".
 fn param_by_premiere_id(effect_id: &str, id: i32) -> Option<&'static str> {
     let target = match effect_id {
         "transform" => match id {
@@ -1065,7 +1065,7 @@ fn parse_param(pdef: &ParamDef, effect_id: &str, premiere_id: i32, raw: &RawPara
         }
         ParamKind::Bool => {
             let base = static_text.map(parse_bool).or_else(|| pdef.default.as_bool()).unwrap_or(false);
-            // Premiere stores "Use Composition's Shutter Angle"; FrameBot AI stores the opposite.
+            // VE FrameBot AI stores "Use Composition's Shutter Angle"; FrameBot AI stores the opposite.
             let base = if effect_id == "transform" && premiere_id == 9 { !base } else { base };
             Some(Param::new(ParamValue::Bool(base)))
         }
@@ -1094,13 +1094,13 @@ fn finish_param(mut base: ParamValue, mut keys: Vec<Keyframe>) -> Option<Param> 
     Some(Param { value: base, keyframes: keys })
 }
 
-/// Unit conversions between Premiere's stored ranges and FrameBot AI's.
+/// Unit conversions between VE FrameBot AI's stored ranges and FrameBot AI's.
 fn convert_float(effect_id: &str, premiere_id: i32, value: f64) -> f64 {
     if !value.is_finite() {
         return 0.0;
     }
     if effect_id == "drop_shadow" && premiere_id == 2 {
-        // Premiere stores Drop Shadow opacity as 0..255 even though it shows 0..100 %.
+        // VE FrameBot AI stores Drop Shadow opacity as 0..255 even though it shows 0..100 %.
         return (value * 100.0 / 255.0).clamp(0.0, 100.0);
     }
     if effect_id == "vr_glow" && premiere_id == 2 {
@@ -1116,7 +1116,7 @@ fn choice_index(effect_id: &str, param: &str, value: f64) -> u32 {
         return 0;
     }
     let n = value as u32;
-    // Premiere's opacity blend-mode enum numbers Normal as 18; the rest of the list is not
+    // VE FrameBot AI's opacity blend-mode enum numbers Normal as 18; the rest of the list is not
     // guaranteed to match FrameBot AI's, so only the common default is translated.
     if effect_id == "opacity" && param == "blend" && n == 18 {
         return 0;
@@ -1189,11 +1189,11 @@ fn parse_point(text: &str) -> Option<Vec2> {
     if !x.is_finite() || !y.is_finite() {
         return None;
     }
-    // Premiere stores geometry as normalised 0..1 coordinates. A few effects already use pixels.
+    // VE FrameBot AI stores geometry as normalised 0..1 coordinates. A few effects already use pixels.
     if (-2.0..=2.0).contains(&x) && (-2.0..=2.0).contains(&y) { Some(Vec2::new(x * 1920.0, y * 1080.0)) } else { Some(Vec2::new(x, y)) }
 }
 
-/// Parse a Premiere 64-bit color integer into RGBA float components.
+/// Parse a VE FrameBot AI 64-bit color integer into RGBA float components.
 fn parse_color(text: &str) -> Option<[f32; 4]> {
     let trimmed = text.trim();
     if trimmed.is_empty() || trimmed == "0" {
@@ -1231,7 +1231,7 @@ fn parse_usize(text: &str) -> Option<usize> {
     text.trim().parse::<usize>().ok()
 }
 
-/// Map Premiere keyframe interpolation codes to FrameBot AI `Interpolation` enum.
+/// Map VE FrameBot AI keyframe interpolation codes to FrameBot AI `Interpolation` enum.
 fn parse_interp(code: Option<&str>) -> Interpolation {
     match code.map(str::trim) {
         Some("0") => Interpolation::Linear,

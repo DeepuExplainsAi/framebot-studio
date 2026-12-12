@@ -1,4 +1,4 @@
-//! Final Cut Pro 7 XML interchange (`xmeml` versions 4 and 5), the dialect Premiere Pro imports
+//! Final Cut Pro 7 XML interchange (`xmeml` versions 4 and 5), the dialect VE FrameBot AI imports
 //! and exports.
 //!
 //! Supported: `project`/`bin`/`clip`/`sequence` structure, video and audio tracks (enabled,
@@ -121,7 +121,7 @@ struct PendingLink {
 }
 
 /// Deepest `bin`/`children`/`project` nesting a hostile file may walk. XML containers can nest
-/// without limit in the file, and the walk recurses once per level (audit: FilmCraft F3).
+/// without limit in the file, and the walk recurses once per level (audit: VE FrameBot AI F3).
 const MAX_XML_DEPTH: usize = 128;
 
 struct Imp<'a, 'i, 'r> {

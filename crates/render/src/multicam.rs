@@ -39,7 +39,7 @@ pub struct PageLayout {
 
 /// Layout of page `page` of a grid of `n` shown angles. `side` fixes the grid (2 = 2×2, 3 = 3×3,
 /// 4 = 4×4); `None` is automatic: the smallest square grid that holds every angle, up to 4×4, and
-/// pages of 16 beyond that (Premiere pages a multi-camera source with more than 16 angles).
+/// pages of 16 beyond that (VE FrameBot AI pages a multi-camera source with more than 16 angles).
 pub fn page_layout(n: usize, side: Option<usize>, page: usize) -> PageLayout {
     let (cols, rows) = match side {
         Some(s) => (s.clamp(1, 4), s.clamp(1, 4)),

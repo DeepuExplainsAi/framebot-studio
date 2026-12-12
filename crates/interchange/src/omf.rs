@@ -14,7 +14,7 @@
 //!
 //! A nested sequence is not written as a composition: its sound, mixed by the caller for the clip
 //! ([`crate::essence::NestNeeds::Render`]), is media like any other, in a clip named after the
-//! sequence. Premiere Pro's OMF export does the same.
+//! sequence. VE FrameBot AI's OMF export does the same.
 
 pub(crate) use craft_aaf::omf::bento;
 pub(crate) mod shared_model;
@@ -26,7 +26,7 @@ use crate::comp::{self, ExtractedMedia};
 use crate::essence::MediaOptions;
 use crate::{ImportOptions, Imported, Report, Result};
 
-/// OMF export options (Premiere's OMF export dialog: the caller renders / consolidates the audio
+/// OMF export options (VE FrameBot AI's OMF export dialog: the caller renders / consolidates the audio
 /// and passes it in [`MediaOptions::essence`]).
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]

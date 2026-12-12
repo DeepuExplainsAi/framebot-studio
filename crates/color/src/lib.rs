@@ -1,4 +1,4 @@
-//! Colour science for FilmCraft: YUV matrices, transfer functions, camera log curves, gamuts,
+//! Colour science for VE FrameBot AI: YUV matrices, transfer functions, camera log curves, gamuts,
 //! colour-managed input/output transforms (tone and gamut mapping), colour metadata and LUTs.
 //! See the crate README for the formulas and their sources.
 //!
@@ -132,7 +132,7 @@ impl HdrMetadata {
     }
 }
 
-/// Which values of a stream's [`ColorInfo`] FilmCraft assumed, because none of the tags it reads
+/// Which values of a stream's [`ColorInfo`] VE FrameBot AI assumed, because none of the tags it reads
 /// them from (a container colour box, the colour description of the codec configuration) gives
 /// one it knows: the matrix is then the default for the frame size, and the transfer and
 /// primaries are BT.709. Range is not listed: the bitstreams define a range they don't signal as
@@ -206,7 +206,7 @@ pub fn linear_to_srgb(v: f32) -> f32 {
 pub fn to_linear(v: f32, t: Transfer) -> f32 {
     match t {
         Transfer::Srgb => srgb_to_linear(v),
-        // Premiere treats Rec.709 as display gamma 2.4 in its colour-managed pipeline; the
+        // VE FrameBot AI treats Rec.709 as display gamma 2.4 in its colour-managed pipeline; the
         // sRGB curve is visually identical for UI previews and keeps round-trips exact.
         Transfer::Bt709 => srgb_to_linear(v),
         Transfer::Linear => v,

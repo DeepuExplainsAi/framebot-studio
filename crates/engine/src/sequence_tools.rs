@@ -63,7 +63,7 @@ fn query(id: &'static str, label: &'static str, params: &'static str, run: Run) 
 }
 
 /// Insert this module's commands into the registry after their anchors, so the menus list them in
-/// Premiere's order.
+/// VE FrameBot AI's order.
 pub(crate) fn splice(v: &mut Vec<CommandSpec>) {
     for (anchor, specs) in groups() {
         let at = v.iter().position(|c| c.id == anchor).map(|i| i + 1).unwrap_or(v.len());
@@ -646,7 +646,7 @@ fn make_subsequence(s: &mut Session, p: &Value) -> Result<Value> {
         }
         nq.check().map_err(EngineError::Other)?;
         st.project_selection = vec![nid];
-        // like Premiere: the subsequence is loaded in the Source Monitor, ready to edit from
+        // like VE FrameBot AI: the subsequence is loaded in the Source Monitor, ready to edit from
         st.source_item = Some(nid);
         st.source_playhead = Tick::ZERO;
         Ok(nid)
@@ -659,7 +659,7 @@ fn make_subsequence(s: &mut Session, p: &Value) -> Result<Value> {
 
 /// The nest toggle off ("Insert and overwrite sequences as nests or individual clips"): edit the
 /// clips of sequence `item` that lie in `range` of it into the active sequence at `at`, instead of
-/// one nested clip. As in Premiere, the clips come with their transitions and links; the source's
+/// one nested clip. As in VE FrameBot AI, the clips come with their transitions and links; the source's
 /// tracks that hold clips go to consecutive tracks from `vdest` / `adest` up (source V1 and V3
 /// land on the destination track and the one above it), and tracks that are missing are added.
 /// A kind without a destination track is left out.
@@ -807,7 +807,7 @@ fn placement(p: &Value, key: &str, letter: char, len: usize) -> Result<usize> {
 }
 
 /// Give the tracks that still carry a default name (`<prefix> <number>`) the number of their
-/// place, as Premiere numbers its tracks; a track the user named keeps its name.
+/// place, as VE FrameBot AI numbers its tracks; a track the user named keeps its name.
 fn renumber(tracks: &mut [filmcraft_project::Track], prefix: &str) {
     for (i, t) in tracks.iter_mut().enumerate() {
         let default = t.name.strip_prefix(prefix).and_then(|r| r.strip_prefix(' ')).is_some_and(|n| !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit()));

@@ -22,7 +22,7 @@ pub mod hdr;
 pub mod psd;
 mod ycbcr_tiff;
 
-/// Default still duration (Premiere's preference default is 5 seconds).
+/// Default still duration (VE FrameBot AI's preference default is 5 seconds).
 pub const DEFAULT_STILL_DURATION: Tick = Tick(5 * TICKS_PER_SECOND);
 
 /// Whether `b` (the contents of the file `name`) is a still image we decode.

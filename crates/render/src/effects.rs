@@ -650,7 +650,7 @@ pub(crate) fn lift_scale(l: f32, nl: f32) -> (f32, f32) {
 }
 
 /// Lumetri Color: Basic Correction, Creative, Curves, Color Wheels, HSL Secondary, Vignette and
-/// Creative ▸ Sharpen, in Premiere's order, on the grading signal (normalised to HDR White in PQ /
+/// Creative ▸ Sharpen, in VE FrameBot AI's order, on the grading signal (normalised to HDR White in PQ /
 /// HLG working spaces, so highlights above it are values above 1).
 fn lumetri(img: &mut Image, e: &EffectInstance, cx: &FxCtx) {
     let (basic_on, creative_on, vignette_on) = (on(e, "basic_on"), on(e, "creative_on"), on(e, "vignette_on"));

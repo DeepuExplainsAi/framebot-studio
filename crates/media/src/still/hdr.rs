@@ -66,7 +66,7 @@ pub fn still(name: &str, bytes: &[u8]) -> Result<StillSource> {
     Ok(StillSource { info, frame: Arc::new(frame), orientation: Orientation::NoTransforms })
 }
 
-/// Decode through the shared codec, retaining FilmCraft's image and scratch limits.
+/// Decode through the shared codec, retaining VE FrameBot AI's image and scratch limits.
 pub fn decode(name: &str, b: &[u8]) -> Result<VideoFrame> {
     let mut limits = craft_hdr::Limits::default();
     limits.max_pixels = MAX_PIXELS;

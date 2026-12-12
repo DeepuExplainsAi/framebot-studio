@@ -1,5 +1,5 @@
 //! Minimal Hangul (`.hwpx`, OWPML / KS X 6101) script writer. craft-libs has no `.hwpx` writer yet;
-//! once storytold/craft-libs#3495 lands there as `craft-hwpx`, this document model moves to it.
+//! once framebot/craft-libs#3495 lands there as `craft-hwpx`, this document model moves to it.
 
 use super::Script;
 

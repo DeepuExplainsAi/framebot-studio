@@ -767,7 +767,7 @@ pub(crate) fn transition_name(e: &EffectInstance) -> String {
     e.def().map(|d| filmcraft_project::interchange_name(d).to_string()).unwrap_or_else(|| e.effect.clone())
 }
 
-/// Label from a document label name (Premiere label names; FCP7 names like "Good Take" ignored).
+/// Label from a document label name (VE FrameBot AI label names; FCP7 names like "Good Take" ignored).
 #[cfg(test)]
 pub(crate) fn label_from(s: &str) -> Option<Label> {
     Label::from_name(s.trim())

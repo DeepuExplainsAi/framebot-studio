@@ -1,6 +1,6 @@
 //! Host modes: a page that runs FrameBot AI (as an `<iframe>`, or in its own document) opens
 //! projects in it and stores what it saves instead of the browser downloading. The messages and
-//! the two transports are `craft-web-host`'s (storytold/craft-libs), the same contract as the
+//! the two transports are `craft-web-host`'s (framebot/craft-libs), the same contract as the
 //! other Craft apps' bridges, with the `filmcraft:` prefix. This module is FrameBot AI's part of it.
 //!
 //! - `?host=parent` (an `<iframe>`, such as a Nextcloud app) talks to the same-origin parent over

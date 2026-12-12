@@ -40,7 +40,7 @@ pub fn write_aiff(samples: &[f32], channels: u16, rate: u32, format: SampleForma
 
 /// File name of frame `index` of an image sequence of `count` frames exported to `path`:
 /// the file name's stem followed directly by the zero-padded frame number (at least three
-/// digits, more when the count needs them), starting at 000, like Premiere's numbered stills:
+/// digits, more when the count needs them), starting at 000, like VE FrameBot AI's numbered stills:
 /// `Sequence 01.png` → `Sequence 01000.png`, `Sequence 01001.png`, …
 pub fn image_sequence_path(path: &str, index: u64, count: u64) -> String {
     let p = std::path::Path::new(path);

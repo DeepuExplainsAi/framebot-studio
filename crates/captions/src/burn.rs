@@ -122,7 +122,7 @@ pub fn render_caption(c: &Caption, style: &CaptionStyle, w: usize, h: usize) -> 
     let max_w = w as f32 * 0.9;
     let ts = caption_style(&style.font, &style.font_style, px);
     let mut lines: Vec<String> = Vec::new();
-    // (speaker names are metadata; like Premiere, they are not burned in)
+    // (speaker names are metadata; like VE FrameBot AI, they are not burned in)
     for l in c.plain_lines() {
         lines.extend(wrap(l.trim(), &ts, max_w));
     }
@@ -486,7 +486,7 @@ mod tests {
         let family = if style.font.trim().is_empty() { filmcraft_text::fonts::DEFAULT_FAMILY } else { style.font.trim() };
         let ts = TextStyle { family: family.into(), style: "SemiBold".into(), size: px, ..Default::default() };
         let mut lines: Vec<String> = Vec::new();
-        // (speaker names are metadata; like Premiere, they are not burned in)
+        // (speaker names are metadata; like VE FrameBot AI, they are not burned in)
         for l in c.plain_lines() {
             lines.extend(wrap(l.trim(), &ts, max_w));
         }

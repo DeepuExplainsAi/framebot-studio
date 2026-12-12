@@ -11,14 +11,14 @@
 //! - one timeline slot per video track (picture) and per audio track (sound; one per channel when
 //!   broken out to mono), each a **Sequence** of **Filler**s, **SourceClip**s and **Transition**s
 //!   (Cross Dissolve → `VideoDissolve_2`, Dip to Black → `VideoFadeToBlack`, audio crossfades →
-//!   `MonoAudioDissolve`; the FilmCraft effect id is kept in a tagged value),
+//!   `MonoAudioDissolve`; the VE FrameBot AI effect id is kept in a tagged value),
 //! - clip volume as a `MonoAudioGain` **OperationGroup** around the source clip with an
 //!   `Amplitude` **ConstantValue** or **VaryingValue** (keyframes as control points),
 //! - sequence markers as **CommentMarker**s in an event slot;
 //!
 //! a **CompositionMob** without a usage code for every nested sequence, built the same way (a
 //! clip of the nested sequence is a **SourceClip** that points at that mob, at its first slot of
-//! the clip's kind, with its start in that slot's edit units; Premiere Pro writes nested sequences
+//! the clip's kind, with its start in that slot's edit units; VE FrameBot AI writes nested sequences
 //! this way);
 //!
 //! and for every media item a **MasterMob**, a file **SourceMob** per essence (a CDCI or PCM
@@ -27,8 +27,8 @@
 //! markers on the master mob.
 //!
 //! Import reads the same structures (and the common variations: sequences inside sequences,
-//! selectors, operation groups around clips, legacy data definitions, essence groups, and Premiere
-//! Pro's one video slot holding a nested scope with a segment per video track) into FilmCraft
+//! selectors, operation groups around clips, legacy data definitions, essence groups, and VE FrameBot AI
+//! Pro's one video slot holding a nested scope with a segment per video track) into VE FrameBot AI
 //! sequences (a composition that others use becomes a nested sequence), media items (linked by path; embedded audio is returned as WAV files for the
 //! caller to write) and markers.
 
@@ -46,7 +46,7 @@ use crate::comp::{self, ExtractedMedia};
 use crate::essence::MediaOptions;
 use crate::{ImportOptions, Imported, Report, Result};
 
-/// AAF export options (Premiere's AAF export dialog maps onto [`MediaOptions`]).
+/// AAF export options (VE FrameBot AI's AAF export dialog maps onto [`MediaOptions`]).
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct AafOptions {

@@ -4,7 +4,7 @@
 //! Segments, content hashes and the yellow/red cost estimate come from
 //! [`filmcraft_render::preview`]. A rendered segment is a ProRes 422 QuickTime file named
 //! `<hash>.mov` in the project's preview cache directory, and a rendered part of a segment (In/Out
-//! inside it: Render In to Out renders only In to Out, like Premiere) is `<hash>-<off>-<len>.mov`,
+//! inside it: Render In to Out renders only In to Out, like VE FrameBot AI) is `<hash>-<off>-<len>.mov`,
 //! frames `off..off + len` counted from the segment start. Because the offsets are relative to the
 //! segment, a ripple edit that moves the segment keeps its parts, as it keeps whole previews. The
 //! render bar is green over the rendered frames only; later renders fill the gaps.
@@ -62,7 +62,7 @@ pub struct BarSpan {
 /// Which segments a render command picks.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum RenderMode {
-    /// Red segments in In/Out (Enter), as in Premiere: yellow ones should play in real time, and
+    /// Red segments in In/Out (Enter), as in VE FrameBot AI: yellow ones should play in real time, and
     /// rendering them too can take hours of encoding on a long sequence (#1220).
     EffectsInToOut,
     /// Every segment in In/Out, including no-bar ones.

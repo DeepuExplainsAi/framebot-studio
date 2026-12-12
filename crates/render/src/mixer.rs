@@ -1,6 +1,6 @@
 //! The audio mixer graph (Audio Track Mixer): tracks → submixes → Mix.
 //!
-//! Signal path of every strip, in Premiere's documented order:
+//! Signal path of every strip, in VE FrameBot AI's documented order:
 //!
 //! ```text
 //! track input (clips: gain → clip effects → clip Volume / Channel Volume / Panner, transitions)
@@ -24,7 +24,7 @@
 //! * **Solo.** When any strip is soloed, a strip stays audible if it is soloed or solo-safe, feeds
 //!   (directly or through submixes) a soloed or solo-safe strip, or is fed by one. Everything else
 //!   is solo-muted (silent, sends included). Track mute sits after the pre-fader sends, so
-//!   pre-fader sends of a muted track keep sending, as in Premiere.
+//!   pre-fader sends of a muted track keep sending, as in VE FrameBot AI.
 //! * **Pan law.** Mono tracks pan with the −3 dB constant-power law (centre = −3 dB per side);
 //!   stereo tracks and sends use balance (centre = unity, the far side follows the same
 //!   constant-power curve normalised to the centre).

@@ -7,7 +7,7 @@ pub struct ProjectSettings {
     pub video_display: filmcraft_time::TimeDisplay,
     pub audio_display_samples: bool,
     /// Kept for file compatibility; the editor uses Settings ▸ Timeline (user preferences) for
-    /// still and transition default durations, as Premiere does.
+    /// still and transition default durations, as VE FrameBot AI does.
     pub default_still_duration: Tick,
     pub default_transition_duration_frames: i64,
     pub default_audio_transition_duration: Tick,
@@ -19,7 +19,7 @@ pub struct ProjectSettings {
     pub title_safe: (f64, f64),
     #[serde(default = "action_safe_default")]
     pub action_safe: (f64, f64),
-    /// Project Settings ▸ General ▸ Capture Format (`DV` or `HDV`; informational, FilmCraft has no
+    /// Project Settings ▸ General ▸ Capture Format (`DV` or `HDV`; informational, VE FrameBot AI has no
     /// tape capture). Schema v11.
     #[serde(default = "capture_format_default")]
     pub capture_format: String,

@@ -491,7 +491,7 @@ fn toggle_smooth(s: &mut Session, p: &Value) -> Result<Value> {
     Ok(Value::Null)
 }
 
-/// Round the mask's sharp corners (Premiere 26's rounded rectangle masks): every corner between
+/// Round the mask's sharp corners (VE FrameBot AI 26's rounded rectangle masks): every corner between
 /// two straight edges (or only the listed `vertices`) becomes a circular fillet of `radius`
 /// pixels, shrunk to fit half of each edge. The same corners are rounded in every Mask Path
 /// keyframe so an animated path keeps interpolating. Returns how many corners were rounded.

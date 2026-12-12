@@ -6,7 +6,7 @@
 # computing and video-editing vocabulary (क्लिप, सीक्वेंस, ट्रैक, प्लेहेड, ट्रांज़िशन ...). No
 # proprietary localisation resource, string table or product UI was consulted or copied; add
 # entries the same way. Product, format and technology names (FrameBot AI, ProRes, LUT, AV1 ...) keep
-# their English spelling. AI-assisted; the wording is shared with storytold/craft-i18n
+# their English spelling. AI-assisted; the wording is shared with framebot/craft-i18n
 # (locales/hi/filmcraft.tsv, then locales/hi/common.tsv, at craft-i18n@02f59568), and the rows that
 # catalog lacked were written here the same way.
 
@@ -1682,7 +1682,7 @@
 	JetBrains Mono	JetBrains मोनो
 	Join Through Edits	जोड़ें आर-पार संपादन
 	Join the FrameBot AI Discord	FrameBot AI Discord से जुड़ें
-	Join the FrameBot AI Discord (discord.gg/artcraft)	FrameBot AI Discord से जुड़ें (discord.gg/artcraft)
+	Join the FrameBot AI Discord (www.framebotai.com)	FrameBot AI Discord से जुड़ें (www.framebotai.com)
 	Join the FrameBot AI Discord…	जोड़ें FrameBot AI Discord…
 	Join us on Discord	जोड़ें हमें चालू Discord
 	Justify	जस्टिफ़ाई

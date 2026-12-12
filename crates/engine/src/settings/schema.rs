@@ -215,7 +215,7 @@ const TRACKS: &[(&str, &str)] = &[("useFile", "Use File"), ("mono", "Mono"), ("s
 
 pub const DURATION_UNITS: &[(&str, &str)] = &[("frames", "Frames"), ("seconds", "Seconds")];
 
-/// The Settings categories in Premiere's order (Adobe-cloud-only ones are left out; Plugins is a
+/// The Settings categories in VE FrameBot AI's order (Adobe-cloud-only ones are left out; Plugins is a
 /// stub).
 pub fn categories() -> &'static [Category] {
     CATEGORIES

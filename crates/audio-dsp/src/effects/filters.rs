@@ -273,7 +273,7 @@ pub fn butterworth_q(m: usize, k: usize) -> f32 {
     (1.0 / (2.0 * (std::f64::consts::PI * (2 * k + 1) as f64 / (2 * n) as f64).cos())) as f32
 }
 
-/// Premiere-style parametric equaliser: master gain, high-pass (12–48 dB/oct), low shelf,
+/// VE FrameBot AI-style parametric equaliser: master gain, high-pass (12–48 dB/oct), low shelf,
 /// five peaking bands, high shelf and low-pass (12–48 dB/oct), all RBJ biquads.
 pub struct FullParametricEq {
     pv: ParamValues,

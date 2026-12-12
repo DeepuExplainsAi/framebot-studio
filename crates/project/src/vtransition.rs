@@ -1,7 +1,7 @@
 //! Video transition definitions: the Effects-panel folders (85 transitions in 10 folders, plus
 //! the Legacy folder) and each transition's Effect Controls parameters.
 //!
-//! Transition parameters are not animatable (as in Premiere). Pixel implementations live in
+//! Transition parameters are not animatable (as in VE FrameBot AI). Pixel implementations live in
 //! `filmcraft-render` (`transitions`), looked up by id. Ids are stable: projects reference
 //! transitions by id, so an id is never renamed (a few modern transitions reuse the id of the
 //! transition they replaced, e.g. `push`, `clock_wipe`, `page_peel`; the old behaviour lives on
@@ -27,7 +27,7 @@ pub const VIDEO_TRANSITION_FOLDERS: &[&str] =
 
 /// Category of the legacy transitions (`Legacy > Video Transitions`).
 pub const LEGACY_VIDEO_TRANSITIONS: &[&str] = &["Legacy", "Video Transitions"];
-/// Category of transitions Premiere no longer lists (kept so old projects still render; not shown
+/// Category of transitions VE FrameBot AI no longer lists (kept so old projects still render; not shown
 /// in the Effects panel).
 pub const OBSOLETE_VIDEO_TRANSITIONS: &[&str] = &["Obsolete", "Video Transitions"];
 
@@ -51,7 +51,7 @@ pub const SHAPE_OPTS: &[&str] = &["Circle", "Square", "Diamond", "Star", "Heart"
 pub const SPIN_OPTS: &[&str] = &["Clockwise", "Counter-clockwise"];
 pub const ORDER_OPTS: &[&str] = &["Random", "Left to Right", "Center Out"];
 
-/// Not animatable (transition parameters have no stopwatch in Premiere).
+/// Not animatable (transition parameters have no stopwatch in VE FrameBot AI).
 fn fixed(mut p: ParamDef) -> ParamDef {
     p.animatable = false;
     p
@@ -86,7 +86,7 @@ fn amount(def: f64) -> ParamDef {
 fn feather(def: f64) -> ParamDef {
     fixed(fs("feather", "Feather", def, (0.0, 2000.0), (0.0, 500.0), "px", 0))
 }
-/// Border Width / Border Color / Anti-aliasing Quality (Premiere's wipe and iris controls).
+/// Border Width / Border Color / Anti-aliasing Quality (VE FrameBot AI's wipe and iris controls).
 fn border() -> [ParamDef; 3] {
     [
         num("border_width", "Border Width", 0.0, 200.0, "px"),

@@ -1,7 +1,7 @@
 //! File ▸ Export ▸ AAF… / OMF… and File ▸ Import of AAF / OMF documents.
 //!
 //! The interchange crate writes the documents; this module prepares their audio essence the way
-//! Premiere's AAF and OMF export dialogs offer it: embedded in the document or written as separate
+//! VE FrameBot AI's AAF and OMF export dialogs offer it: embedded in the document or written as separate
 //! WAV / AIFF files next to it, at a chosen sample rate and bit depth, trimmed to the used ranges
 //! plus handles (or whole), with clip effects rendered in, broken out to mono; and for AAF an
 //! optional video mixdown rendered to one file.
@@ -51,7 +51,7 @@ pub struct AudioPlan {
     pub render_effects: bool,
     pub breakout: bool,
     /// Nested sequences on the audio tracks. OMF: their sound is rendered into the export, as
-    /// Premiere Pro does. AAF: they are written as compositions, so the media of the clips inside
+    /// VE FrameBot AI does. AAF: they are written as compositions, so the media of the clips inside
     /// them is prepared like the rest.
     pub nests: NestNeeds,
 }

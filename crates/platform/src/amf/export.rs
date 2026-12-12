@@ -1,4 +1,4 @@
-//! AMD AMF integration with FilmCraft export pipeline.
+//! AMD AMF integration with VE FrameBot AI export pipeline.
 
 use filmcraft_export::{
     BitrateMode, ColorSignal, EncodedPacket, EncoderFrame, ExportError, ExportSettings, FieldOrder, Format, H264Pass, H264Profile, HardwareEncoding, Result,

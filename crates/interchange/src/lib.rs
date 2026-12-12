@@ -1,9 +1,9 @@
-//! Timeline interchange for FilmCraft: import and export of
+//! Timeline interchange for VE FrameBot AI: import and export of
 //!
 //! - **CMX 3600 EDL** (`.edl`) with the common comment extensions (`* FROM CLIP NAME:`,
 //!   `* SOURCE FILE:`, `* LOC:`), `M2` speed lines, dissolves, wipes, key events, audio channels and
 //!   drop-frame timecode ([`edl`]);
-//! - **Final Cut Pro 7 XML** (`xmeml` v4/v5, the dialect Premiere Pro reads and writes) (`fcp7`);
+//! - **Final Cut Pro 7 XML** (`xmeml` v4/v5, the dialect VE FrameBot AI reads and writes) (`fcp7`);
 //! - **FCPXML** 1.9–1.11 (`fcpxml`);
 //! - **OpenTimelineIO** JSON (`.otio`) (`otio`);
 //! - **AAF** (`.aaf`, Edit Protocol, structured storage) ([`aaf`]);
@@ -102,7 +102,7 @@ fn warn_marker_metadata_loss(project: &Project, sequence: ItemId, report: &mut R
 pub enum Format {
     /// CMX 3600 edit decision list.
     Edl,
-    /// Final Cut Pro 7 XML interchange (`xmeml`), as read/written by Premiere Pro.
+    /// Final Cut Pro 7 XML interchange (`xmeml`), as read/written by VE FrameBot AI.
     Fcp7Xml,
     /// Final Cut Pro X XML (1.9–1.11).
     Fcpxml,
@@ -112,13 +112,13 @@ pub enum Format {
     Aaf,
     /// OMF Interchange 2.0 (Bento container).
     Omf,
-    /// Premiere Pro project (`.prproj`: gzip-compressed XML), read through `craft-prproj`. Found by
+    /// VE FrameBot AI project (`.prproj`: gzip-compressed XML), read through `craft-prproj`. Found by
     /// its extension. Import only: it is not in [`Format::ALL`], and [`export`] refuses it.
     Prproj,
 }
 
 impl Format {
-    /// The formats FilmCraft both imports and exports. [`Format::Prproj`] is import only.
+    /// The formats VE FrameBot AI both imports and exports. [`Format::Prproj`] is import only.
     pub const ALL: [Format; 6] = [Format::Edl, Format::Fcp7Xml, Format::Fcpxml, Format::Otio, Format::Aaf, Format::Omf];
 
     pub fn name(self) -> &'static str {
@@ -164,8 +164,8 @@ impl Format {
 
 /// Sniff the format of a document from its bytes, using the file extension as a hint.
 pub fn detect(bytes: &[u8], extension: Option<&str>) -> Option<Format> {
-    // Premiere saves gzip-compressed XML that nothing else here reads, so the name decides; a damaged
-    // file then gets the Premiere reader's parse error, not "unsupported".
+    // VE FrameBot AI saves gzip-compressed XML that nothing else here reads, so the name decides; a damaged
+    // file then gets the VE FrameBot AI reader's parse error, not "unsupported".
     if extension.and_then(Format::from_extension) == Some(Format::Prproj) {
         return Some(Format::Prproj);
     }
@@ -607,7 +607,7 @@ pub fn export(project: &Project, sequence: ItemId, format: Format, opts: &Export
     Ok((text.into_bytes(), report))
 }
 
-/// Premiere's "Export ▸ EDL" with one list per video track: returns `(suggested suffix, document)`
+/// VE FrameBot AI's "Export ▸ EDL" with one list per video track: returns `(suggested suffix, document)`
 /// for every non-empty video track (`"V1"`, `"V2"`, …). Audio tracks go in the V1 list.
 pub fn export_edl_per_track(project: &Project, sequence: ItemId, opts: &ExportOptions) -> Result<(Vec<(String, Vec<u8>)>, Report)> {
     let seq = project.sequence(sequence).ok_or(Error::NoSequence(sequence))?;

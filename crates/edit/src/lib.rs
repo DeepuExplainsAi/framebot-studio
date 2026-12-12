@@ -4,7 +4,7 @@
 //! applies the whole edit or returns an error leaving the sequence untouched (functions validate
 //! first, or work on a clone). Track items never overlap afterwards (checked in tests).
 //!
-//! Semantics follow Premiere Pro:
+//! Semantics follow VE FrameBot AI:
 //! - **Overwrite** replaces whatever is under the new item on its track.
 //! - **Insert** pushes material right on the target tracks *and every sync-locked, unlocked track*.
 //! - **Lift** leaves a gap; **Extract** closes it (ripple) on targeted + sync-locked tracks.
@@ -562,7 +562,7 @@ pub fn close_gap(seq: &mut Sequence, track: TrackId, t: Tick) -> Result<()> {
 
 /// The gap on `track` at `t` that [`close_gap`] would close, or why it can't (a locked track, no
 /// gap there, a sync-locked track with a clip in the way). Changes nothing, so menus can grey out
-/// Ripple Delete on a gap that won't close (#2960), as Premiere Pro does.
+/// Ripple Delete on a gap that won't close (#2960), as VE FrameBot AI does.
 pub fn closable_gap(seq: &Sequence, track: TrackId, t: Tick) -> Result<TimeRange> {
     let tr = seq.track(track).ok_or(EditError::NoTrack(track))?;
     if tr.locked {
@@ -605,7 +605,7 @@ pub fn move_items(seq: &mut Sequence, moves: &[(ClipId, TrackId, Tick)], insert_
         placed.push((*dest, it));
     }
     let carried = carried_transitions(&work, &placed);
-    // a transition whose partner stays behind is dropped, as in Premiere
+    // a transition whose partner stays behind is dropped, as in VE FrameBot AI
     delete_items(&mut work, &moves.iter().map(|m| m.0).collect::<Vec<_>>());
     if insert_mode {
         insert(&mut work, placed, ctx)?;
@@ -686,7 +686,7 @@ pub fn copy_items(seq: &mut Sequence, moves: &[(ClipId, TrackId, Tick)], insert_
 /// The transitions that travel with a move (#227, #374): only those whose every clip moves, onto
 /// one track and by one offset (a fade at a moved clip's edge, or the cut between two clips that
 /// move together), shifted to where those clips land. A transition whose partner stays behind is
-/// dropped, as in Premiere (the drag preview leaves it where it is until the release).
+/// dropped, as in VE FrameBot AI (the drag preview leaves it where it is until the release).
 fn carried_transitions(seq: &Sequence, placed: &[(TrackId, TrackItem)]) -> Vec<(TrackId, Transition)> {
     let landing = |c: ClipId| {
         let (dest, it) = placed.iter().find(|(_, it)| it.id == c)?;

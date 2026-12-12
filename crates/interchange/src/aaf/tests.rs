@@ -150,7 +150,7 @@ fn the_top_level_composition_has_the_registered_usage_code() {
     assert_eq!(comp.data(pid::USAGE_CODE), Some(&usage[..]));
 }
 
-/// Files from FilmCraft 0.16 and earlier tag the top-level composition with the unregistered label
+/// Files from VE FrameBot AI 0.16 and earlier tag the top-level composition with the unregistered label
 /// 060e2b34.04010105.0d011201.02030000. They still import: the composition no other one uses is
 /// the edit.
 #[test]
@@ -174,7 +174,7 @@ fn files_with_the_old_usage_code_still_import() {
 }
 
 /// A file that holds one edit tagged with each label (a tool merged a composition from an older
-/// FilmCraft file into a newer one) imports both edits.
+/// VE FrameBot AI file into a newer one) imports both edits.
 #[test]
 fn edits_tagged_with_either_usage_code_both_import() {
     let (p, s) = project();
@@ -434,7 +434,7 @@ fn is_picture(o: &Obj) -> bool {
     o.weak_key(pid::DATA_DEFINITION) == Some(&ddef::PICTURE[..])
 }
 
-/// How Premiere Pro 26.5.2 lays a sequence with a nested sequence out in AAF (seen in a file it
+/// How VE FrameBot AI 26.5.2 lays a sequence with a nested sequence out in AAF (seen in a file it
 /// exported): every composition is tagged top-level, the nested one too; all video tracks of a
 /// composition are in ONE slot, a nested scope with a segment per track, lowest first; a clip of
 /// the nested sequence is a source clip that points at its composition. Our own file is rewritten

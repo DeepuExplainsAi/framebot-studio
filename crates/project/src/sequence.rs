@@ -147,7 +147,7 @@ pub struct Sequence {
     pub markers: Vec<Marker>,
     pub mark_in: Option<Tick>,
     pub mark_out: Option<Tick>,
-    /// Work area bar (optional; Premiere hides it by default now).
+    /// Work area bar (optional; VE FrameBot AI hides it by default now).
     pub work_area: Option<TimeRange>,
     /// Timecode of the first frame (frames), "Start Time" in Sequence settings.
     pub start_timecode: i64,

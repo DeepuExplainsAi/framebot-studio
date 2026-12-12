@@ -1,4 +1,4 @@
-//! FilmCraft-specific nightly profile isolation spec for `craft-nightly`.
+//! VE FrameBot AI-specific nightly profile isolation spec for `craft-nightly`.
 
 use std::ffi::OsString;
 use std::path::PathBuf;
@@ -14,12 +14,12 @@ pub const PORTABLE_MARKERS: &[&str] = &["portable.txt"];
 /// Folders that must remain directories inside the profile root.
 pub const FOLDER_ONLY_ENTRIES: &[&str] = &["Recovery", "Logs", "Media Cache"];
 
-/// Builds the FilmCraft [`AppProfileSpec`] using the current process environment.
+/// Builds the VE FrameBot AI [`AppProfileSpec`] using the current process environment.
 pub fn app_profile_spec() -> AppProfileSpec {
     app_profile_spec_with_env(|key| std::env::var_os(key))
 }
 
-/// Builds the FilmCraft [`AppProfileSpec`] using an injected environment lookup.
+/// Builds the VE FrameBot AI [`AppProfileSpec`] using an injected environment lookup.
 pub fn app_profile_spec_with_env(env: impl Fn(&str) -> Option<OsString>) -> AppProfileSpec {
     AppProfileSpec {
         app_id: APP_ID,

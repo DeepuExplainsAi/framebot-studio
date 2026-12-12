@@ -1,7 +1,7 @@
 //! `window.filmcraft`: the control channel / agent API for the page.
 //!
 //! `request`, `execute`, `commands`, `uiInspect` and `screenshot` come from `craft-web-api`
-//! (storytold/craft-libs#413), the same in every Craft app; FrameBot AI adds its own functions on the
+//! (framebot/craft-libs#413), the same in every Craft app; FrameBot AI adds its own functions on the
 //! same object. The same JSON methods as the desktop control channel (`docs/control-protocol.md`)
 //! and the same engine commands as MCP, as promises:
 //!

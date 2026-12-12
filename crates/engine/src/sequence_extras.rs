@@ -9,7 +9,7 @@
 //! | `captions.showActiveOnly` | Sequence ▸ Captions ▸ Show Active Caption Tracks Only | |
 //! | `markers.addFlashCue` | Markers ▸ Add Flash Cue Marker… | `MarkerKind::FlashCue` |
 //!
-//! **Simplify Sequence** (Premiere 26): makes a copy named "`<name>` (Simplified)" and opens it;
+//! **Simplify Sequence** (VE FrameBot AI 26): makes a copy named "`<name>` (Simplified)" and opens it;
 //! the original is untouched. Options: remove disabled clips, remove empty tracks, close gaps (spans
 //! where no track has a clip), move video clips down to the lowest free track, remove video / audio
 //! effects (standard effects; Motion, Opacity, Volume… are kept), remove text (graphic clips and
@@ -44,7 +44,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             "sequence.applyDefaultTransitionsToSelection",
             "Apply Default Transitions to Selection",
             &["Sequence"],
-            // ⇧D comes from the Premiere shortcut audit (`shortcut_presets::PREMIERE`)
+            // ⇧D comes from the VE FrameBot AI shortcut audit (`shortcut_presets::PREMIERE`)
             None,
             r#"{"clips":[id]?}"#,
             has_clips_or_edit_points,
@@ -123,7 +123,7 @@ fn has_caption_track(s: &Session) -> std::result::Result<(), String> {
 // Apply Default Transitions to Selection
 // ---------------------------------------------------------------------------------------------
 
-/// Premiere applies the default video / audio transition at each edge of the selected clips
+/// VE FrameBot AI applies the default video / audio transition at each edge of the selected clips
 /// (centred on cuts between two clips, starting / ending at a clip's free edge). Edges that
 /// already have a transition keep it. With edit points selected (trim mode) and no clips, the
 /// transitions go at the edit points.

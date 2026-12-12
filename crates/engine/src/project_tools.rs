@@ -1,5 +1,5 @@
 //! File / Edit / Clip menu long tail (M3.11), and `apply_layout`, which puts these commands (and
-//! those of `sequence_extras` and `scene_detect`) in Premiere's menu order.
+//! those of `sequence_extras` and `scene_detect`) in VE FrameBot AI's menu order.
 //!
 //! | Id | Menu |
 //! |---|---|
@@ -208,7 +208,7 @@ enum At {
 }
 
 /// Add this module's, `sequence_extras`' and `scene_detect`'s commands and arrange them (and a few
-/// existing ones) in Premiere's menu order.
+/// existing ones) in VE FrameBot AI's menu order.
 pub(crate) fn apply_layout(v: &mut Vec<CommandSpec>) {
     let mut pool = commands();
     pool.extend(crate::sequence_extras::commands());
@@ -279,7 +279,7 @@ pub(crate) fn apply_layout(v: &mut Vec<CommandSpec>) {
     reorder(v, &SEQUENCE_MENU);
 }
 
-/// The Sequence menu in Premiere's order (submenu items where their submenu goes).
+/// The Sequence menu in VE FrameBot AI's order (submenu items where their submenu goes).
 const SEQUENCE_MENU: [&str; 34] = [
     "sequence.settings",
     "sequence.renderEffectsInToOut",

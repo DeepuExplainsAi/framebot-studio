@@ -948,7 +948,7 @@ pub fn commands() -> Vec<CommandSpec> {
 }
 
 /// `media.offlineAll`: mark every missing item offline on purpose, so the project remembers the
-/// choice and reopening it does not ask again (as in Premiere). Relinking clears the mark.
+/// choice and reopening it does not ask again (as in VE FrameBot AI). Relinking clears the mark.
 fn offline_all(s: &mut Session, _: &Value) -> Result<Value> {
     let ids: Vec<ItemId> = s.offline.missing.iter().copied().filter(|i| s.project.item(*i).and_then(|it| it.as_media()).is_some_and(|m| !m.offline)).collect();
     if !ids.is_empty() {

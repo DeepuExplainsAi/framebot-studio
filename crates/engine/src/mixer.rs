@@ -367,7 +367,7 @@ pub fn release(s: &mut Session, strip: TrackId, lane: &str, t: Tick) -> Result<V
             return Ok(json!({"recording": true}));
         }
         // Read / Off during playback: nothing is recorded. Where the lane has no automation to read
-        // the fader is a plain control, so the new level is kept (#2857, as in Premiere Pro, where a
+        // the fader is a plain control, so the new level is kept (#2857, as in VE FrameBot AI, where a
         // move over a track with no keyframes changes the whole track); an automated lane in Read
         // returns to its automation.
         if reads_automation(s, strip, lane, t, clip) {

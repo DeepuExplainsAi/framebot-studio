@@ -1,4 +1,4 @@
-//! Trim mode: selected edit points and keyboard trimming (Premiere's trim workflow).
+//! Trim mode: selected edit points and keyboard trimming (VE FrameBot AI's trim workflow).
 //!
 //! An edit point is one edge of a clip plus a trim kind. Trim and Ripple act on that edge; Roll acts
 //! on the edge shared with the adjacent clip on the same track. Trimming delegates to the
@@ -340,7 +340,7 @@ pub fn to_playhead(s: &mut Session, p: &Value) -> Result<Value> {
         Ok(())
     })?;
     if !next && ripple {
-        // the head before the playhead was removed; park on the new edit (as Premiere does)
+        // the head before the playhead was removed; park on the new edit (as VE FrameBot AI does)
         s.set_playhead(edge);
     }
     Ok(json!({"range": [range.start.0, range.end().0]}))

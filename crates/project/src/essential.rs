@@ -1,7 +1,7 @@
 //! Essential Sound: clip audio types (Dialogue / Music / SFX / Ambience), their section settings
 //! and presets, and how those settings become ordinary clip effects.
 //!
-//! The panel never processes audio itself. Like Premiere, it drives effects on the clip "under the
+//! The panel never processes audio itself. Like VE FrameBot AI, it drives effects on the clip "under the
 //! hood": Reduce Rumble is a Highpass, Reduce Noise a DeNoise, DeHum a DeHummer, DeEss a DeEsser,
 //! Reduce Reverb a DeReverb, Dynamics a Dynamics Processing, EQ a Parametric Equalizer, Enhance
 //! Speech the Enhance Speech chain, Stereo Width the Stereo Width effect and Reverb a Studio
@@ -55,7 +55,7 @@ impl AudioType {
     pub fn parse(s: &str) -> Option<AudioType> {
         AudioType::ALL.into_iter().find(|t| t.id().eq_ignore_ascii_case(s) || t.label().eq_ignore_ascii_case(s))
     }
-    /// The sections the panel shows for this type (Premiere's layout).
+    /// The sections the panel shows for this type (VE FrameBot AI's layout).
     pub fn sections(self) -> &'static [Section] {
         match self {
             AudioType::Dialogue => &[Section::Loudness, Section::Repair, Section::Clarity, Section::Creative],

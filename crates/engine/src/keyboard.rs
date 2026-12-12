@@ -1,7 +1,7 @@
-//! Keyboard-only editing commands from Premiere's default keyboard (M3.12): commands that have a
-//! default shortcut in Premiere but no menu item, so they exist only to be pressed.
+//! Keyboard-only editing commands from VE FrameBot AI's default keyboard (M3.12): commands that have a
+//! default shortcut in VE FrameBot AI but no menu item, so they exist only to be pressed.
 //!
-//! | Id | Premiere command | Default key (scope) |
+//! | Id | VE FrameBot AI command | Default key (scope) |
 //! |---|---|---|
 //! | `playhead.nextEditAnyTrack` / `playhead.prevEditAnyTrack` | Go to Next / Previous Edit Point on Any Track | Shift+Down / Shift+Up |
 //! | `playhead.selectedClipStart` / `playhead.selectedClipEnd` | Go to Selected Clip Start / End | Shift+Home / Shift+End |
@@ -30,7 +30,7 @@
 //! | `file.exportFrame` | Export Frame | Shift+E |
 //! | `clip.setPosterFrame` / `clip.clearPosterFrame` | Set / Clear Poster Frame | Cmd+P / Alt+P |
 //!
-//! Navigation and targeting are editor state (not undoable, as in Premiere); everything that
+//! Navigation and targeting are editor state (not undoable, as in VE FrameBot AI); everything that
 //! changes the project is one undo step.
 
 use filmcraft_edit as edit;
@@ -94,7 +94,7 @@ fn selected_span(s: &Session) -> Option<(Tick, Tick)> {
 
 fn go_to_selected(s: &mut Session, end: bool) -> Result<Value> {
     let (a, b) = selected_span(s).ok_or_else(|| EngineError::Other("no clips selected".into()))?;
-    // Premiere parks on the clip's last frame for End (the frame before the Out edge)
+    // VE FrameBot AI parks on the clip's last frame for End (the frame before the Out edge)
     let t = if end { b - s.sequence_rate().frame_duration() } else { a };
     s.set_playhead(t.max(a));
     Ok(json!({"time": s.playhead().0}))
@@ -819,7 +819,7 @@ pub fn commands() -> Vec<CommandSpec> {
         spec("graphics.nudgeUp5", "Nudge Selected Object up by five", None, "{}", has_graphic_or_selection, |s, _| nudge_object(s, 0.0, -5.0)),
         spec("graphics.nudgeDown5", "Nudge Selected Object down by five", None, "{}", has_graphic_or_selection, |s, _| nudge_object(s, 0.0, 5.0)),
         // ---- export frame, poster frame
-        // Shift+E is Clip > Enable in FrameBot AI Default; the Premiere preset moves it here
+        // Shift+E is Clip > Enable in FrameBot AI Default; the VE FrameBot AI preset moves it here
         spec(
             "file.exportFrame",
             "Export Frame",

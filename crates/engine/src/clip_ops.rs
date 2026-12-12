@@ -6,7 +6,7 @@
 //! (Breakout to Mono, Extract Audio) and Replace With Clip.
 //!
 //! Every command mutates through `Session::edit` / `edit_sequence`, so it is one undo step.
-//! `apply_layout` places these commands (and a few existing ones) in Premiere's menu order.
+//! `apply_layout` places these commands (and a few existing ones) in VE FrameBot AI's menu order.
 
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -301,7 +301,7 @@ const LABEL_IDS: [&str; 16] = [
     "edit.label.yellow",
 ];
 
-/// Add [`commands`] to the registry and arrange the File / Edit / Clip menus in Premiere's order
+/// Add [`commands`] to the registry and arrange the File / Edit / Clip menus in VE FrameBot AI's order
 /// (moving a few existing commands into their submenus' order too).
 pub(crate) fn apply_layout(v: &mut Vec<CommandSpec>) {
     let mut pool = commands();

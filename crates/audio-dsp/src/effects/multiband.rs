@@ -39,7 +39,7 @@ pub fn soft_clip(x: f32, t: f32) -> f32 {
 
 // --------------------------------------------------------------------------------- dynamics
 
-/// Premiere-style Dynamics: Auto Gate, Compressor, Expander and Limiter sections in series
+/// VE FrameBot AI-style Dynamics: Auto Gate, Compressor, Expander and Limiter sections in series
 /// (stereo-linked peak detection), plus output gain.
 pub struct DynamicsRack {
     pv: ParamValues,

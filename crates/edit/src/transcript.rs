@@ -323,7 +323,7 @@ pub fn ripple_delete_ranges(seq: &mut Sequence, ranges: Vec<TimeRange>, ctx: &mu
     total
 }
 
-/// Rules for Create Captions from a transcript (Premiere's dialog defaults).
+/// Rules for Create Captions from a transcript (VE FrameBot AI's dialog defaults).
 #[derive(Clone, Debug, PartialEq)]
 pub struct CaptionRules {
     /// Maximum characters per line.

@@ -80,7 +80,7 @@ pub const DEFAULT_COLUMNS: [&str; 5] = ["Name", "Frame Rate", "Media Duration", 
 /// Project and interchange files the browser can import: FrameBot AI projects and every
 /// interchange document `file.import` reads ([`crate::interchange::EXTENSIONS`], AAF and OMF
 /// included). Avid Log Exchange (`.ale`) is left out: FrameBot AI writes it (File ▸ Export) but,
-/// like Premiere, does not read it (#1292).
+/// like VE FrameBot AI, does not read it (#1292).
 const PROJECT_EXTENSIONS: [&str; 9] = ["fcproj", "edl", "xml", "fcpxml", "otio", "aaf", "omf", "omfi", "prproj"];
 const CAPTION_EXTENSIONS: [&str; 3] = ["srt", "vtt", "scc"];
 const RECENT_MAX: usize = 10;
@@ -575,7 +575,7 @@ struct Folder {
     subs: Vec<Folder>,
 }
 
-/// Whether a folder import leaves `path` out: a Premiere project, which brings in all of its
+/// Whether a folder import leaves `path` out: a VE FrameBot AI project, which brings in all of its
 /// sequences. A job's folder holds the project and dozens of its auto-saves beside the media, so a
 /// folder import takes the media; a project chosen by itself imports.
 fn skipped_in_folder(path: &str) -> bool {
@@ -654,7 +654,7 @@ fn import_into(s: &mut Session, files: &[String], bin: Option<u64>, out: &mut se
 }
 
 /// Import a folder as a bin named after it, in `parent`: its files go into the bin, each
-/// sub-folder becomes a bin inside it (Premiere's Media Browser keeps the folder structure).
+/// sub-folder becomes a bin inside it (VE FrameBot AI's Media Browser keeps the folder structure).
 fn import_folder(s: &mut Session, folder: &Folder, parent: Option<u64>, out: &mut serde_json::Map<String, Value>) -> Result<()> {
     let name = folder.name.clone();
     let bin = s.edit("New Bin", |pr, _| Ok(pr.add_bin(&name, parent.map(filmcraft_project::BinId))))?;
@@ -671,7 +671,7 @@ fn import_folder(s: &mut Session, folder: &Folder, parent: Option<u64>, out: &mu
 
 /// `mediaBrowser.import {paths?, bin?, imageSequence?}`: imports files. A folder becomes a bin
 /// named after it (in `bin`) holding its files, and each sub-folder a bin inside that, as in
-/// Premiere; the result then also lists the new `bins`. Premiere projects in a folder are left out
+/// VE FrameBot AI; the result then also lists the new `bins`. VE FrameBot AI projects in a folder are left out
 /// and counted in `errors`; a project given by itself imports. Import as Image Sequence takes the first
 /// image instead, and any project, timeline document or caption file given with it imports as
 /// itself. `includeProjects: false` is used by drags, which carry media clips.

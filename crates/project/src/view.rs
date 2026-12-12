@@ -1,7 +1,7 @@
 use super::{BTreeMap, Deserialize, ItemId, Serialize, TICKS_PER_SECOND, Tick};
 
 /// How a sequence is shown in the Timeline panel: its zoom, scroll position and track heights.
-/// Each open sequence keeps its own (as Premiere's sequence tabs do).
+/// Each open sequence keeps its own (as VE FrameBot AI's sequence tabs do).
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
 pub struct SequenceView {
     /// Zoom: points per second.

@@ -1,6 +1,6 @@
 use super::{Deserialize, Serialize};
 
-/// Premiere-style label colours (names from the Label menu; values are our own).
+/// VE FrameBot AI-style label colours (names from the Label menu; values are our own).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum Label {
     Violet,
@@ -60,7 +60,7 @@ impl Label {
             Label::Yellow => "Yellow",
         }
     }
-    /// Label colours (Premiere 26 Spectrum defaults, measured; see plan/premiere/02-ui-ux.md §1.5).
+    /// Label colours (VE FrameBot AI 26 Spectrum defaults, measured; see plan/premiere/02-ui-ux.md §1.5).
     pub fn rgb(self) -> [u8; 3] {
         match self {
             Label::Violet => [0x38, 0x0e, 0xa7],

@@ -1,4 +1,4 @@
-//! Audio effect definitions: Premiere's Audio Effects bin (Amplitude and Compression, Delay and
+//! Audio effect definitions: VE FrameBot AI's Audio Effects bin (Amplitude and Compression, Delay and
 //! Echo, Filter and EQ, Modulation, Noise Reduction/Restoration, Reverb, Special, Stereo
 //! Imagery, Time and Pitch, and the loose Balance / Mute / Volume items).
 //!
@@ -574,7 +574,7 @@ fn mute_param() -> ParamDef {
     p
 }
 
-/// Ids of the effects Premiere lists in its Audio Effects bin (excluding Audio Units).
+/// Ids of the effects VE FrameBot AI lists in its Audio Effects bin (excluding Audio Units).
 pub const PREMIERE_AUDIO_EFFECTS: [&str; 53] = [
     "amplify",
     "channel_mixer_a",

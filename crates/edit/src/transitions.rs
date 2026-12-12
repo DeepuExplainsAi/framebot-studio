@@ -2,13 +2,13 @@
 //! removing one (Effect Controls' Duration and Alignment, dragging its edges or its middle in the
 //! Timeline, Delete).
 //!
-//! Premiere (Align transitions; Change transition duration): a transition between two clips stays
+//! VE FrameBot AI (Align transitions; Change transition duration): a transition between two clips stays
 //! over their cut, "Center at Cut", "Start at Cut", "End at Cut" or, once dragged off-centre,
 //! "Custom Start". Changing its duration moves both ends equally for Center at Cut / Custom Start,
 //! only the end for Start at Cut and only the beginning for End at Cut. A one-sided transition (a
 //! fade from or to nothing) starts or ends at its clip's edge.
 //!
-//! Premiere limits a transition by the media its clips have beyond the cut (handles). FilmCraft
+//! VE FrameBot AI limits a transition by the media its clips have beyond the cut (handles). VE FrameBot AI
 //! does not check handles when applying one, so here a transition may cover at most the clips it
 //! joins: from the outgoing clip's start to the incoming clip's end.
 
@@ -23,7 +23,7 @@ pub enum Alignment {
     Center,
     Start,
     End,
-    /// Premiere's "Custom Start": dragged to a place over the cut that is none of the others.
+    /// VE FrameBot AI's "Custom Start": dragged to a place over the cut that is none of the others.
     Custom,
 }
 
@@ -158,7 +158,7 @@ pub fn set_span(seq: &mut Sequence, id: TransitionId, start: Tick, duration: Tic
 }
 
 /// Where dragging a transition by `delta` in the Timeline puts it, as `(start, duration)`. Its
-/// middle (`edge` None) slides it over the cut. An end trims that end only (Premiere shows the
+/// middle (`edge` None) slides it over the cut. An end trims that end only (VE FrameBot AI shows the
 /// Trim-In / Trim-Out icon there): the other end stays, whatever the alignment, so a Center at
 /// Cut transition becomes Custom Start. (A typed duration, in Effect Controls or Set Transition
 /// Duration, follows the alignment instead: see [`start_for`].) A fade to or from nothing keeps

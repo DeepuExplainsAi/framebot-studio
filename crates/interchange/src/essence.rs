@@ -116,7 +116,7 @@ pub enum NestNeeds {
     #[default]
     Skip,
     /// The nested sequence's own sound over the range the clip uses, as one [`EssenceKey::Clip`]
-    /// range per clip (its `item` is the nested sequence) for the caller to mix. OMF: Premiere Pro
+    /// range per clip (its `item` is the nested sequence) for the caller to mix. OMF: VE FrameBot AI
     /// renders the sound of a nested sequence into the document.
     Render,
     /// What the clips inside the nested sequence need, like those of the sequence itself. AAF: a

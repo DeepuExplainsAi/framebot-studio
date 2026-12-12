@@ -426,7 +426,7 @@ fn generate_ducking(s: &mut Session, p: &Value) -> Result<Value> {
         };
         let kfs = filmcraft_audio_dsp::ducking::duck_keyframes(&abs, start_s, end_s, base, d.reduce_db, d.fade_s);
         let ticks: Vec<(Tick, f64)> = kfs.iter().map(|(t, v)| (Tick::from_seconds_f64(*t).clamp(it.start, it.end()), *v)).collect();
-        // the edit below replaces the clip's earlier level keyframes, as Premiere does, so list them
+        // the edit below replaces the clip's earlier level keyframes, as VE FrameBot AI does, so list them
         // (at their media time, as `effects.setKeyframe` takes it)
         let replaced: Vec<Value> =
             lvl.map(|p| p.keyframes.iter().map(|k| json!({"mediaTime": k.time.0, "levelDb": k.value.as_f64()})).collect()).unwrap_or_default();
