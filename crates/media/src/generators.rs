@@ -37,12 +37,12 @@ impl DemoScene {
     pub const ALL: [DemoScene; 6] = [DemoScene::OceanSunset, DemoScene::Aurora, DemoScene::CityNight, DemoScene::Dunes, DemoScene::Forest, DemoScene::Plasma];
     pub fn file_name(self) -> &'static str {
         match self {
-            DemoScene::Aurora => "Aurora_Timelapse.mp4",
-            DemoScene::OceanSunset => "Ocean_Sunset.mp4",
-            DemoScene::CityNight => "City_Night_Drive.mp4",
-            DemoScene::Dunes => "Desert_Dunes.mp4",
-            DemoScene::Plasma => "Neon_Loop.mov",
-            DemoScene::Forest => "Misty_Forest.mp4",
+            DemoScene::Aurora => "Northern_Lights.mp4",
+            DemoScene::OceanSunset => "Harbor_Sunset.mp4",
+            DemoScene::CityNight => "Night_Drive.mp4",
+            DemoScene::Dunes => "Dune_Run.mp4",
+            DemoScene::Plasma => "Neon_Pulse.mov",
+            DemoScene::Forest => "Forest_Mist.mp4",
         }
     }
 }

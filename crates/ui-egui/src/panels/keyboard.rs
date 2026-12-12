@@ -142,7 +142,7 @@ pub const COMMANDS: &[UiCommand] = &[
 ];
 
 /// FrameBot AI's documentation (Help ▸ FrameBot AI Help…, F1).
-pub const HELP_URL: &str = "https://github.com/storytold/filmcraft/tree/main/docs";
+pub const HELP_URL: &str = "https://github.com/DeepuExplainsAi/framebotai/tree/main/docs";
 
 const HEIGHT_STEP: f32 = 12.0;
 const MIN_TRACK_H: f32 = 24.0;

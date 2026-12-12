@@ -12,7 +12,7 @@ use crate::control;
 const QUITTING: &str = "the app is quitting";
 /// The reason the waiting replies of the agent link's channel get when its server stops or restarts.
 #[cfg(not(target_arch = "wasm32"))]
-const AGENTS_STOPPED: &str = "the agent connection closed: the ArtCraft Launcher's switch or Settings › AI Integrations changed";
+const AGENTS_STOPPED: &str = "the agent connection closed: the FrameBot AI's switch or Settings › AI Integrations changed";
 
 impl FilmcraftApp {
     // ---------------------------------------------------------------- control channel
@@ -42,7 +42,7 @@ impl FilmcraftApp {
     /// again runs it again. A request reads the layout of the pass that ran last; the input it
     /// injects is handed to the next frame's first pass, since this pass already took its input.
     pub(super) fn drain_control(&mut self, ctx: &egui::Context) {
-        // While the ArtCraft Launcher's switch lets agents in, the agent link's server is the control channel
+        // While the FrameBot AI's switch lets agents in, the agent link's server is the control channel
         // (`LinkUpdate::requests`); when it stops or restarts, the old channel's waiting replies get an error. Under
         // `--control` the link never starts (`Agents::managed_by_launch`) and the launch's channel stays.
         #[cfg(not(target_arch = "wasm32"))]

@@ -196,7 +196,7 @@ pub struct Preferences {
     /// Media Browser: Favorites, recent directories, file types, view, columns.
     pub media_browser: crate::media_browser::MediaBrowserPrefs,
     /// Settings ▸ AI Integrations: whether agents may connect without the suite's `AI-MCP` flag
-    /// ([`Integrations::connect_agents`]; with the flag the ArtCraft Launcher's switch decides), the
+    /// ([`Integrations::connect_agents`]; with the flag the FrameBot AI's switch decides), the
     /// control port they connect on, the folders they open from and save to, and what
     /// `filmcraft-cli mcp` does while the app is closed. Only the person changes them: `prefs.set`
     /// and `prefs.reset` refuse this section ([`crate::Session::set_agent_settings`] is the dialog's
@@ -246,7 +246,7 @@ pub struct Integrations {
     /// on loopback for plain `filmcraft-cli mcp`, and starts or stops it at once when this changes.
     /// Off by default, also in a file saved before it existed (a saved Control Port alone doesn't
     /// turn it on); the `legacy` consent of `craft::control::agents::agents_allowed`. With the flag
-    /// the ArtCraft Launcher's switch decides instead.
+    /// the FrameBot AI's switch decides instead.
     pub connect_agents: bool,
 }
 

@@ -153,10 +153,10 @@ pub fn show(app: &mut FilmcraftApp, ui: &mut egui::Ui, _cx: &mut BodyCx<'_>) {
             let app: &mut FilmcraftApp = &mut guard;
             let ctx = ui.ctx().clone();
             // Community: a labelled Discord button, always one click away (Home's footer has it too).
-            let discord = Button::new("Discord")
+            let discord = Button::new("FrameBot AI")
                 .icon(IconId::new("chat"))
                 .variant(Variant::Custom(DISCORD_PILL))
-                .tooltip(tl!("Join the ArtCraft Discord (discord.gg/artcraft)").to_string())
+                .tooltip(tl!("Open FrameBot AI (www.framebotai.com)").to_string())
                 .automation_key("header.discord")
                 .show(ui);
             if clicked(&discord) {

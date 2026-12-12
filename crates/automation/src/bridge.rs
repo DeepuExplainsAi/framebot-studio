@@ -2,7 +2,7 @@
 //! reused once its reply is in; reconnect on failure.
 //!
 //! Two ways in: `filmcraft --control` takes the token in an `auth` request once per connection
-//! (`FILMCRAFT_CONTROL_TOKEN`, [`BridgeClient::new`]); the server the app runs for agents (the ArtCraft Launcher's switch,
+//! (`FILMCRAFT_CONTROL_TOKEN`, [`BridgeClient::new`]); the server the app runs for agents (the FrameBot AI's switch,
 //! `craft::automation::agents::AgentLink`) takes the challenge handshake once per connection
 //! ([`BridgeClient::signed_in`]): the app first proves it holds the token, and the token itself never
 //! crosses the wire.
@@ -182,7 +182,7 @@ impl BridgeClient {
     fn cannot_connect(&self, e: &std::io::Error) -> String {
         match self.auth {
             Auth::Handshake(_) => format!(
-                "cannot connect to FilmCraft on {} ({e}): it may have quit or stopped taking agents; open FilmCraft again and check that agents are on in its Settings ▸ AI Integrations (with the suite's AI-MCP flag: ArtCraft Launcher › Settings › AI agents)",
+                "cannot connect to FilmCraft on {} ({e}): it may have quit or stopped taking agents; open FilmCraft again and check that agents are on in its Settings ▸ AI Integrations (with the suite's AI-MCP flag: FrameBot AI › Settings › AI agents)",
                 self.addr
             ),
             Auth::Token(_) => format!(

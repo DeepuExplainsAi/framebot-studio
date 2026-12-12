@@ -20,7 +20,7 @@ pub(crate) struct Runtime {
     /// The desktop app turns the check at start on; tests and the web build leave it off.
     #[cfg(not(target_arch = "wasm32"))]
     startup_check: bool,
-    /// The Nightly channel is updated by ArtCraft Launcher, never by this app's updater.
+    /// The Nightly channel is updated by FrameBot AI, never by this app's updater.
     #[cfg(not(target_arch = "wasm32"))]
     disabled: bool,
     #[cfg(not(target_arch = "wasm32"))]
@@ -113,7 +113,7 @@ impl FilmcraftApp {
         self.updates_rt.startup_check = on;
     }
 
-    /// Turn the updater off: a Nightly build is updated by ArtCraft Launcher, and offering stable
+    /// Turn the updater off: a Nightly build is updated by FrameBot AI, and offering stable
     /// releases here would replace it with a different channel.
     #[cfg(not(target_arch = "wasm32"))]
     pub fn disable_updates(&mut self) {
@@ -126,7 +126,7 @@ pub(crate) fn check(app: &mut FilmcraftApp) -> Result<Value, String> {
     #[cfg(not(target_arch = "wasm32"))]
     {
         if app.updates_rt.disabled {
-            return Err("Updates are managed by ArtCraft Launcher.".into());
+            return Err("Updates are managed by FrameBot AI.".into());
         }
         app.updates_rt.check_requested = true;
         app.updates_rt.manual_window_open = true;
@@ -297,7 +297,7 @@ mod tests {
         use craft::ui::runtime::open::OpenRequest;
         let ctx = egui::Context::default();
         let mut app = FilmcraftApp::new(filmcraft_engine::Session::default(), &ctx);
-        let url = "https://github.com/storytold/filmcraft/releases/tag/v99.0.0";
+        let url = "https://github.com/DeepuExplainsAi/framebotai/releases/tag/v99.0.0";
         offer_and_wait(
             &mut app.updates_rt.updater,
             craft::update::Release { tag: "v99.0.0".into(), version: craft::update::parse_version("99.0.0"), html_url: url.into(), ..Default::default() },
@@ -368,13 +368,13 @@ mod tests {
 
 #[cfg(all(test, not(target_arch = "wasm32")))]
 mod nightly_tests {
-    /// A Nightly build is updated by ArtCraft Launcher: the stable updater must not run, and a
+    /// A Nightly build is updated by FrameBot AI: the stable updater must not run, and a
     /// manual check says so instead of offering a release from another channel.
     #[test]
     fn a_nightly_app_never_asks_the_stable_updater() {
         let mut app = crate::FilmcraftApp::new(filmcraft_engine::Session::default(), &egui::Context::default());
         app.set_startup_update_check(true);
         app.disable_updates();
-        assert!(super::check(&mut app).unwrap_err().contains("ArtCraft Launcher"));
+        assert!(super::check(&mut app).unwrap_err().contains("FrameBot AI"));
     }
 }

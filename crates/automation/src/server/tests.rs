@@ -503,7 +503,7 @@ async fn failed_output_stops_the_reader() {
     assert!(ended.is_ok(), "the server kept reading after its output failed");
 }
 
-// ---- live mode: the open window through the ArtCraft Launcher's switch ----
+// ---- live mode: the open window through the FrameBot AI's switch ----
 
 use crate::bridge::tests::{TOKEN, agent_server};
 use crate::live::LiveConfig;

@@ -183,7 +183,7 @@ fn nightly_cli_override_error(nightly: bool, launch: &Launch) -> Option<&'static
         return None;
     }
     if launch.control.port.is_some() || launch.control_input_only {
-        return Some("filmcraft: a nightly-v1 start does not start the stable control server; drive FilmCraft Nightly through ArtCraft Launcher");
+        return Some("filmcraft: a nightly-v1 start does not start the stable control server; drive FilmCraft Nightly through FrameBot AI");
     }
     if launch.data_dir.is_some() {
         return Some("filmcraft: nightly-v1 cannot be combined with --data-dir; use --launch-profile nightly-v1 --profile-root <dir>");
@@ -202,7 +202,7 @@ fn main() -> eframe::Result {
     let Some(arguments) = prepare_launch() else { return Ok(()) };
     let nightly = launch_profile::current().is_nightly();
     // Windows: the update helper is a copy of this program started with `--finish-update`. A
-    // Nightly is updated by ArtCraft Launcher, never by the stable updater.
+    // Nightly is updated by FrameBot AI, never by the stable updater.
     #[cfg(windows)]
     if !nightly && let Some(result) = craft::update::self_update::finish(&filmcraft_ui_egui::UPDATE_APP, &arguments) {
         std::process::exit(i32::from(result.is_err()));
@@ -636,7 +636,7 @@ fn app_creator(
         }
         app.set_startup_update_check(session_notice.is_none());
         if let Some(health) = session_notice {
-            // Updated by ArtCraft Launcher, never by the stable updater.
+            // Updated by FrameBot AI, never by the stable updater.
             app.disable_updates();
             if health.previous_unclean || health.warning {
                 let message = if health.previous_unclean {
@@ -696,7 +696,7 @@ fn app_creator(
 }
 
 /// Agents in the open window: while agents may use FilmCraft (Settings ▸ AI Integrations; with the
-/// suite's `AI-MCP` flag the ArtCraft Launcher's switch, Settings › AI agents), the agent link serves the control channel for `filmcraft-cli mcp` and publishes
+/// suite's `AI-MCP` flag the FrameBot AI's switch, Settings › AI agents), the agent link serves the control channel for `filmcraft-cli mcp` and publishes
 /// `agent-connection.json` in the data folder (`filmcraft_ui_egui::agents`). `--control` manages its
 /// own server for the whole run instead. A Nightly build is not the app the launcher's switch names,
 /// so it takes no agents this way.

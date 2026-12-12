@@ -1,7 +1,7 @@
 //! Community and project links (Help menu, About dialog, header Discord button, Home screen).
 //!
-//! FrameBot AI is part of the ArtCraft family: the community lives on the ArtCraft Discord, every
-//! app has a page on the ArtCraft website and a public GitHub repository.
+//! FrameBot AI is part of the FrameBot AI family: the community lives on the FrameBot AI Discord, every
+//! app has a page on the FrameBot AI website and a public GitHub repository.
 
 use std::sync::Arc;
 
@@ -17,11 +17,11 @@ use craft::ui::text::SelectableText;
 /// The app's short name, used in the website and repository URLs.
 pub const APP: &str = "filmcraft";
 
-/// The ArtCraft community Discord.
-pub const DISCORD: &str = "https://discord.gg/artcraft";
-/// The ArtCraft website.
-pub const WEBSITE: &str = "https://getartcraft.com";
-/// FrameBot AI's page on the ArtCraft website.
+/// The FrameBot AI community Discord.
+pub const DISCORD: &str = "https://www.framebotai.com";
+/// The FrameBot AI website.
+pub const WEBSITE: &str = "https://www.framebotai.com";
+/// FrameBot AI's page on the FrameBot AI website.
 pub const APP_PAGE: &str = "https://www.framebotai.com";
 /// FrameBot AI's source repository.
 pub const GITHUB: &str = "https://github.com/DeepuExplainsAi/framebotai";
@@ -32,8 +32,8 @@ pub const LINED_SCRIPT_HELP: &str = "https://github.com/DeepuExplainsAi/framebot
 
 /// (command id, label, url) for every link, in menu order.
 pub const ALL: [(&str, &str, &str); 5] = [
-    ("help.discord", "Join the ArtCraft Discord…", DISCORD),
-    ("help.website", "ArtCraft Website", WEBSITE),
+    ("help.discord", "FrameBot AI Website…", DISCORD),
+    ("help.website", "FrameBot AI Website", WEBSITE),
     ("help.appPage", "FrameBot AI website", APP_PAGE),
     ("help.github", "FrameBot AI on GitHub", GITHUB),
     ("help.reportIssue", "Report an Issue…", ISSUES),

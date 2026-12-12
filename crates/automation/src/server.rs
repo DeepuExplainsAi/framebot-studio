@@ -317,13 +317,13 @@ impl FilmcraftMcp {
     fn no_window(&self) -> String {
         match &*self.backend {
             Backend::Live(_) => "this tool needs the open FilmCraft window, and this MCP session works without one: agents aren't turned on \
-                 for FilmCraft (Settings ▸ AI Integrations, or with the suite's AI-MCP flag the ArtCraft Launcher's AI agents switch), \
+                 for FilmCraft (Settings ▸ AI Integrations, or with the suite's AI-MCP flag the FrameBot AI's AI agents switch), \
                  or FilmCraft was closed and Settings ▸ AI Integrations ▸ When FilmCraft \
                  Is Closed is set to work without a window (or `--when-closed headless`). The session stays without a window; start a new \
                  MCP session once FilmCraft is open"
                 .into(),
             _ => "this tool needs the open FilmCraft window: turn on agents in FilmCraft's Settings ▸ AI Integrations (with the suite's \
-                 AI-MCP flag: ArtCraft Launcher › Settings › AI agents) and run plain `filmcraft-cli mcp` (without --headless)"
+                 AI-MCP flag: FrameBot AI › Settings › AI agents) and run plain `filmcraft-cli mcp` (without --headless)"
                 .into(),
         }
     }
@@ -597,7 +597,7 @@ impl FilmcraftMcp {
 
     #[tool(
         title = "Agent folders",
-        description = "Where FilmCraft opens and saves files for agents. Put files FilmCraft should open in read_folder (or a folder below it) and find what it saves in write_folder. Both are usually FilmCraft's agent folder in Documents/ArtCraft/Agents; the person may have set others in Settings > AI Integrations. null means there is no such folder now. `confined` says whether FilmCraft holds agents to these folders.",
+        description = "Where FilmCraft opens and saves files for agents. Put files FilmCraft should open in read_folder (or a folder below it) and find what it saves in write_folder. Both are usually FilmCraft's agent folder in Documents/FrameBot AI/Agents; the person may have set others in Settings > AI Integrations. null means there is no such folder now. `confined` says whether FilmCraft holds agents to these folders.",
         annotations(read_only_hint = true, destructive_hint = false, idempotent_hint = true, open_world_hint = false)
     )]
     async fn agent_folders(&self) -> Result<CallToolResult, McpError> {

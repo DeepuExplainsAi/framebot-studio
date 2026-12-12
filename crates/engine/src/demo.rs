@@ -50,18 +50,18 @@ pub fn add_generator(p: &mut Project, pool: &MediaPool, src: GeneratorSource, na
 pub fn demo_project(pool: &MediaPool) -> (Project, ItemId) {
     build_demo(pool).unwrap_or_else(|| {
         // Only reachable if the built-in items could not be placed: an empty demo, not a crash.
-        let mut p = Project::new("FrameBot AI – Demo Project");
-        let seq = p.new_sequence("Main Edit", SequenceSettings::default(), 3, 3, None);
+        let mut p = Project::new("FrameBot AI – Launch Reel");
+        let seq = p.new_sequence("Launch Reel", SequenceSettings::default(), 3, 3, None);
         (p, seq)
     })
 }
 
 fn build_demo(pool: &MediaPool) -> Option<(Project, ItemId)> {
-    let mut p = Project::new("FrameBot AI – Demo Project");
-    let footage = p.add_bin("Footage", None);
-    let audio_bin = p.add_bin("Audio", None);
-    let gfx = p.add_bin("Graphics", None);
-    let seqs = p.add_bin("Sequences", None);
+    let mut p = Project::new("FrameBot AI – Launch Reel");
+    let footage = p.add_bin("Shots", None);
+    let audio_bin = p.add_bin("Sound", None);
+    let gfx = p.add_bin("Titles and Slates", None);
+    let seqs = p.add_bin("Edits", None);
 
     let mut clips = Vec::new();
     for s in DemoScene::ALL {
@@ -73,7 +73,7 @@ fn build_demo(pool: &MediaPool) -> Option<(Project, ItemId)> {
         &mut p,
         pool,
         GeneratorSource::new(Generator::Demo(DemoScene::Aurora), 1920, 1080, FrameRate::FPS_23_976, Tick(60 * TICKS_PER_SECOND)),
-        "Ambient_Score.wav",
+        "FrameBot_Theme.wav",
         Label::Caribbean,
         Some(audio_bin),
     );
@@ -87,7 +87,7 @@ fn build_demo(pool: &MediaPool) -> Option<(Project, ItemId)> {
         &mut p,
         pool,
         GeneratorSource::new(Generator::BarsAndTone, 1920, 1080, FrameRate::FPS_23_976, Tick(10 * TICKS_PER_SECOND)),
-        "Bars and Tone",
+        "Test Bars",
         Label::Lavender,
         Some(gfx),
     );
@@ -95,15 +95,15 @@ fn build_demo(pool: &MediaPool) -> Option<(Project, ItemId)> {
         &mut p,
         pool,
         GeneratorSource::new(Generator::CountingLeader, 1920, 1080, FrameRate::FPS_23_976, Tick(8 * TICKS_PER_SECOND)),
-        "Universal Counting Leader",
+        "Countdown Slate",
         Label::Lavender,
         Some(gfx),
     );
     let _matte = add_generator(
         &mut p,
         pool,
-        GeneratorSource::new(Generator::ColorMatte { color: [0.08, 0.1, 0.16, 1.0] }, 1920, 1080, FrameRate::FPS_23_976, Tick(5 * TICKS_PER_SECOND)),
-        "Color Matte",
+        GeneratorSource::new(Generator::ColorMatte { color: [0.12, 0.07, 0.03, 1.0] }, 1920, 1080, FrameRate::FPS_23_976, Tick(5 * TICKS_PER_SECOND)),
+        "Warm Backdrop",
         Label::Lavender,
         Some(gfx),
     );
@@ -111,11 +111,11 @@ fn build_demo(pool: &MediaPool) -> Option<(Project, ItemId)> {
 
     let settings = SequenceSettings::default();
     let r = settings.frame_rate;
-    let seq = p.new_sequence("Main Edit", settings, 3, 3, Some(seqs));
-    let _rough = p.new_sequence("Rough Cut", SequenceSettings::default(), 3, 2, Some(seqs));
+    let seq = p.new_sequence("Launch Reel", settings, 3, 3, Some(seqs));
+    let _rough = p.new_sequence("Teaser Cut", SequenceSettings::default(), 3, 2, Some(seqs));
 
     // V1 edit: (clip index, source in s, duration s)
-    let cuts: [(usize, f64, f64); 6] = [(0, 1.0, 5.0), (1, 2.0, 4.5), (2, 0.5, 4.0), (3, 3.0, 5.0), (4, 1.0, 3.0), (5, 2.0, 5.5)];
+    let cuts: [(usize, f64, f64); 6] = [(3, 0.5, 4.0), (5, 1.5, 5.0), (1, 1.0, 4.5), (0, 2.5, 5.5), (2, 0.5, 3.5), (4, 2.0, 5.0)];
     let mut t = Tick::ZERO;
     let mut placed = Vec::new();
     for (ci, sin, dur) in cuts {
@@ -162,8 +162,8 @@ fn build_demo(pool: &MediaPool) -> Option<(Project, ItemId)> {
     }
     // Grade on the dunes shot.
     if let Some(mut lum) = find_effect("lumetri").map(|d| d.instance()) {
-        set_param(&mut lum.params, "temperature", ParamValue::Float(18.0));
-        set_param(&mut lum.params, "contrast", ParamValue::Float(22.0));
+        set_param(&mut lum.params, "temperature", ParamValue::Float(26.0));
+        set_param(&mut lum.params, "contrast", ParamValue::Float(15.0));
         set_param(&mut lum.params, "vignette_amount", ParamValue::Float(-1.4));
         let s = p.sequence_mut(seq)?;
         if let Some(it) = s.video_tracks[0].items.get_mut(3) {
@@ -187,9 +187,9 @@ fn build_demo(pool: &MediaPool) -> Option<(Project, ItemId)> {
     let cut = |i: usize| placed[i].2;
     let trs = vec![
         mk(900_001, "dip_to_black", None, Some(placed[0].0), Tick::ZERO),
-        mk(900_002, "cross_dissolve", Some(placed[0].0), Some(placed[1].0), cut(1) - tr_len.mul_ratio(1, 2)),
+        mk(900_002, "push", Some(placed[0].0), Some(placed[1].0), cut(1) - tr_len.mul_ratio(1, 2)),
         mk(900_003, "dip_to_black", Some(placed[2].0), Some(placed[3].0), cut(3) - tr_len.mul_ratio(1, 2)),
-        mk(900_004, "push", Some(placed[4].0), Some(placed[5].0), cut(5) - tr_len.mul_ratio(1, 2)),
+        mk(900_004, "cross_dissolve", Some(placed[4].0), Some(placed[5].0), cut(5) - tr_len.mul_ratio(1, 2)),
     ];
     s.video_tracks[0].transitions = trs;
     s.audio_tracks[0].transitions.push(Transition {
@@ -205,7 +205,7 @@ fn build_demo(pool: &MediaPool) -> Option<(Project, ItemId)> {
     let end = t;
     // Markers
     for (i, (sec, name, color)) in
-        [(0.0, "Open", Label::Green), (9.5, "Music hit", Label::Rose), (18.0, "Midpoint", Label::Mango), (24.0, "Closing shot", Label::Cerulean)]
+        [(0.0, "Intro", Label::Mango), (8.5, "Beat drop", Label::Rose), (17.0, "Feature shot", Label::Green), (24.5, "Outro", Label::Cerulean)]
             .iter()
             .enumerate()
     {
