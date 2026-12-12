@@ -2048,7 +2048,7 @@ fn build() -> Vec<CommandSpec> {
             q["format"] = json!("edl");
             crate::interchange::export(s, &q)
         }),
-        cmd!("file.exportFcp7Xml", "Final Cut Pro XML…", ["File", "Export"], None, r#"{"path":str}"#, has_seq, |s, p| {
+        cmd!("file.exportFcp7Xml", "other editors XML…", ["File", "Export"], None, r#"{"path":str}"#, has_seq, |s, p| {
             let mut q = p.clone();
             q["format"] = json!("xml");
             crate::interchange::export(s, &q)

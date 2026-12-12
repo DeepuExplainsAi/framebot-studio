@@ -581,7 +581,7 @@ fn report_surround71(project: &shared::Project, report: &mut crate::Report) {
     if tracks > 0 {
         report.push_n(
             crate::Level::Warning,
-            "FilmCraft has no 7.1 audio track: a 7.1 track was imported as a stereo track.",
+            "VE FrameBot AI has no 7.1 audio track: a 7.1 track was imported as a stereo track.",
             u32::try_from(tracks).unwrap_or(u32::MAX),
         );
     }

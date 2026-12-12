@@ -584,7 +584,7 @@ fn skipped_in_folder(path: &str) -> bool {
 
 /// The message for a folder import that left `n` files out ([`skipped_in_folder`]).
 fn skipped_message(dir: &str, n: usize) -> String {
-    let projects = if n == 1 { "1 Premiere project".into() } else { format!("{n} Premiere projects") };
+    let projects = if n == 1 { "1 VE FrameBot AI project".into() } else { format!("{n} VE FrameBot AI projects") };
     format!("{dir}: {projects} in the folder not imported (choose a project file to import it)")
 }
 

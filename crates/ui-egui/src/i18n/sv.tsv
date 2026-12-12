@@ -11,7 +11,7 @@
 # Swedish video-editing vocabulary (spår, spelmarkör, sekvens, bin, snitt, nyckelbildruta,
 # undertext, rendera…). No proprietary localisation resource, string table or product UI was
 # consulted or copied, and no other FrameBot AI catalog was translated from; add entries the same
-# way. Product, technology and format names (FrameBot AI, ArtCraft, ProRes, LUFS, H.264…)
+# way. Product, technology and format names (FrameBot AI, FrameBot AI, ProRes, LUFS, H.264…)
 # keep their spelling, as do key-cap names (Shift, Alt, Ctrl, Cmd, Opt, Esc).
 # Labels use sentence case; commands are imperatives; Delete = Radera, Remove = Ta bort,
 # Clear = Rensa; decimals use a comma and frame rates are written bild/s (29,97 bild/s).
@@ -42,7 +42,7 @@
 	Apply Default Transitions to Selection	Använd standardövergångar på markering
 	Apply Video Transition	Använd videoövergång
 	Arrange	Ordna
-	ArtCraft Website	ArtCrafts webbplats
+	FrameBot AI Website	FrameBot AIs webbplats
 	Assembly	Sammanställning
 	Attach Proxies…	Koppla proxyer…
 	Audio Channels…	Ljudkanaler…
@@ -137,7 +137,7 @@
 	Fill frame	Fyll bildrutan
 	FrameBot AI Help…	FrameBot AI-hjälp…
 	FrameBot AI home	FrameBot AI på GitHub
-	FrameBot AI website	FrameBot AI på getartcraft.com
+	FrameBot AI website	FrameBot AI på framebotai.com
 	Find Next	Sök nästa
 	Find…	Sök…
 	Fit	Anpassa
@@ -180,7 +180,7 @@
 	Insert Frame Hold Segment	Infoga frysbildssegment
 	Install Motion Graphics Template…	Installera rörlig grafik-mall…
 	Interpret Footage…	Tolka material…
-	Join the ArtCraft Discord…	Gå med i ArtCraft på Discord…
+	Join the FrameBot AI Discord…	Gå med i FrameBot AI på Discord…
 	Keyboard Shortcuts…	Kortkommandon…
 	Label	Etikett
 	Labels…	Etiketter…
@@ -375,7 +375,7 @@
 	Master volume: use the Audio Track Mixer	Huvudvolym: använd ljudspårsmixern
 	Search	Sök
 	Quick Export	Snabbexport
-	Join the ArtCraft Discord (discord.gg/artcraft)	Gå med i ArtCraft på Discord (discord.gg/artcraft)
+	Join the FrameBot AI Discord (discord.gg/artcraft)	Gå med i FrameBot AI på Discord (discord.gg/artcraft)
 	Cancel	Avbryt
 	OK	OK
 	Interpret Footage	Tolka material
@@ -418,8 +418,8 @@
 	Delete Caption Track	Radera undertextspåret
 	Delete Empty Caption Tracks	Radera tomma undertextspår
 	Version {version}	Version {version}
-	A clean-room, pure-Rust non-linear video editor. Part of the ArtCraft family.	En icke-linjär videoredigerare i ren Rust, utvecklad enligt clean room-metoden. En del av ArtCraft-familjen.
-	Join the ArtCraft Discord	Gå med i ArtCraft på Discord
+	A clean-room, pure-Rust non-linear video editor. Part of the FrameBot AI family.	En icke-linjär videoredigerare i ren Rust, utvecklad enligt clean room-metoden. En del av FrameBot AI-familjen.
+	Join the FrameBot AI Discord	Gå med i FrameBot AI på Discord
 	FrameBot AI website	Källkod på GitHub
 	Report an issue	Rapportera ett problem
 	MIT OR Apache-2.0. Fonts: Inter, Noto Serif and JetBrains Mono (SIL OFL 1.1).	MIT OR Apache-2.0. Typsnitt: Inter, Noto Serif och JetBrains Mono (SIL OFL 1.1).
@@ -2730,7 +2730,7 @@
 	EDL…	EDL…
 	Edit Workspaces…	Redigera arbetslayouter…
 	FCPXML…	FCPXML…
-	Final Cut Pro XML…	Final Cut Pro XML…
+	other editors XML…	other editors XML…
 	General…	Allmänt…
 	OMF…	OMF…
 	OpenTimelineIO…	OpenTimelineIO…

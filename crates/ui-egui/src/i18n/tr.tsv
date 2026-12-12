@@ -11,7 +11,7 @@
 # Turkish video-editing vocabulary (iz, oynatma kafası, sekans, klasör, düzenleme/kesim,
 # anahtar kare, dışa aktarma, işleme…). No proprietary localisation resource, string table or
 # product UI was consulted or copied; add entries the same way. Product and technology names
-# (FrameBot AI, ArtCraft, ProRes, LUFS, H.264…) keep their spelling.
+# (FrameBot AI, FrameBot AI, ProRes, LUFS, H.264…) keep their spelling.
 
 	About FrameBot AI	FrameBot AI Hakkında
 	Add Audio Submix Track	Ses Alt Miksaj İzi Ekle
@@ -39,7 +39,7 @@
 	Apply Default Transitions to Selection	Seçime Varsayılan Geçişleri Uygula
 	Apply Video Transition	Video Geçişi Uygula
 	Arrange	Sırala
-	ArtCraft Website	ArtCraft Web Sitesi
+	FrameBot AI Website	FrameBot AI Web Sitesi
 	Assembly	Birleştirme
 	Attach Proxies…	Proxy'leri İliştir…
 	Audio Channels…	Ses Kanalları…
@@ -134,7 +134,7 @@
 	Fill frame	Kareyi doldur
 	FrameBot AI Help…	FrameBot AI Yardımı…
 	FrameBot AI home	GitHub'da FrameBot AI
-	FrameBot AI website	getartcraft.com'da FrameBot AI
+	FrameBot AI website	framebotai.com'da FrameBot AI
 	Find Next	Sonrakini Bul
 	Find…	Bul…
 	Fit	Sığdır
@@ -177,7 +177,7 @@
 	Insert Frame Hold Segment	Kare Dondurma Segmenti Ekle
 	Install Motion Graphics Template…	Hareketli Grafik Şablonu Yükle…
 	Interpret Footage…	Çekimi Yorumla…
-	Join the ArtCraft Discord…	ArtCraft Discord'una Katıl…
+	Join the FrameBot AI Discord…	FrameBot AI Discord'una Katıl…
 	Keyboard Shortcuts…	Klavye Kısayolları…
 	Label	Etiket
 	Labels…	Etiketler…
@@ -372,7 +372,7 @@
 	Master volume: use the Audio Track Mixer	Ana ses düzeyi: Ses İzi Karıştırıcısı'nı kullanın
 	Search	Ara
 	Quick Export	Hızlı Dışa Aktar
-	Join the ArtCraft Discord (discord.gg/artcraft)	ArtCraft Discord'una Katılın (discord.gg/artcraft)
+	Join the FrameBot AI Discord (discord.gg/artcraft)	FrameBot AI Discord'una Katılın (discord.gg/artcraft)
 	Cancel	İptal
 	OK	Tamam
 	Interpret Footage	Görüntüyü Yorumla
@@ -415,8 +415,8 @@
 	Delete Caption Track	Altyazı İzini Sil
 	Delete Empty Caption Tracks	Boş Altyazı İzlerini Sil
 	Version {version}	Sürüm {version}
-	A clean-room, pure-Rust non-linear video editor. Part of the ArtCraft family.	Temiz oda prensibiyle geliştirilmiş, saf Rust doğrusal olmayan video düzenleyici. ArtCraft ailesinin bir parçası.
-	Join the ArtCraft Discord	ArtCraft Discord'una Katılın
+	A clean-room, pure-Rust non-linear video editor. Part of the FrameBot AI family.	Temiz oda prensibiyle geliştirilmiş, saf Rust doğrusal olmayan video düzenleyici. FrameBot AI ailesinin bir parçası.
+	Join the FrameBot AI Discord	FrameBot AI Discord'una Katılın
 	FrameBot AI website	GitHub'daki kaynak kodu
 	Report an issue	Sorun bildir
 	MIT OR Apache-2.0. Fonts: Inter, Noto Serif and JetBrains Mono (SIL OFL 1.1).	MIT VEYA Apache-2.0. Yazı Tipleri: Inter, Noto Serif ve JetBrains Mono (SIL OFL 1.1).
@@ -2727,7 +2727,7 @@
 	EDL…	EDL…
 	Edit Workspaces…	Çalışma Alanlarını Düzenle…
 	FCPXML…	FCPXML…
-	Final Cut Pro XML…	Final Cut Pro XML…
+	other editors XML…	other editors XML…
 	General…	Genel…
 	OMF…	OMF…
 	OpenTimelineIO…	OpenTimelineIO…

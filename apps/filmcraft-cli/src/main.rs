@@ -335,7 +335,7 @@ fn desktop_launch_profile_argument(arg: &str) -> bool {
 async fn cli() {
     let raw: Vec<String> = std::env::args_os().skip(1).map(|a| a.to_string_lossy().into_owned()).collect();
     if let Some(found) = raw.iter().find(|arg| desktop_launch_profile_argument(arg)) {
-        eprintln!("filmcraft-cli: {found} belongs to the FilmCraft desktop app's Launcher profile; the CLI has no launch profile");
+        eprintln!("filmcraft-cli: {found} belongs to the VE FrameBot AI desktop app's Launcher profile; the CLI has no launch profile");
         std::process::exit(2);
     }
     // `std::env::args` panics on an argument that is not Unicode (a Linux file name in Latin-1)
@@ -628,14 +628,14 @@ async fn cli_mcp(a: &Args) {
             usage("mcp: --bridge drives one app started with --control; it takes neither --headless nor --when-closed");
         }
         diag(format_args!(
-            "filmcraft-cli: `mcp --bridge` is deprecated and goes away in the next release: turn on agents in FilmCraft's Settings › AI Integrations and run plain `filmcraft-cli mcp`, which finds the open window by itself"
+            "filmcraft-cli: `mcp --bridge` is deprecated and goes away in the next release: turn on agents in VE FrameBot AI's Settings › AI Integrations and run plain `filmcraft-cli mcp`, which finds the open window by itself"
         ));
         filmcraft_automation::FilmcraftMcp::bridge(addr).unwrap_or_else(|e| usage(e))
     } else if !headless {
         filmcraft_automation::FilmcraftMcp::live(live_config(a, when_closed))
     } else {
         if when_closed.is_some() {
-            usage("mcp: --when-closed decides what happens while FilmCraft is closed; this session works without a window (--headless, --project or --demo)");
+            usage("mcp: --when-closed decides what happens while VE FrameBot AI is closed; this session works without a window (--headless, --project or --demo)");
         }
         match Backend::open(a) {
             Backend::Local(s) => filmcraft_automation::FilmcraftMcp::headless(*s),
@@ -655,7 +655,7 @@ fn live_config(a: &Args, when_closed: Option<filmcraft_automation::live::WhenApp
         .opt("--data-dir")
         .map(std::path::PathBuf::from)
         .or_else(filmcraft_engine::autosave::default_data_dir)
-        .unwrap_or_else(|| fail("mcp: can't find FilmCraft's data folder (no home folder); pass --data-dir"));
+        .unwrap_or_else(|| fail("mcp: can't find VE FrameBot AI's data folder (no home folder); pass --data-dir"));
     let presets = data_dir.clone();
     let mut config = live::LiveConfig::new(
         data_dir,

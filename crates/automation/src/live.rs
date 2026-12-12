@@ -32,7 +32,7 @@ pub use craft::control::agents::{LAUNCH_TIMEOUT, LaunchFn, mcp_flag};
 pub const LAUNCHER_APP_ID: &str = "filmcraft";
 /// The app's name in the lookup's messages and in its default agent folder,
 /// `Documents/FrameBot AI/Agents/FilmCraft`.
-pub const APP_NAME: &str = "FilmCraft";
+pub const APP_NAME: &str = "VE FrameBot AI";
 /// The desktop app's file name beside the CLI (without `.exe`).
 const APP_EXE: &str = "filmcraft";
 /// The preferences file in the data folder, where Settings ▸ AI Integrations is saved.

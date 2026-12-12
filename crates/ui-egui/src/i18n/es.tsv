@@ -16,7 +16,7 @@
 # Clean-room: every entry was written from the plain meaning of the English text using ordinary
 # Spanish video-editing vocabulary (pista, cabezal, secuencia, bandeja, procesar…). No proprietary
 # localisation resource, string table or product UI was consulted or copied; add entries the same
-# way. Product and technology names (FrameBot AI, ArtCraft, ProRes, LUFS…) keep their
+# way. Product and technology names (FrameBot AI, FrameBot AI, ProRes, LUFS…) keep their
 # spelling. "video" is written without an accent, as in the rest of this catalog.
 
 	About FrameBot AI	Acerca de FrameBot AI
@@ -45,7 +45,7 @@
 	Apply Default Transitions to Selection	Aplicar transiciones predeterminadas a la selección
 	Apply Video Transition	Aplicar transición de video
 	Arrange	Organizar
-	ArtCraft Website	Sitio web de ArtCraft
+	FrameBot AI Website	Sitio web de FrameBot AI
 	Assembly	Ensamblaje
 	Attach Proxies…	Adjuntar proxies…
 	Audio Channels…	Canales de audio…
@@ -144,7 +144,7 @@
 	Fill frame	Rellenar fotograma
 	FrameBot AI Help…	Ayuda de FrameBot AI…
 	FrameBot AI home	FrameBot AI en GitHub
-	FrameBot AI website	FrameBot AI en getartcraft.com
+	FrameBot AI website	FrameBot AI en framebotai.com
 	Find Next	Buscar siguiente
 	Find…	Buscar…
 	Fit	Ajustar
@@ -190,7 +190,7 @@
 	Insert Frame Hold Segment	Insertar segmento de fotograma congelado
 	Install Motion Graphics Template…	Instalar plantilla de animación…
 	Interpret Footage…	Interpretar material…
-	Join the ArtCraft Discord…	Únete al Discord de ArtCraft…
+	Join the FrameBot AI Discord…	Únete al Discord de FrameBot AI…
 	Keyboard Shortcuts…	Atajos de teclado…
 	Label	Etiqueta
 	Labels…	Etiquetas…
@@ -387,7 +387,7 @@
 	Master volume: use the Audio Track Mixer	Volumen maestro: usa el mezclador de pistas de audio
 	Search	Buscar
 	Quick Export	Exportación rápida
-	Join the ArtCraft Discord (discord.gg/artcraft)	Únete al Discord de ArtCraft (discord.gg/artcraft)
+	Join the FrameBot AI Discord (discord.gg/artcraft)	Únete al Discord de FrameBot AI (discord.gg/artcraft)
 	Cancel	Cancelar
 	OK	Aceptar
 	Interpret Footage	Interpretar material
@@ -430,8 +430,8 @@
 	Delete Caption Track	Eliminar pista de subtítulos
 	Delete Empty Caption Tracks	Eliminar pistas de subtítulos vacías
 	Version {version}	Versión {version}
-	A clean-room, pure-Rust non-linear video editor. Part of the ArtCraft family.	Un editor de video no lineal en Rust puro, desarrollado en sala limpia. Parte de la familia ArtCraft.
-	Join the ArtCraft Discord	Únete al Discord de ArtCraft
+	A clean-room, pure-Rust non-linear video editor. Part of the FrameBot AI family.	Un editor de video no lineal en Rust puro, desarrollado en sala limpia. Parte de la familia FrameBot AI.
+	Join the FrameBot AI Discord	Únete al Discord de FrameBot AI
 	FrameBot AI website	Código fuente en GitHub
 	Report an issue	Informar de un problema
 	MIT OR Apache-2.0. Fonts: Inter, Noto Serif and JetBrains Mono (SIL OFL 1.1).	MIT OR Apache-2.0. Fuentes: Inter, Noto Serif y JetBrains Mono (SIL OFL 1.1).
@@ -2755,7 +2755,7 @@
 	EDL…	EDL…
 	Edit Workspaces…	Editar espacios de trabajo…
 	FCPXML…	FCPXML…
-	Final Cut Pro XML…	Final Cut Pro XML…
+	other editors XML…	other editors XML…
 	General…	General…
 	OMF…	OMF…
 	OpenTimelineIO…	OpenTimelineIO…

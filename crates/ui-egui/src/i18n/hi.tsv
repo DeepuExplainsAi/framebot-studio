@@ -70,7 +70,7 @@
 	59.94 fps Drop-Frame	59.94 fps बूँद-फ़्रेम
 	59.94 fps Non Drop-Frame	59.94 fps नॉन बूँद-फ़्रेम
 	A boxed label with a round pointer; move the label and the pointer follows.	गोल पॉइंटर वाला बॉक्स लेबल; लेबल हिलाने पर पॉइंटर साथ चलता है।
-	A clean-room, pure-Rust non-linear video editor. Part of the ArtCraft family.	एक क्लीन-रूम, शुद्ध Rust नॉन-लिनियर वीडियो एडिटर। ArtCraft परिवार का हिस्सा।
+	A clean-room, pure-Rust non-linear video editor. Part of the FrameBot AI family.	एक क्लीन-रूम, शुद्ध Rust नॉन-लिनियर वीडियो एडिटर। FrameBot AI परिवार का हिस्सा।
 	A cut sequence with transitions, effects and music	ट्रांज़िशन, इफ़ेक्ट और संगीत वाली कटी सीक्वेंस
 	A file dialog is already open	फ़ाइल डायलॉग है पहले से खोलें
 	A news-style line that crawls in from the right and leaves at the left.	समाचार जैसी पंक्ति जो दाईं ओर से आती है और बाईं ओर निकल जाती है।
@@ -256,7 +256,7 @@
 	Apply to Selected Clips	चयनित क्लिप्स पर लागू करें
 	Are you sure you want to discard your changes to '{file}'?	क्या आप '{file}' के बदलाव छोड़ना चाहते हैं?
 	Arrange	व्यवस्थित करें
-	ArtCraft Website	ArtCraft वेबसाइट
+	FrameBot AI Website	FrameBot AI वेबसाइट
 	As Shot	जैसा शूट हुआ
 	As shot: {temperature} K, tint {tint}	जैसा शूट हुआ: {temperature} K, टिंट {tint}
 	Aspect	आस्पेक्ट
@@ -1254,7 +1254,7 @@
 	FrameBot AI hit an error	FrameBot AI हिट त्रुटि
 	FrameBot AI keeps the rest of the RAM free for other applications.	FrameBot AI बाकी RAM अन्य ऐप्लिकेशन के लिए खाली रखता है।
 	FrameBot AI home	FrameBot AI चालू GitHub
-	FrameBot AI website	FrameBot AI, getartcraft.com पर
+	FrameBot AI website	FrameBot AI, framebotai.com पर
 	FrameBot AI quit unexpectedly while “{name}” had unsaved changes.	“{name}” में बिना सहेजे बदलाव थे और FrameBot AI अचानक बंद हो गया।
 	FrameBot AI was closed while “{name}” had unsaved changes.	“{name}” में बिना सहेजे बदलाव थे और FrameBot AI बंद कर दिया गया।
 	FrameBot AI {version} is currently the newest version available.	FrameBot AI {version} अभी उपलब्ध सबसे नया संस्करण है।
@@ -1262,7 +1262,7 @@
 	Filter Frequency	फ़िल्टर आवृत्ति
 	Filter Resonance	फ़िल्टर रेज़ोनेंस
 	Filter and EQ	फ़िल्टर और EQ
-	Final Cut Pro XML…	अंतिम काटें Pro XML…
+	other editors XML…	अंतिम काटें Pro XML…
 	Final Delay	अंतिम डिले
 	Find	खोजें
 	Find Edges	खोजें किनारे
@@ -1681,9 +1681,9 @@
 	Japanese	जापानी
 	JetBrains Mono	JetBrains मोनो
 	Join Through Edits	जोड़ें आर-पार संपादन
-	Join the ArtCraft Discord	ArtCraft Discord से जुड़ें
-	Join the ArtCraft Discord (discord.gg/artcraft)	ArtCraft Discord से जुड़ें (discord.gg/artcraft)
-	Join the ArtCraft Discord…	जोड़ें ArtCraft Discord…
+	Join the FrameBot AI Discord	FrameBot AI Discord से जुड़ें
+	Join the FrameBot AI Discord (discord.gg/artcraft)	FrameBot AI Discord से जुड़ें (discord.gg/artcraft)
+	Join the FrameBot AI Discord…	जोड़ें FrameBot AI Discord…
 	Join us on Discord	जोड़ें हमें चालू Discord
 	Justify	जस्टिफ़ाई
 	Kaleidoscope	कैलिडोस्कोप

@@ -528,7 +528,7 @@ fn publish(dir: &std::path::Path, addr: &str) {
         std::fs::set_permissions(&token_file, std::fs::Permissions::from_mode(0o600)).unwrap();
     }
     let port = addr.rsplit_once(':').unwrap().1.parse().unwrap();
-    craft::control::agents::write_connection(dir, &craft::control::agents::Connection::new(port, token_file, "FilmCraft test")).unwrap();
+    craft::control::agents::write_connection(dir, &craft::control::agents::Connection::new(port, token_file, "VE FrameBot AI test")).unwrap();
 }
 
 /// Settings ▸ AI Integrations saved in `dir`, as the app saves them.
@@ -558,7 +558,7 @@ async fn live_without_the_switch_works_without_a_window() {
     assert!(m.run("command.list", json!({})).await.unwrap().is_array());
     let r = m.ui_inspect().await.unwrap();
     assert_eq!(r.is_error, Some(true));
-    assert!(serde_json::to_string(&r.content).unwrap().contains("open FilmCraft window"), "{r:?}");
+    assert!(serde_json::to_string(&r.content).unwrap().contains("open VE FrameBot AI window"), "{r:?}");
 }
 
 /// Switch on but the app closed (a connection file a crashed launch left, nothing listening): the
@@ -571,7 +571,7 @@ async fn live_with_the_app_closed_follows_the_saved_choice() {
 
     save_agent_settings(dir.path(), json!({"whenAppClosed": "error"}));
     let err = live(dir.path(), |_| true).run("command.list", json!({})).await.unwrap_err().to_string();
-    assert!(err.contains("FilmCraft"), "{err}");
+    assert!(err.contains("VE FrameBot AI"), "{err}");
 
     save_agent_settings(dir.path(), json!({"whenAppClosed": "headless"}));
     assert!(live(dir.path(), |_| true).run("command.list", json!({})).await.unwrap().is_array());

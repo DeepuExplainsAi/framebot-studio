@@ -125,7 +125,7 @@ fn prepare_launch() -> Option<Vec<std::ffi::OsString>> {
     // Bare version queries do not resolve a profile or depend on HOME/LOCALAPPDATA.
     if build_flavor::COMPILED == build_flavor::BuildFlavor::NightlyV1 && matches!(argv.as_slice(), [arg] if arg == "--version" || arg == "-V") {
         use std::io::Write as _;
-        let _ = writeln!(std::io::stdout(), "FilmCraft {}", build_flavor::version(build_flavor::COMPILED, version_text()));
+        let _ = writeln!(std::io::stdout(), "VE FrameBot AI {}", build_flavor::version(build_flavor::COMPILED, version_text()));
         return None;
     }
     // The graphics test child is an internal re-entry of this same program
@@ -141,7 +141,7 @@ fn prepare_launch() -> Option<Vec<std::ffi::OsString>> {
     // -- --version`: answered before process identity, logging or any window.
     if build_flavor::COMPILED == build_flavor::BuildFlavor::NightlyV1 && !internal && early.is_version_query() {
         use std::io::Write as _;
-        let _ = writeln!(std::io::stdout(), "FilmCraft {}", build_flavor::version(build_flavor::COMPILED, version_text()));
+        let _ = writeln!(std::io::stdout(), "VE FrameBot AI {}", build_flavor::version(build_flavor::COMPILED, version_text()));
         return None;
     }
     if let Err(error) = initialize_nightly_process_identity() {
@@ -183,7 +183,7 @@ fn nightly_cli_override_error(nightly: bool, launch: &Launch) -> Option<&'static
         return None;
     }
     if launch.control.port.is_some() || launch.control_input_only {
-        return Some("filmcraft: a nightly-v1 start does not start the stable control server; drive FilmCraft Nightly through FrameBot AI");
+        return Some("filmcraft: a nightly-v1 start does not start the stable control server; drive VE FrameBot AI Nightly through FrameBot AI");
     }
     if launch.data_dir.is_some() {
         return Some("filmcraft: nightly-v1 cannot be combined with --data-dir; use --launch-profile nightly-v1 --profile-root <dir>");
@@ -294,7 +294,7 @@ fn main() -> eframe::Result {
         log::error!("{msg}");
         craft::platform::logs::crash::record(&msg);
         graphics.abandon();
-        let _ = rfd::MessageDialog::new().set_title("FilmCraft").set_description(&msg).set_level(rfd::MessageLevel::Error).show();
+        let _ = rfd::MessageDialog::new().set_title("VE FrameBot AI").set_description(&msg).set_level(rfd::MessageLevel::Error).show();
         std::process::exit(1);
     }
     // The GPU export renderer creates its own wgpu instance with every backend; after a start
@@ -409,7 +409,7 @@ fn main() -> eframe::Result {
         }
         log::error!("{msg}");
         craft::platform::logs::crash::record(&msg);
-        let _ = rfd::MessageDialog::new().set_title("FilmCraft").set_description(&msg).set_level(rfd::MessageLevel::Error).show();
+        let _ = rfd::MessageDialog::new().set_title("VE FrameBot AI").set_description(&msg).set_level(rfd::MessageLevel::Error).show();
     }
     started
 }
@@ -640,9 +640,9 @@ fn app_creator(
             app.disable_updates();
             if health.previous_unclean || health.warning {
                 let message = if health.previous_unclean {
-                    "The previous FilmCraft Nightly session did not finish normally. You can report a problem from About. No diagnostics have been sent."
+                    "The previous VE FrameBot AI Nightly session did not finish normally. You can report a problem from About. No diagnostics have been sent."
                 } else {
-                    "FilmCraft Nightly could not record session health in its private profile. You can still edit, but abnormal-exit detection is unavailable."
+                    "VE FrameBot AI Nightly could not record session health in its private profile. You can still edit, but abnormal-exit detection is unavailable."
                 };
                 let mut notice = filmcraft_ui_egui::notices::Notice::new(filmcraft_ui_egui::os_window::name(), vec![message.to_owned()]);
                 // Cleared only once a kept pass drew the notice: closing before that keeps the
@@ -714,7 +714,7 @@ fn agents(control_port: Option<u16>, data_dir: Option<std::path::PathBuf>, ctx: 
     let switch = AgentSwitch::watch(profile_root::APP_ID, move || wake.request_repaint());
     match control_port {
         Some(port) => filmcraft_ui_egui::agents::Agents::managed_by_launch(port, switch),
-        None => filmcraft_ui_egui::agents::Agents::new(AgentLink::new(data_dir, format!("FilmCraft {}", version_text())), switch),
+        None => filmcraft_ui_egui::agents::Agents::new(AgentLink::new(data_dir, format!("VE FrameBot AI {}", version_text())), switch),
     }
 }
 
@@ -800,7 +800,7 @@ mod tests {
         let child = os(&["--test-graphics-start", "default", "--launch-profile", "nightly-v1", "--profile-root", root, "--"]);
         let launch = crate::launch_profile::parse_startup(crate::build_flavor::BuildFlavor::NightlyV1, child[2..].to_vec()).unwrap();
         assert_eq!(super::runnable_argv(true, child.clone(), &launch), child);
-        assert!(crate::args::parse(argv).is_err(), "the raw Launcher line is not a FilmCraft command line");
+        assert!(crate::args::parse(argv).is_err(), "the raw Launcher line is not a VE FrameBot AI command line");
     }
 
     /// The double-click that launches the app comes before its window: its files are the launch's, and a Quit that came

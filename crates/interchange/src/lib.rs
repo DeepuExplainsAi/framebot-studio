@@ -59,7 +59,7 @@ pub use comp::ExtractedMedia;
 /// Warn once when an export cannot carry exact marker metadata, including nested/source markers.
 fn warn_marker_metadata_loss(project: &Project, sequence: ItemId, report: &mut Report) {
     if !project.custom_colors.is_empty() {
-        report.warn("This format does not preserve the saved custom-color palette or its swatch names. Use a FilmCraft project or OTIO to retain the palette.");
+        report.warn("This format does not preserve the saved custom-color palette or its swatch names. Use a VE FrameBot AI project or OTIO to retain the palette.");
     }
     let mut pending = std::collections::BTreeSet::from([sequence]);
     let mut seen = std::collections::BTreeSet::new();
@@ -91,7 +91,7 @@ fn warn_marker_metadata_loss(project: &Project, sequence: ItemId, report: &mut R
                 _ => false,
             };
         if has_extra {
-            report.warn("This format does not preserve marker authors or exact custom colors (including clip labels), or marker URLs. Use a FilmCraft project or OTIO for those properties.");
+            report.warn("This format does not preserve marker authors or exact custom colors (including clip labels), or marker URLs. Use a VE FrameBot AI project or OTIO for those properties.");
             return;
         }
     }
@@ -124,12 +124,12 @@ impl Format {
     pub fn name(self) -> &'static str {
         match self {
             Format::Edl => "CMX 3600 EDL",
-            Format::Fcp7Xml => "Final Cut Pro XML",
+            Format::Fcp7Xml => "other editors XML",
             Format::Fcpxml => "FCPXML",
             Format::Otio => "OpenTimelineIO",
             Format::Aaf => "AAF",
             Format::Omf => "OMF",
-            Format::Prproj => "Premiere Pro project",
+            Format::Prproj => "VE FrameBot AI project",
         }
     }
 
@@ -360,7 +360,7 @@ pub fn import_with(bytes: &[u8], format: Format, opts: &ImportOptions) -> Result
         Format::Fcpxml => timeline_model::import_fcpxml(&text, opts, &mut report)?,
         Format::Otio => timeline_model::import_otio(&text, opts, &mut report)?,
         Format::Aaf | Format::Omf => return Err(Error::Other("AAF / OMF are binary documents".into())),
-        Format::Prproj => return Err(Error::Other("Premiere Pro projects are binary documents".into())),
+        Format::Prproj => return Err(Error::Other("VE FrameBot AI projects are binary documents".into())),
     };
     let mut imported = imported;
     finish_import(&mut imported, &mut report)?;
@@ -602,7 +602,7 @@ pub fn export(project: &Project, sequence: ItemId, format: Format, opts: &Export
         Format::Fcpxml => timeline_model::export_fcpxml(project, sequence, opts, &mut report)?,
         Format::Otio => timeline_model::export_otio(project, sequence, opts, &mut report)?,
         Format::Aaf | Format::Omf => return Err(Error::Other("AAF / OMF are binary documents".into())),
-        Format::Prproj => return Err(Error::Other("Premiere Pro projects are read, not written".into())),
+        Format::Prproj => return Err(Error::Other("VE FrameBot AI projects are read, not written".into())),
     };
     Ok((text.into_bytes(), report))
 }

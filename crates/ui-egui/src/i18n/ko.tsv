@@ -5,7 +5,7 @@
 # Clean-room: every entry was written from the plain meaning of the English text using ordinary
 # Korean video-editing vocabulary (시퀀스, 타임라인, 트랙, 클립, 재생 헤드, 빈, 렌더, 내보내기…). No
 # proprietary localisation resource, string table or product UI was consulted or copied; add entries
-# the same way. Product and technology names (FrameBot AI, ArtCraft, ProRes, LUFS…) keep their
+# the same way. Product and technology names (FrameBot AI, FrameBot AI, ProRes, LUFS…) keep their
 # spelling. Hangul is drawn with an installed system font (Malgun Gothic, Apple SD Gothic Neo, Noto
 # Sans CJK KR…, see cjk.rs); native-speaker review welcome.
 
@@ -63,7 +63,7 @@
 	59.94 fps Drop-Frame	59.94 fps 드롭 프레임
 	59.94 fps Non Drop-Frame	59.94 fps 논드롭 프레임
 	A boxed label with a round pointer; move the label and the pointer follows.	둥근 포인터가 있는 상자 레이블. 레이블을 옮기면 포인터가 따라갑니다.
-	A clean-room, pure-Rust non-linear video editor. Part of the ArtCraft family.	클린룸 방식의 순수 Rust 비선형 비디오 편집기. ArtCraft 제품군의 일부입니다.
+	A clean-room, pure-Rust non-linear video editor. Part of the FrameBot AI family.	클린룸 방식의 순수 Rust 비선형 비디오 편집기. FrameBot AI 제품군의 일부입니다.
 	A cut sequence with transitions, effects and music	전환, 효과, 음악이 포함된 편집 시퀀스
 	A file dialog is already open	파일 대화상자가 이미 열려 있습니다
 	A news-style line that crawls in from the right and leaves at the left.	오른쪽에서 흘러 들어와 왼쪽으로 사라지는 뉴스형 자막.
@@ -236,7 +236,7 @@
 	“{file}” already exists in “{folder}”. Do you want to replace it?	“{folder}”에 “{file}” 파일이 이미 있습니다. 바꿀까요?
 	Replace	바꾸기
 	Arrange	배치
-	ArtCraft Website	ArtCraft 웹사이트
+	FrameBot AI Website	FrameBot AI 웹사이트
 	ASC CDL	ASC CDL
 	Aspect	종횡비
 	Assembly	어셈블리
@@ -1171,7 +1171,7 @@
 	FrameBot AI Help…	FrameBot AI 도움말…
 	FrameBot AI hit an error	FrameBot AI 오류 발생
 	FrameBot AI keeps the rest of the RAM free for other applications.	FrameBot AI는 나머지 RAM을 다른 앱용으로 비워 둡니다.
-	FrameBot AI website	getartcraft.com의 FrameBot AI
+	FrameBot AI website	framebotai.com의 FrameBot AI
 	FrameBot AI home	GitHub의 FrameBot AI
 	FrameBot AI Project	FrameBot AI 프로젝트
 	FrameBot AI quit unexpectedly while “{name}” had unsaved changes.	“{name}”의 변경 사항을 저장하지 않은 채 FrameBot AI가 비정상 종료되었습니다.
@@ -1180,7 +1180,7 @@
 	Filter and EQ	필터 및 EQ
 	Filter Frequency	필터 주파수
 	Filter Resonance	필터 공진
-	Final Cut Pro XML…	Final Cut Pro XML…
+	other editors XML…	other editors XML…
 	Final Delay	최종 지연
 	Find	찾기
 	Find Edges	가장자리 찾기
@@ -1587,9 +1587,9 @@
 	Italian	이탈리아어
 	Japanese	일본어
 	JetBrains Mono	JetBrains Mono
-	Join the ArtCraft Discord	ArtCraft Discord 참여
-	Join the ArtCraft Discord (discord.gg/artcraft)	ArtCraft Discord 참여(discord.gg/artcraft)
-	Join the ArtCraft Discord…	ArtCraft Discord 참여…
+	Join the FrameBot AI Discord	FrameBot AI Discord 참여
+	Join the FrameBot AI Discord (discord.gg/artcraft)	FrameBot AI Discord 참여(discord.gg/artcraft)
+	Join the FrameBot AI Discord…	FrameBot AI Discord 참여…
 	Join Through Edits	통과 편집 결합
 	Join us on Discord	Discord 참여하기
 	JPEG	JPEG

@@ -1279,7 +1279,7 @@ mod tests {
                 continue;
             }
             let listed = CATALOGUE.iter().any(|(cf, names)| *cf == f && names.contains(&d.name));
-            assert!(listed, "{} in {f} is not in Premiere's list", d.name);
+            assert!(listed, "{} in {f} is not in VE FrameBot AI's list", d.name);
         }
         for name in LEGACY_NAMES {
             let d = find_effect_by_name(name).unwrap_or_else(|| panic!("missing legacy {name}"));

@@ -156,7 +156,7 @@ impl BridgeClient {
     /// program owns the port. The classic case is a different tool's server, which used to
     /// surface as a bare JSON parse error (#3313).
     fn wrong_server(addr: &str) -> String {
-        format!("{addr} is not a FilmCraft control server: something else is listening on this port")
+        format!("{addr} is not a VE FrameBot AI control server: something else is listening on this port")
     }
 
     /// A new connection to the app, not signed in yet ([`Self::sign_in`]).
@@ -182,7 +182,7 @@ impl BridgeClient {
     fn cannot_connect(&self, e: &std::io::Error) -> String {
         match self.auth {
             Auth::Handshake(_) => format!(
-                "cannot connect to FilmCraft on {} ({e}): it may have quit or stopped taking agents; open FilmCraft again and check that agents are on in its Settings ▸ AI Integrations (with the suite's AI-MCP flag: FrameBot AI › Settings › AI agents)",
+                "cannot connect to VE FrameBot AI on {} ({e}): it may have quit or stopped taking agents; open VE FrameBot AI again and check that agents are on in its Settings ▸ AI Integrations (with the suite's AI-MCP flag: FrameBot AI › Settings › AI agents)",
                 self.addr
             ),
             Auth::Token(_) => format!(
@@ -198,7 +198,7 @@ impl BridgeClient {
     /// that quit learns nothing.
     async fn handshake(&self, conn: &mut Conn, token: &str) -> Result<(), AutomationError> {
         use craft::automation::security::{AUTH_METHOD, CHALLENGE_METHOD, ProofRole, generate_nonce, handshake_proof, proof_matches};
-        let refused = |why: &str| AutomationError::Bridge(format!("FilmCraft on {} refused the agent connection: {why}", self.addr));
+        let refused = |why: &str| AutomationError::Bridge(format!("VE FrameBot AI on {} refused the agent connection: {why}", self.addr));
         let client_nonce = generate_nonce().map_err(|e| AutomationError::Bridge(e.to_string()))?;
         let challenge = self.auth_frame(conn, CHALLENGE_METHOD, json!({"clientNonce": client_nonce})).await?;
         if challenge.get("ok") != Some(&Value::Bool(true)) {
@@ -208,7 +208,7 @@ impl BridgeClient {
         let (server_nonce, server_proof) = (field("serverNonce"), field("serverProof"));
         if !proof_matches(token, ProofRole::Server, &client_nonce, &server_nonce, &server_proof) {
             return Err(AutomationError::Bridge(format!(
-                "the program on {} did not prove it is the FilmCraft that published the agent connection; start FilmCraft again",
+                "the program on {} did not prove it is the VE FrameBot AI that published the agent connection; start VE FrameBot AI again",
                 self.addr
             )));
         }
@@ -492,7 +492,7 @@ pub(crate) mod tests {
             let b = BridgeClient::new(addr.clone()).unwrap();
             let e = b.call("ui.inspect", json!({})).await.unwrap_err();
             let e = e.to_string();
-            assert!(e.contains("not a FilmCraft control server") && e.contains(&addr), "{reply}: {e}");
+            assert!(e.contains("not a VE FrameBot AI control server") && e.contains(&addr), "{reply}: {e}");
         }
     }
 

@@ -84,7 +84,7 @@ pub fn parse_prfpset(text: &str) -> Result<PrfpsetImport, String> {
     let doc = Document::parse(text).map_err(|e| format!("not valid XML: {e}"))?;
     let root = doc.root_element();
     if root.tag_name().name() != "PremiereData" {
-        return Err("not a Premiere Pro preset file (expected a <PremiereData> document)".into());
+        return Err("not a VE FrameBot AI preset file (expected a <PremiereData> document)".into());
     }
 
     let mut objects: Objects<'_, '_> = HashMap::new();
@@ -94,12 +94,12 @@ pub fn parse_prfpset(text: &str) -> Result<PrfpsetImport, String> {
         }
     }
     if objects.is_empty() {
-        return Err("the Premiere preset file has no objects".into());
+        return Err("the VE FrameBot AI preset file has no objects".into());
     }
 
     let entries = collect_entries(&doc, &objects);
     if entries.is_empty() {
-        return Err("no presets found in the Premiere preset file".into());
+        return Err("no presets found in the VE FrameBot AI preset file".into());
     }
 
     let mut out = PrfpsetImport::default();
@@ -166,7 +166,7 @@ pub fn parse_prfpset(text: &str) -> Result<PrfpsetImport, String> {
     }
 
     if out.presets.is_empty() && out.skipped.is_empty() {
-        return Err("no presets found in the Premiere preset file".into());
+        return Err("no presets found in the VE FrameBot AI preset file".into());
     }
     Ok(out)
 }

@@ -1135,7 +1135,7 @@ impl Exp<'_, '_> {
         }
         if let Some(clip) = crate::common::uncarried_clip(self.p, c, rate) {
             self.report
-                .warn(format!("{clip} has no Final Cut Pro 7 XML equivalent: it is written as a clip item without media and is not read back on import"));
+                .warn(format!("{clip} has no other editors 7 XML equivalent: it is written as a clip item without media and is not read back on import"));
         }
         let base = base_item(self.p, c.item);
         let generator = crate::common::generator_of(self.p, base).cloned();
@@ -1221,7 +1221,7 @@ impl Exp<'_, '_> {
                 return;
             }
             other => {
-                self.report.info(format!("generator \"{}\" is written with a FilmCraft effect id", other.label()));
+                self.report.info(format!("generator \"{}\" is written with a VE FrameBot AI effect id", other.label()));
                 self.w.text("name", other.label());
                 self.w.text("effectid", format!("filmcraft:{}", serde_json::to_string(other).unwrap_or_default()));
             }

@@ -548,7 +548,7 @@ pub fn parse_file_detailed(bytes: &[u8]) -> std::result::Result<crate::prfpset::
         return crate::prfpset::parse_prfpset(text);
     }
     if !trimmed.starts_with('{') {
-        return Err("not an effect preset file (expected Premiere XML or FrameBot AI JSON)".into());
+        return Err("not an effect preset file (expected VE FrameBot AI XML or FrameBot AI JSON)".into());
     }
     let f: PresetFile = serde_json::from_str(text).map_err(|e| format!("not an effect preset file: {e}"))?;
     if f.format != FILE_FORMAT {
@@ -1196,7 +1196,7 @@ fn delete(s: &mut Session, p: &Value) -> Result<Value> {
 fn rename(s: &mut Session, p: &Value) -> Result<Value> {
     let name = str_p(p, "name").ok_or_else(|| bad("presets.rename", "need `name`"))?;
     if let Some(source) = s.presets.source_of(name) {
-        return Err(bad("presets.rename", format!("`{name}` comes from {source}; rename the preset in Premiere and re-import it")));
+        return Err(bad("presets.rename", format!("`{name}` comes from {source}; rename the preset in VE FrameBot AI and re-import it")));
     }
     let to = str_p(p, "to").map(str::trim).filter(|t| !t.is_empty()).ok_or_else(|| bad("presets.rename", "need `to`"))?.to_string();
     if s.presets.user.iter().any(|x| x.name == to) {

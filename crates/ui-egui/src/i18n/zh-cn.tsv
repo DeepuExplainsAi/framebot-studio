@@ -9,7 +9,7 @@
 #
 # 净室实现：每条译文均由英文含义直接译出，使用通用的中文视频剪辑术语（剪辑、时间轴、序列、
 #   轨道、关键帧……）。未参考或复制任何专有本地化资源、字符串表或产品界面。产品与技术名称
-#   （FrameBot AI、ArtCraft、ProRes、LUFS……）保留原文拼写。
+#   （FrameBot AI、FrameBot AI、ProRes、LUFS……）保留原文拼写。
 	About FrameBot AI	关于 FrameBot AI
 	Add Audio Submix Track	添加音频子混音轨道
 	Add Caption at Playhead	在播放头处添加字幕
@@ -36,7 +36,7 @@
 	Apply Default Transitions to Selection	对所选对象应用默认过渡
 	Apply Video Transition	应用视频过渡
 	Arrange	排列
-	ArtCraft Website	ArtCraft 官网
+	FrameBot AI Website	FrameBot AI 官网
 	Assembly	组装
 	Attach Proxies…	附加代理文件…
 	Audio Channels…	音频声道…
@@ -135,7 +135,7 @@
 	Fill frame	填满帧
 	FrameBot AI Help…	FrameBot AI 帮助…
 	FrameBot AI home	GitHub 上的 FrameBot AI
-	FrameBot AI website	getartcraft.com 上的 FrameBot AI
+	FrameBot AI website	framebotai.com 上的 FrameBot AI
 	Find Next	查找下一个
 	Find…	查找…
 	Fit	适配
@@ -181,7 +181,7 @@
 	Insert Frame Hold Segment	插入帧定格片段
 	Install Motion Graphics Template…	安装动态图形模板…
 	Interpret Footage…	解释素材…
-	Join the ArtCraft Discord…	加入 ArtCraft Discord…
+	Join the FrameBot AI Discord…	加入 FrameBot AI Discord…
 	Keyboard Shortcuts…	键盘快捷键…
 	Label	标签
 	Labels…	标签…
@@ -378,7 +378,7 @@
 	Master volume: use the Audio Track Mixer	主音量：请使用音频轨道混音器调整
 	Search	搜索
 	Quick Export	快速导出
-	Join the ArtCraft Discord (discord.gg/artcraft)	加入 ArtCraft Discord（discord.gg/artcraft）
+	Join the FrameBot AI Discord (discord.gg/artcraft)	加入 FrameBot AI Discord（discord.gg/artcraft）
 	Cancel	取消
 	OK	确定
 	Interpret Footage	解释素材
@@ -417,8 +417,8 @@
 	Delete Audio Tracks	删除音频轨道
 	All Empty Tracks	所有空轨道
 	Version {version}	版本 {version}
-	A clean-room, pure-Rust non-linear video editor. Part of the ArtCraft family.	一款净室实现的纯 Rust 非线性视频编辑器，属于 ArtCraft 家族。
-	Join the ArtCraft Discord	加入 ArtCraft Discord
+	A clean-room, pure-Rust non-linear video editor. Part of the FrameBot AI family.	一款净室实现的纯 Rust 非线性视频编辑器，属于 FrameBot AI 家族。
+	Join the FrameBot AI Discord	加入 FrameBot AI Discord
 	FrameBot AI website	GitHub 上的源代码
 	Report an issue	报告问题
 	MIT OR Apache-2.0. Fonts: Inter, Noto Serif and JetBrains Mono (SIL OFL 1.1).	MIT 或 Apache-2.0。字体：Inter、Noto Serif 与 JetBrains Mono（SIL OFL 1.1）。
@@ -2731,7 +2731,7 @@
 	EDL…	EDL…
 	Edit Workspaces…	编辑工作区…
 	FCPXML…	FCPXML…
-	Final Cut Pro XML…	Final Cut Pro XML…
+	other editors XML…	other editors XML…
 	General…	常规…
 	OMF…	OMF…
 	OpenTimelineIO…	OpenTimelineIO…

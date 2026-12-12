@@ -66,8 +66,8 @@ pub fn panel_label(name: &str) -> &str {
 }
 
 pub const DEFAULT_PRESET: &str = "FrameBot AI Default";
-pub const PREMIERE_PRESET: &str = "Premiere Pro Compatible";
-pub const FCP_PRESET: &str = "Final Cut Pro Compatible";
+pub const PREMIERE_PRESET: &str = "VE FrameBot AI Compatible";
+pub const FCP_PRESET: &str = "other editors Compatible";
 pub const AVID_PRESET: &str = "Avid Media Composer Compatible";
 pub const BUILTIN_PRESETS: [&str; 4] = [DEFAULT_PRESET, PREMIERE_PRESET, FCP_PRESET, AVID_PRESET];
 
@@ -1534,7 +1534,7 @@ pub fn commands() -> Vec<CommandSpec> {
                     bad(
                         "shortcuts.import",
                         format!(
-                            "{}: Premiere Pro .kys files can't be imported yet; choose the \"Premiere Pro Compatible\" preset for Premiere's default keys",
+                            "{}: VE FrameBot AI .kys files can't be imported yet; choose the \"VE FrameBot AI Compatible\" preset for VE FrameBot AI's default keys",
                             path.display()
                         ),
                     )
