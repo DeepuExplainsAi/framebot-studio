@@ -1,0 +1,19 @@
+name: web
+on: { workflow_dispatch: {}, push: { branches: [main] } }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: storytold/craft-fonts, ref: b076417b5880bd4154bd22f00695b1d28c6bea83, path: ../craft-fonts }
+      - name: Rust
+        run: rustup toolchain install stable --profile minimal -t wasm32-unknown-unknown && rustup default stable
+      - uses: Swatinem/rust-cache@v2
+      - name: wasm-bindgen
+        run: cargo install wasm-bindgen-cli --version "$(sed -n 's/^const WASM_BINDGEN: &str = "\(.*\)";$/\1/p' xtask/src/main.rs)" --locked
+      - name: Build
+        run: CRAFT_FONTS_DIR="$(realpath ../craft-fonts)" cargo xtask web
+      - uses: actions/upload-artifact@v4
+        with: { name: studio-dist, path: target/web/dist }
