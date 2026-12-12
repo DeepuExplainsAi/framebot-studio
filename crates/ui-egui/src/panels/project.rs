@@ -464,7 +464,7 @@ pub(crate) fn visible_items(app: &FilmcraftApp, panel: Panel) -> Vec<ItemId> {
 
 /// The command Select All (Cmd+A) runs with a Project panel focused: the items of the shown bin,
 /// plus those of sub-bins twirled open in List view (`project.selectAll {bin, expanded}`). Items in
-/// closed bins and in bins of other panels stay unselected, as in VAE FrameBot AI (#456). While a search
+/// closed bins and in bins of other panels stay unselected, as in VE FrameBot AI (#456). While a search
 /// filters the panel, exactly the rows it shows (`project.select {items}`).
 pub fn select_all_command(app: &FilmcraftApp) -> (String, Value) {
     let panel = shown_panel(app);
@@ -1347,14 +1347,14 @@ pub fn route(app: &mut FilmcraftApp, ctx: &egui::Context, op: &str, params: &Val
             open_bin(app, ctx, panel, root, OpenHow::NewWindow)
         }
         "forItems" => {
-            // a menu row on items: select them, then run the row's command (VAE FrameBot AI's rule)
+            // a menu row on items: select them, then run the row's command (VE FrameBot AI's rule)
             let Some(command) = params.get("command").and_then(Value::as_str) else { return Some(Err("need `command`".into())) };
             let items = params.get("items").cloned().unwrap_or_else(|| json!([]));
             let then = params.get("params").cloned().unwrap_or_else(|| json!({}));
             crate::menus::invoke(app, ctx, "project.select", json!({"items": items})).and_then(|_| crate::menus::invoke(app, ctx, command, then))
         }
         "sequenceSettings" => {
-            // the dialog edits the active sequence: the item opens first, as in VAE FrameBot AI
+            // the dialog edits the active sequence: the item opens first, as in VE FrameBot AI
             let Some(item) = params.get("item").and_then(Value::as_u64) else { return Some(Err("need `item`".into())) };
             crate::menus::invoke(app, ctx, "sequence.open", json!({"item": item})).and_then(|_| crate::menus::invoke(app, ctx, "sequence.settings", json!({})))
         }

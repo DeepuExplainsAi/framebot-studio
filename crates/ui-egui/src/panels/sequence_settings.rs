@@ -12,7 +12,7 @@ use crate::{FilmcraftApp, i18n::t};
 
 const NOT_YET: &str = "Not supported in FrameBot AI yet";
 const LINEAR: &str = "FrameBot AI always composites in linear light";
-/// The Timebase list (frames per second as num/den), VAE FrameBot AI's common rates.
+/// The Timebase list (frames per second as num/den), VE FrameBot AI's common rates.
 const TIMEBASES: [(i64, i64); 15] = [
     (10, 1),
     (12, 1),

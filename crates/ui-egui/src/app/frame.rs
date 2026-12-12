@@ -240,7 +240,7 @@ impl FilmcraftApp {
         self.session.jobs.iter().rev().find(|j| !j.progress.finished.load(Ordering::Relaxed)).cloned()
     }
 
-    /// Contextual hint for the status bar (VAE FrameBot AI shows tool/gesture hints here).
+    /// Contextual hint for the status bar (VE FrameBot AI shows tool/gesture hints here).
     fn hint_text(&self) -> String {
         // Home has no tool: its cards and list say what they do.
         if self.ui.mode == state::Mode::Home {

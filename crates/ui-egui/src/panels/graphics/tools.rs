@@ -46,7 +46,7 @@ impl GraphicsTools {
         let mut actions = std::mem::take(&mut self.selection.actions);
         actions.append(&mut self.text.actions);
         for event in self.shape.take_events() {
-            // a click makes nothing, as in VAE FrameBot AI
+            // a click makes nothing, as in VE FrameBot AI
             if let ShapeDragEvent::Draw(EditEvent::Commit { after, .. } | EditEvent::Set { after, .. }) = event {
                 actions.push(Action::NewShape { ellipse: self.shape.kind() == ShapeKind::Ellipse, rect: after.bounds() });
             }
@@ -356,7 +356,7 @@ impl CanvasTool for SelectionTool {
         }
         match press.layer {
             Some(layer) if press.clicks >= 2 && layer.text.is_some() => {
-                // a double click selects all the text so typing replaces it, as in VAE FrameBot AI
+                // a double click selects all the text so typing replaces it, as in VE FrameBot AI
                 let len = layer.text.unwrap_or(0);
                 self.actions.push(Action::Run("graphics.selectLayer".into(), json!({"clip": layer.clip.0, "layers": [layer.layer]})));
                 self.actions.push(Action::Edit { clip: layer.clip.0, layer: layer.layer, anchor: 0, caret: len });

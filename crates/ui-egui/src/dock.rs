@@ -134,7 +134,7 @@ impl PanelKind {
         }
         Self::ALL.iter().copied().find(|p| format!("{p:?}").to_ascii_lowercase() == n || p.title().to_ascii_lowercase().replace(' ', "") == n)
     }
-    /// Window-menu shortcut (VAE FrameBot AI: Shift+1..9).
+    /// Window-menu shortcut (VE FrameBot AI: Shift+1..9).
     pub fn window_shortcut(self) -> Option<&'static str> {
         match self {
             PanelKind::Project => Some("Shift+1"),
@@ -204,7 +204,7 @@ pub struct WorkspacePrefs {
     pub current: String,
     /// The layout in use when the app last closed (`name` is the workspace it belongs to): panel
     /// changes made without Save Changes to this Workspace come back at the next launch, as in
-    /// VAE FrameBot AI (#2421). Reset to Saved Layout still returns to the saved layout.
+    /// VE FrameBot AI (#2421). Reset to Saved Layout still returns to the saved layout.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub last: Option<SavedWorkspace>,
     /// Written once the built-in Lined Script workspace exists. A file without it predates the
@@ -437,7 +437,7 @@ fn without_bins(layout: &Layout) -> Layout {
     layout
 }
 
-/// Every workspace, built-in and the user's own, in one alphabetical list (VAE FrameBot AI's Window ▸
+/// Every workspace, built-in and the user's own, in one alphabetical list (VE FrameBot AI's Window ▸
 /// Workspaces).
 pub fn names(set: &WorkspaceSet<PanelKind>) -> Vec<String> {
     let mut v: Vec<String> = Vec::new();
@@ -907,7 +907,7 @@ fn workspace_root(name: &str) -> Node<PanelKind> {
             ),
             hsplit(Ratio(0.26), tabs(&[Project, MediaBrowser, Libraries, Info, Effects, Markers, History], 0), bottom_editing()),
         ),
-        // Editing (default), Learning, Review — VAE FrameBot AI 26 factory layout:
+        // Editing (default), Learning, Review — VE FrameBot AI 26 factory layout:
         // top: Source group | Program | Properties; bottom: Project group | Tools | Timeline | Meters.
         _ => vsplit(
             Ratio(0.54),

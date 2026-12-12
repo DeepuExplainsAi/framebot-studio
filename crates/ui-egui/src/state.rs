@@ -122,7 +122,7 @@ impl Tool {
             .copied()
             .find(|t| format!("{t:?}").to_ascii_lowercase() == n || t.label().to_ascii_lowercase().replace([' ', '-'], "").replace("tool", "") == n)
     }
-    /// Tools-panel groups (VAE FrameBot AI groups related tools under one button with a flyout).
+    /// Tools-panel groups (VE FrameBot AI groups related tools under one button with a flyout).
     pub fn groups() -> Vec<Vec<Tool>> {
         vec![
             vec![Tool::Selection],
@@ -137,7 +137,7 @@ impl Tool {
     }
 }
 
-/// Playback resolution (VAE FrameBot AI's Full / 1/2 / 1/4 / 1/8 / 1/16).
+/// Playback resolution (VE FrameBot AI's Full / 1/2 / 1/4 / 1/8 / 1/16).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub enum PlaybackRes {
     Full,
@@ -365,7 +365,7 @@ impl Default for MonitorView {
             transparency_grid: false,
             show_transport: true,
             // Optional buttons (Loop, Go to Previous/Next Edit Point) are available from the editor
-            // without altering default layouts, as in VAE FrameBot AI.
+            // without altering default layouts, as in VE FrameBot AI.
             transport_hidden: vec!["playback.loop".into(), "playhead.prevEdit".into(), "playhead.nextEdit".into()],
             multicam: false,
             display: DisplayMode::Composite,
@@ -923,7 +923,7 @@ pub struct SavePresetDraft {
 /// when it opens (`panels::sequence_settings::open`). `tab`: `general`, `color` or `vr`; the
 /// timebase is `fps_num`/`fps_den`; `mix`: `Stereo`, `Mono`, `5.1` or `Adaptive`; `working_space`:
 /// a [`filmcraft_color::WorkingSpace`] id. `scale_motion` is "Scale motion effects proportionally
-/// when changing frame size", on by default as in VAE FrameBot AI.
+/// when changing frame size", on by default as in VE FrameBot AI.
 // Kept for readers not yet migrated: state::SequenceSettingsDraft; remove when they migrate
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -1180,7 +1180,7 @@ pub struct EditCamerasDraft {
 /// The Add Tracks dialog (Sequence ▸ Add Tracks…): for video, audio and audio submix tracks, how
 /// many to add and where (`*_after`: how many tracks of the kind come before the new ones; 0 is
 /// "Before First Track"), and the type of the audio and submix tracks (`standard` / `stereo`,
-/// `5.1`, `adaptive`, `mono`). VAE FrameBot AI's defaults: one video track and one audio track after the
+/// `5.1`, `adaptive`, `mono`). VE FrameBot AI's defaults: one video track and one audio track after the
 /// last ones, no submix track.
 // Kept for readers not yet migrated: state::AddTracksDraft; remove when they migrate
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]

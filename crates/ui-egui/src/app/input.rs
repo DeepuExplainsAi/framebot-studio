@@ -103,7 +103,7 @@ impl FilmcraftApp {
     }
 
     /// Import the files and folders at `paths` that exist (a folder as a bin of its media, each
-    /// sub-folder a bin within it, as in VAE FrameBot AI) and return the items made. A project file
+    /// sub-folder a bin within it, as in VE FrameBot AI) and return the items made. A project file
     /// opens instead, as File ▸ Open would (asking first about unsaved changes, #3843), and makes
     /// no items.
     pub(crate) fn import_paths(&mut self, ctx: &egui::Context, paths: Vec<String>) -> Vec<ItemId> {
@@ -120,7 +120,7 @@ impl FilmcraftApp {
             return Vec::new();
         }
         // A dropped folder becomes a bin named after it, with its sub-folders as bins inside it
-        // (VAE FrameBot AI's behaviour): `mediaBrowser.import` walks it with the Media Browser's depth and
+        // (VE FrameBot AI's behaviour): `mediaBrowser.import` walks it with the Media Browser's depth and
         // folder budgets. Plain files import exactly as before: `imageSequence: false` keeps
         // `file.import`'s single-file behaviour.
         let imported = self.session.execute("mediaBrowser.import", json!({"paths": paths, "bin": bin.0, "imageSequence": false}));

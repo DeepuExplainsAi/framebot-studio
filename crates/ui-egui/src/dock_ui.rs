@@ -244,7 +244,7 @@ impl FilmcraftApp {
     }
 
     /// Clicking the Timeline brings the Program monitor to the front of its tab group, as in
-    /// VAE FrameBot AI, so the frame being edited is on show (#3653). The focus stays on the Timeline.
+    /// VE FrameBot AI, so the frame being edited is on show (#3653). The focus stays on the Timeline.
     /// Only a tab behind another in a docked group: not when Program is floating, closed, already
     /// in front, in a group the user collapsed (minimized, icon-only column or accordion), or in the
     /// Timeline's own group (fronting it would hide the Timeline).

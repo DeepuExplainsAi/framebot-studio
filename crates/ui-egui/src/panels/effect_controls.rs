@@ -423,7 +423,7 @@ fn show_body(app: &mut FilmcraftApp, ui: &mut egui::Ui, rect: Rect, clips: &[(Cl
             for ((clip, item, _), build) in clips.iter().zip(&builds) {
                 rows::handle_events(app, ui, *clip, item, &output, build);
             }
-            // Alt held for the drag: VAE FrameBot AI copies the keys instead of moving them. The
+            // Alt held for the drag: VE FrameBot AI copies the keys instead of moving them. The
             // framework previews the drop as a move; the commit keeps the originals and the
             // copies become the selection. The Copy cursor names the drop while it runs.
             let copy = ui.input(|i| i.modifiers.alt);

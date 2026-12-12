@@ -1238,7 +1238,7 @@ fn route_command(
             filmcraft_engine::find_command(id).map_or(Ok(()), |c| (c.enabled)(&app.session))?;
             return crate::panels::remix::open(app, ctx);
         }
-        // Add Tracks… from the menu opens the dialog (new tracks after the last ones, as VAE FrameBot AI
+        // Add Tracks… from the menu opens the dialog (new tracks after the last ones, as VE FrameBot AI
         // offers); with params it adds the tracks directly.
         "sequence.addTracks" if menu && params.as_object().is_none_or(|m| m.is_empty()) => {
             filmcraft_engine::find_command(id).map_or(Ok(()), |c| (c.enabled)(&app.session))?;
@@ -1339,7 +1339,7 @@ fn route_command(
         return app.file_dialog(ctx, id, &params);
     }
     // Stepping a frame or jumping to an edit point parks the playhead: playback stops, then the
-    // step lands on its frame, as in VAE FrameBot AI (#4655). Left running, the playback clock would
+    // step lands on its frame, as in VE FrameBot AI (#4655). Left running, the playback clock would
     // carry the playhead on from its anchor on the next pass and overwrite the step. Stopping
     // first ends an automation pass where playback actually was, not where the step lands.
     if parks_playhead(id) && app.playback.playing {
@@ -1398,7 +1398,7 @@ fn execute_engine(app: &mut FilmcraftApp, id: &str, params: Value) -> Result<Val
 }
 
 /// Commands that move the playhead a frame or to an edit point: playback stops where they land,
-/// as VAE FrameBot AI's Step and Go to Edit Point keys do (#4655).
+/// as VE FrameBot AI's Step and Go to Edit Point keys do (#4655).
 fn parks_playhead(id: &str) -> bool {
     matches!(
         id,

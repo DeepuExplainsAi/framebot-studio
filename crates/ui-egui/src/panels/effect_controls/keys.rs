@@ -112,7 +112,7 @@ pub(crate) fn prune(app: &mut FilmcraftApp, clips: &[ClipId]) {
 }
 
 /// Applies only the key events reported by this pass. When `copy` (Alt held for the
-/// drag) a commit duplicates the selected keys instead of moving them, as in VAE FrameBot AI's
+/// drag) a commit duplicates the selected keys instead of moving them, as in VE FrameBot AI's
 /// Effect Controls: originals stay, the drop creates copies, one undo step selects the copies.
 pub(crate) fn apply(app: &mut FilmcraftApp, keys: &KeyEvents, refs: &[KeyframeRef], copy: bool) {
     let find = |id: KeyframeId| refs.iter().find(|r| key_id(r) == id).cloned();

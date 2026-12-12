@@ -213,7 +213,7 @@ fn take(shown: &mut HashMap<PeakKey, Peaks>, made_from: &mut HashMap<ItemId, u64
 }
 
 /// Paints the waveform of `it` in the picture of `face`, inside `visible`: the lower part of the clip under the name
-/// band, rectified, one column a point. As in VAE FrameBot AI it shows the clip's Volume. `dynamic` is View ▸ Dynamic Audio
+/// band, rectified, one column a point. As in VE FrameBot AI it shows the clip's Volume. `dynamic` is View ▸ Dynamic Audio
 /// Waveforms: a logarithmic scale (−48 dB to 0, 0 dB full) instead of the linear one.
 pub(super) fn paint(cx: &ContentPainterCx<'_>, face: &ClipFace, visible: Rect, it: &TrackItem, peaks: &Peaks, dynamic: bool) {
     const SAMPLES_PER_PEAK: f64 = 256.0;

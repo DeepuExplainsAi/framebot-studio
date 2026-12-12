@@ -1,4 +1,4 @@
-//! Window ▸ Workspaces, like VAE FrameBot AI: the built-in and the user's own workspaces in one
+//! Window ▸ Workspaces, like VE FrameBot AI: the built-in and the user's own workspaces in one
 //! alphabetical list, then Reset to Saved Layout, Save Changes to this Workspace, Save as New
 //! Workspace… and Edit Workspaces… (rename, delete). Saved layouts live in `workspaces.json` beside the
 //! preferences file. A built-in workspace can be changed and reset but not deleted or renamed;

@@ -1,9 +1,9 @@
-//! Keyboard-only UI commands from VAE FrameBot AI's default keyboard (M3.12): frame maximize / full
+//! Keyboard-only UI commands from VE FrameBot AI's default keyboard (M3.12): frame maximize / full
 //! screen, panel cycling, monitor zoom, track heights, Project panel and Text panel keyboard
 //! navigation, play-to-Out variants. The project-changing keyboard commands are engine commands
 //! (`filmcraft_engine::keyboard`); these only change what the UI shows.
 //!
-//! | Id | VAE FrameBot AI command | Default key (scope) |
+//! | Id | VE FrameBot AI command | Default key (scope) |
 //! |---|---|---|
 //! | `window.maximizeFrame` / `window.maximizeFrameUnderCursor` | Maximize or Restore Active Frame / Frame Under Cursor | Shift+` / ` |
 //! | `window.toggleFullScreen` | Toggle Full Screen (the whole window) | |
@@ -23,7 +23,7 @@
 //! | `textPanel.*` | Text panel transcript: word / line / segment navigation and selection, Delete, Ripple Delete, Show Program Transcript | (Text) |
 //! | `mixer.showHideTracks` / `mixer.meterInputOnly` | Audio Track Mixer: Show/Hide Tracks / Meter Input(s) Only | Cmd+Alt+T / Ctrl+Shift+I (Audio Track Mixer) |
 //! | `graphics.beginTextEditing` | Begin Text Editing for a Graphic Layer | Cmd+Alt+' |
-//! | `help.filmcraftHelp` | Help (VAE FrameBot AI Help…) | F1 |
+//! | `help.filmcraftHelp` | Help (VE FrameBot AI Help…) | F1 |
 //! | `app.quit` | Quit | Cmd+Q |
 
 use filmcraft_project::marked_end;
@@ -426,7 +426,7 @@ fn leave_monitor_fullscreen(app: &mut FilmcraftApp, ctx: &egui::Context, which: 
 }
 
 /// View ▸ Restore Program Monitor: dock the Program Monitor where FrameBot AI shows it at startup.
-/// Like VAE FrameBot AI's command it works from any state: a closed or floating preview comes back, and
+/// Like VE FrameBot AI's command it works from any state: a closed or floating preview comes back, and
 /// one docked elsewhere moves to its startup frame, with the workspace's own split size (in some
 /// workspaces the preview is not merely right of the Source but sits left of the Lumetri Color
 /// column, or shares a nested split with it).
@@ -824,7 +824,7 @@ fn begin_text_editing(app: &mut FilmcraftApp) -> Result<Value, String> {
     let (clip, layer) = (list["clip"].as_u64().unwrap_or(0), pick["layer"].as_u64().unwrap_or(0) as usize);
     let len = pick["text"].as_str().map_or(0, |text| text.chars().count());
     app.session.execute("graphics.selectLayer", json!({"clip": clip, "layers": [layer]})).map_err(|e| e.to_string())?;
-    // like VAE FrameBot AI, the whole text is selected so typing replaces it
+    // like VE FrameBot AI, the whole text is selected so typing replaces it
     crate::panels::graphics::session::start(app, clip, layer, TextSelection::new(0, len));
     app.show_panel(PanelKind::Program);
     Ok(json!({"clip": clip, "layer": layer}))

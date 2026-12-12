@@ -33,7 +33,7 @@ fn options() -> Options {
         o.conflicts = ConflictMode::Steal;
         // Production's preset row offered no summary.
         o.summary = false;
-        o.import_formats = vec![Format::new("filmcraft", "FrameBot AI shortcuts", &["json"]), Format::new("premiere", "VAE FrameBot AI shortcuts", &["kys"])];
+        o.import_formats = vec![Format::new("filmcraft", "FrameBot AI shortcuts", &["json"]), Format::new("premiere", "VE FrameBot AI shortcuts", &["kys"])];
         // An edit in the dialog follows the twin and copy rules of `shortcuts.set` and `shortcuts.clear`.
         o.after_edit = Some(Box::new(filmcraft_engine::shortcuts::follow_twins_after_edit));
     })
@@ -166,7 +166,7 @@ fn show_error(ctx: &egui::Context, text: String) {
 }
 
 /// Imports the picked file as a shortcut set into the open dialog; a cancelled or unavailable pick changes nothing. A
-/// file that is no shortcut set (a VAE FrameBot AI `.kys`, #2489) shows its message in the dialog and changes nothing.
+/// file that is no shortcut set (a VE FrameBot AI `.kys`, #2489) shows its message in the dialog and changes nothing.
 fn import(app: &mut FilmcraftApp, ctx: &egui::Context, picked: Picked) {
     let text = match picked {
         Picked::Paths(paths) => match paths.first() {
