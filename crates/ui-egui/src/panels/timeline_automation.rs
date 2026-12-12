@@ -1,7 +1,7 @@
 //! Track keyframes in the timeline.
 //!
 //! An audio track can show one of its automation lanes (Volume, Panner, Mute, send levels, insert
-//! parameters) instead of clip keyframes: the header's keyframe button picks it (Premiere's
+//! parameters) instead of clip keyframes: the header's keyframe button picks it (VAE FrameBot AI's
 //! "Show Keyframes ▸ Track Keyframes"). The lane is drawn across the whole track as a value line with
 //! keyframes; its edits go through `mixer.setKeyframe` / `mixer.moveKeyframe` / `mixer.deleteKeyframe`.
 //!

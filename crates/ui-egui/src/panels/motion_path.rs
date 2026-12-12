@@ -1,5 +1,5 @@
 //! Motion path: the route a selected clip's Motion > Position takes from its first keyframe to its
-//! last, painted on the Program picture under the canvas controls (Premiere shows the same line).
+//! last, painted on the Program picture under the canvas controls (VAE FrameBot AI shows the same line).
 //! Keyframes are squares with an arrow on each leg for the direction of travel, and the position
 //! at the playhead is a dot.
 //!

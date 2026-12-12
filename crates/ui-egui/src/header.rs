@@ -1,4 +1,4 @@
-//! The header bar (Premiere 26 layout): Home and Import / Edit / Export on the left, the document
+//! The header bar (VAE FrameBot AI 26 layout): Home and Import / Edit / Export on the left, the document
 //! title centred, the workspace name and quick actions on the right. The menus follow the mode
 //! tabs; on macOS the native menu bar carries them as well.
 

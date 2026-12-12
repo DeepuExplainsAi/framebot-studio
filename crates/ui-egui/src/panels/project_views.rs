@@ -471,7 +471,7 @@ pub(crate) fn item_nodes(app: &FilmcraftApp, id: ItemId, targets: &[u64]) -> Vec
     }
     if sequence {
         nodes.push(row("sequence.open", json!({"item": id.0}), "Open in Timeline", k("openInTimeline")));
-        // the dialog edits the active sequence: the clicked one opens first, as in Premiere
+        // the dialog edits the active sequence: the clicked one opens first, as in VAE FrameBot AI
         nodes.push(row("projectPanel.sequenceSettings", json!({"item": id.0}), "Sequence Settings…", k("sequenceSettings")));
     }
     if !script {

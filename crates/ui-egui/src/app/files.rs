@@ -199,7 +199,7 @@ impl FilmcraftApp {
         }
     }
 
-    /// File ▸ Export ▸ EDL…, Final Cut Pro XML… etc. from the menus (#382): ask where to save, then
+    /// File ▸ Export ▸ EDL…, other editors XML… etc. from the menus (#382): ask where to save, then
     /// run the command with that `path` and the rest of `params`.
     fn export_save_dialog(&mut self, ctx: &egui::Context, id: &str, filter: &str, ext: &str, params: &Value) -> Result<Value, String> {
         filmcraft_engine::find_command(id).map_or(Ok(()), |c| (c.enabled)(&self.session))?;

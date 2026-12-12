@@ -140,7 +140,7 @@ impl FilmcraftApp {
         self.applied_prefs = Some(p);
     }
 
-    /// Every sequence has its own Timeline view (zoom, scroll, track heights), as Premiere's
+    /// Every sequence has its own Timeline view (zoom, scroll, track heights), as VAE FrameBot AI's
     /// sequence tabs do. `ui.timeline` holds the active sequence's; the views of all sequences are
     /// in `session.state.timeline_views`, which is saved with the project. Each frame this
     /// - gives `ui.timeline` the view of a sequence that has just become active (a sequence shown

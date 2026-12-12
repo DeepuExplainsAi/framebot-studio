@@ -361,7 +361,7 @@ fn multicam_nodes(app: &FilmcraftApp, label: &str, picked: &[&TrackItem]) -> Nod
 
 /// The cut right-clicked on a track (#219): the clip ending there and the clip starting there,
 /// either missing at the ends of a gap. Its menu offers the edit point's trim types, Apply Default
-/// Transitions and Join Through Edits, like Premiere's edit point menu.
+/// Transitions and Join Through Edits, like VAE FrameBot AI's edit point menu.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct EditPointTarget {
     /// The clip ending at the cut.

@@ -1,4 +1,4 @@
-//! Export mode (header "Export"), laid out like Premiere 26: Destinations and the export queue on
+//! Export mode (header "Export"), laid out like VAE FrameBot AI 26: Destinations and the export queue on
 //! the left; the Media File settings in the middle (File Name, Location, Preset, Format, then the
 //! Video, Audio, Multiplexer, Captions, Effects and Metadata sections); the preview, Range,
 //! Scaling, the Summary with the estimated file size, and Send to Queue / Export on the right.
@@ -179,7 +179,7 @@ fn sync_sequence(app: &mut FilmcraftApp) {
     if app.ui.export.location.is_empty() {
         app.ui.export.location = filmcraft_engine::export_tools::default_export_dir(&app.session).to_string_lossy().to_string();
     }
-    // As Premiere does: a sequence with In/Out marks exports that range unless another is chosen.
+    // As VAE FrameBot AI does: a sequence with In/Out marks exports that range unless another is chosen.
     // Only when the sequence or its marks change, so a Range picked by hand (or `ui.set`) stays.
     let marks = app.session.project.sequence(seq).map(|q| (q.mark_in.map(|t| t.0), q.mark_out.map(|t| t.0))).unwrap_or_default();
     let now = Some((seq.0, marks.0, marks.1));

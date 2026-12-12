@@ -5,7 +5,7 @@ use craft::behavior::geometry::BoxState;
 use craft::behavior::kurbo::Point;
 
 /// The `graphics.set` properties that turn the layer's box `before` into `after`, both in the
-/// units `v.to_screen` maps the layer to, as Premiere Pro edits a graphic layer through its box:
+/// units `v.to_screen` maps the layer to, as VAE FrameBot AI edits a graphic layer through its box:
 ///
 /// - the anchor point moved alone: the anchor and the Position move together, so the layer stays;
 /// - the box moved: the Position follows;

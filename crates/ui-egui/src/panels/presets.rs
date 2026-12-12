@@ -17,7 +17,7 @@ use crate::FilmcraftApp;
 use filmcraft_engine::presets::EffectPreset;
 
 /// One node of the Presets bin: sub-folders and preset indices, built from the `" ▸ "` separator
-/// in preset names (Premiere bin paths arrive that way from `.prfpset` files).
+/// in preset names (VAE FrameBot AI bin paths arrive that way from `.prfpset` files).
 #[derive(Default)]
 struct PresetNode {
     folders: BTreeMap<String, PresetNode>,
