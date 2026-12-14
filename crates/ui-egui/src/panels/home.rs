@@ -59,9 +59,9 @@ fn footer(ui: &mut egui::Ui, wordmark: &'static [u8], wide_id: egui::Id) -> Opti
             let line = Row::new().gap(gap).show(ui, |ui, _| {
                 Picture::svg("FrameBot AI", wordmark).show(ui);
                 Text::new(tl!("Community")).shade(Shade::Muted).show(ui);
-                for (i, (id, label, url)) in crate::links::ALL.iter().take(4).enumerate() {
+                for (i, (id, label, url)) in crate::links::ALL.iter().take(2).enumerate() {
                     let text = if i == 0 { tl!("Open FrameBot AI") } else { crate::i18n::t(label) };
-                    let icon = ["chat", "globe", "globe", "code"][i];
+                    let icon = ["globe", "code"][i];
                     // The Discord call to action filled with the accent, the other links plain text with glyphs.
                     let variant = if i == 0 { Variant::PRIMARY } else { Variant::GHOST };
                     let button = Button::new(text)

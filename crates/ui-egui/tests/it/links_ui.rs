@@ -67,7 +67,7 @@ fn community_links_everywhere() {
     d.ok("engine.execute", json!({"command": "mode.home", "params": {}}));
     d.frames(3);
     let home = d.ids("home.link.");
-    for id in ["home.link.discord", "home.link.website", "home.link.appPage", "home.link.github"] {
+    for id in ["home.link.website", "home.link.reportIssue"] {
         assert!(home.iter().any(|a| a == id), "{id} in {home:?}");
     }
     d.snapshot("home");

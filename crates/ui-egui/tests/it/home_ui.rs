@@ -177,8 +177,8 @@ fn recent_projects_list_their_details_and_open_on_a_click() {
     assert!(tops.windows(2).all(|w| w[0] < w[1]), "the rows follow the list's order: {tops:?}");
     // The community links stand in a footer under the list, never over it.
     let last = d.expect_rect("home.recent.2");
-    let discord = d.expect_rect("home.link.discord");
-    assert!(discord[1] >= last[1] + last[3], "the footer {discord:?} is under the last row {last:?}");
+    let footer = d.expect_rect("home.link.website");
+    assert!(footer[1] >= last[1] + last[3], "the footer {footer:?} is under the last row {last:?}");
     // The columns: the type, the size, the folder, and a missing file said in words. The files' details are read off
     // the UI thread, so they land a few passes after the names.
     let deadline = std::time::Instant::now() + std::time::Duration::from_secs(10);
