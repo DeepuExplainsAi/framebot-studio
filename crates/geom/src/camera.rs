@@ -89,6 +89,7 @@ impl CameraState {
             return None;
         }
         Some(vec2(self.zoom * c.x / c.z + comp_w * 0.5, self.zoom * c.y / c.z + comp_h * 0.5))
+    }
     /// Direction from a shaded point towards the viewer.
     pub fn to_viewer(&self, p: Vec3) -> Vec3 {
         if self.ortho { -self.forward() } else { (self.eye - p).normalize() }
