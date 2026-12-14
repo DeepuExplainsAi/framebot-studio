@@ -47,6 +47,7 @@ const SOURCE_GLYPH_SHARE: f32 = 0.7;
 /// The community footer: the FrameBot AI wordmark, the Discord call to action and the other links on one centred line.
 /// Where the line does not fit at its links' gap it keeps one line at the tight gap rather than wrapping. Returns the
 /// link clicked.
+#[allow(dead_code)]
 fn footer(ui: &mut egui::Ui, wordmark: &'static [u8], wide_id: egui::Id) -> Option<&'static str> {
     let mut clicked = None;
     // The line's width at the links' gap, from the last pass that drew it there.
@@ -274,19 +275,15 @@ pub fn show(app: &mut FilmcraftApp, ui: &mut egui::Ui) {
     // The starting points, in order. Importing files, Bars and Tone and the demo footage are for a project already
     // open: they are on the Import tab, in File ▸ Import and File ▸ New, and dropping files on the window.
     let mut cards = vec![("file.newProject", tl!("New Project"), "new_file"), (OPEN, tl!("Open Project…"), "folder")];
-    if !app.session.prefs.general.hide_demo_project {
-        cards.push((DEMO, tl!("Demo project"), "sequence"));
-    }
     let thumbnails = Thumbnails::<demo_poster::DemoPoster>::in_context(&ctx, "filmcraft.home.demoPoster", ThumbnailOptions::new());
     let poster = demo_poster::PosterSource;
     let mark = super::about::wordmark();
     let svg = if app.ui.dark { mark.dark.unwrap_or(mark.svg) } else { mark.svg };
     let mut card_action = None;
     let mut recent_action = None;
-    let mut link_action = None;
+    let link_action: Option<&'static str> = None;
     // The community links stand in a footer under the page, centred and quieter than the cards: the page scrolls above
     // them, they never cover it, and they come last in Tab order.
-    let wide_id = egui::Id::unique("filmcraft.home.footerWidth");
     // The footer stands on the page's own surround, which the start page paints only behind itself.
     let env = Env::of(ui);
     let look = SurroundLook::of(&env.tokens).shown(env.canvas_pattern);
@@ -294,12 +291,6 @@ pub fn show(app: &mut FilmcraftApp, ui: &mut egui::Ui) {
     Stack::new()
         .fill()
         .gap(Gap::None)
-        .footer(|ui, _| {
-            if let Some(url) = footer(ui, svg, wide_id) {
-                link_action = Some(url);
-            }
-        })
-        .footer_gap(Gap::None)
         .show(ui, |ui, _| {
             // Each section applies only the events in its own pass; a measuring pass does not replay input.
             let _ = StartScreen::new(Bind::given(RecentView::List), Bind::given(RecentSort::Opened), &[])
