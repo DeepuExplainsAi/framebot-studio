@@ -470,6 +470,37 @@ pub fn source_par(project: &Project, item: ItemId) -> Option<(u32, u32)> {
 /// 4:3 pixels covers a 1920 x 1080 square-pixel frame at 100 %, and a square-pixel clip in a 4:3
 /// sequence is narrowed to its display width. Scale to Frame Size fits the display size too.
 pub fn motion_matrix(seq: &Sequence, item: &TrackItem, src: (u32, u32), src_par: Option<(u32, u32)>, mt: Tick) -> Affine {
+    let local = local_motion_matrix(seq, item, src, src_par, mt);
+    match parent_delta(seq, item, item.timeline_at_source_time(mt), 0) {
+        Some(delta) => delta.then_apply(&local),
+        None => local,
+    }
+}
+
+/// How the parent chain of `item` has moved at timeline time `t`, relative to each parent's first
+/// frame: a transform of sequence pixels that [`motion_matrix`] applies after the clip's own Motion.
+/// `None` without a parent (or with a deleted one). A parent's Motion is read at its own time,
+/// held at its first or last frame outside its range.
+fn parent_delta(seq: &Sequence, item: &TrackItem, t: Tick, depth: u32) -> Option<Affine> {
+    if depth >= 8 {
+        return None;
+    }
+    let (_, parent) = seq.find_item(item.parent?)?;
+    // Only the change matters, so the source size does not: it cancels between the two matrices.
+    let size = (seq.settings.width, seq.settings.height);
+    let last = (parent.start + parent.duration - Tick(1)).max(parent.start);
+    let at = t.max(parent.start).min(last);
+    let now = local_motion_matrix(seq, parent, size, None, parent.effect_time_at(at));
+    let rest = local_motion_matrix(seq, parent, size, None, parent.effect_time_at(parent.start));
+    let delta = now.then_apply(&rest.inverse()?);
+    Some(match parent_delta(seq, parent, at, depth + 1) {
+        Some(up) => up.then_apply(&delta),
+        None => delta,
+    })
+}
+
+/// The clip's own Motion, without its parent's.
+fn local_motion_matrix(seq: &Sequence, item: &TrackItem, src: (u32, u32), src_par: Option<(u32, u32)>, mt: Tick) -> Affine {
     let (sw, sh) = (seq.settings.width as f64, seq.settings.height as f64);
     let seq_par = filmcraft_project::sane_par(seq.settings.par);
     let src_par = src_par.map_or(seq_par, filmcraft_project::sane_par);
@@ -924,3 +955,6 @@ mod region_tests;
 #[cfg(test)]
 #[path = "par_tests.rs"]
 mod par_tests;
+
+#[cfg(test)]
+mod parent_tests;

@@ -1,0 +1,27 @@
+name: check
+on:
+  workflow_dispatch:
+  push:
+    branches: [parent-null]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: storytold/craft-fonts
+          ref: b076417b5880bd4154bd22f00695b1d28c6bea83
+          path: craft-fonts
+      - name: Rust
+        run: |
+          rustup toolchain install stable --profile minimal -t wasm32-unknown-unknown
+          rustup default stable
+      - uses: Swatinem/rust-cache@v2
+      - name: wasm check
+        run: CRAFT_FONTS_DIR="$PWD/craft-fonts" cargo check -p filmcraft-web --target wasm32-unknown-unknown
+      - name: render and project tests
+        run: CRAFT_FONTS_DIR="$PWD/craft-fonts" cargo test -p filmcraft-render parent_tests
+      - name: test targets compile
+        run: CRAFT_FONTS_DIR="$PWD/craft-fonts" cargo check --tests -p filmcraft-project -p filmcraft-edit -p filmcraft-interchange -p filmcraft-engine -p filmcraft-ui-egui

@@ -169,6 +169,7 @@ pub fn video_segments(project: &Project, seq_id: ItemId) -> Vec<Segment> {
                 Layer::Item(ti, it) => {
                     h.json(&("item", ti));
                     hash_item(&mut h, project, it, t, TrackKind::Video, 0);
+                    hash_parents(&mut h, project, seq, it, t);
                     absolute |= prints_time(it);
                     clips.push(it.id);
                 }
@@ -183,6 +184,7 @@ pub fn video_segments(project: &Project, seq_id: ItemId) -> Vec<Segment> {
                         match side {
                             Some(it) => {
                                 hash_item(&mut h, project, it, t, TrackKind::Video, 0);
+                                hash_parents(&mut h, project, seq, it, t);
                                 absolute |= prints_time(it);
                                 clips.push(it.id);
                             }
@@ -296,6 +298,16 @@ pub fn audio_segments(project: &Project, seq_id: ItemId) -> Vec<AudioSegment> {
         }
     }
     out
+}
+
+/// A parent's Motion moves its children, so a frame's key covers the clip's parent chain.
+fn hash_parents(h: &mut Fnv128, project: &Project, seq: &Sequence, it: &TrackItem, origin: Tick) {
+    let mut cur = it.parent;
+    for _ in 0..8 {
+        let Some((_, parent)) = cur.and_then(|c| seq.find_item(c)) else { break };
+        hash_item(h, project, parent, origin, TrackKind::Video, 0);
+        cur = parent.parent;
+    }
 }
 
 fn prints_time(it: &TrackItem) -> bool {

@@ -127,6 +127,11 @@ pub struct TrackItem {
     /// ([`GraphicMeta`]). Schema v12.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub graphic: Option<Box<GraphicMeta>>,
+    /// Parent clip: this clip's Motion also follows how the parent's Motion has changed since the
+    /// parent's first frame (position, scale, rotation), so one Null Object can move many clips.
+    /// Applied by `filmcraft_render::motion_matrix`. A parent that no longer exists is ignored.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub parent: Option<ClipId>,
 }
 
 /// Time interpolation for speed-changed clips (Clip ▸ Video Options ▸ Time Interpolation).
@@ -215,6 +220,16 @@ impl TrackItem {
         } else {
             self.source_in + scaled
         }
+    }
+    /// Timeline time at which media time `mt` is shown: the inverse of [`Self::moving_source_time_at`].
+    pub fn timeline_at_source_time(&self, mt: Tick) -> Tick {
+        let speed = self.speed.abs().max(1e-9);
+        let rel = if self.reverse {
+            (self.source_in.0 as f64 + self.duration.0 as f64 * speed - mt.0 as f64 - 1.0) / speed
+        } else {
+            (mt.0 - self.source_in.0) as f64 / speed
+        };
+        self.start + Tick(rel.round() as i64)
     }
     /// Media time consumed by the item (the source out point).
     pub fn source_out(&self) -> Tick {

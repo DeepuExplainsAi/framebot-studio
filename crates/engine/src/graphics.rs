@@ -831,6 +831,90 @@ macro_rules! arrange_cmd {
     };
 }
 
+/// A Null Object: a graphic clip with no layers. It draws nothing; its Motion (position, scale,
+/// rotation) moves the clips parented to it.
+fn new_null(s: &mut Session, p: &Value) -> Result<Value> {
+    let seconds = f64_p(p, "seconds").unwrap_or(5.0).max(0.01);
+    let mut q = p.clone();
+    if let Some(o) = q.as_object_mut() {
+        o.remove("seconds");
+    }
+    let clip = place_video_clip(s, "graphics.newNull", "Null", &q, "New Null Object", Vec::new(), move |pr, (w, h, rate)| {
+        let src = graphic_source(pr, w, h, rate);
+        (src, rate.snap_nearest(Tick::from_seconds_f64(seconds)).max(rate.frame_duration()))
+    })?;
+    Ok(json!({"clip": clip.0}))
+}
+
+/// Whether a clip is a Null Object: a graphic clip with no layers.
+fn is_null(s: &Session, seq: &Sequence, c: ClipId) -> bool {
+    is_graphic(s, seq, c) && seq.find_item(c).is_some_and(|(_, it)| layer_indices(&it.effects).is_empty())
+}
+
+/// The selected clips become children of the one selected Null Object.
+fn parent_to_null(s: &mut Session, _p: &Value) -> Result<Value> {
+    let cmd = "graphics.parentToNull";
+    let seq = s.active_sequence().ok_or(EngineError::NoSequence)?;
+    let nulls: Vec<ClipId> = s.state.selection.iter().copied().filter(|c| is_null(s, seq, *c)).collect();
+    if nulls.len() != 1 {
+        return Err(bad(cmd, "select the clips and exactly one Null Object (Graphics > New Layer > Null Object)"));
+    }
+    let null = nulls[0];
+    let kids: Vec<ClipId> = s.state.selection.iter().copied().filter(|c| *c != null).collect();
+    if kids.is_empty() {
+        return Err(bad(cmd, "select the clips to parent as well as the Null Object"));
+    }
+    set_parents(s, cmd, &kids, Some(null))
+}
+
+fn set_parent(s: &mut Session, p: &Value) -> Result<Value> {
+    let cmd = "graphics.setParent";
+    let parent = match p.get("parent") {
+        None | Some(Value::Null) => None,
+        Some(v) => Some(ClipId(v.as_u64().ok_or_else(|| bad(cmd, "`parent` must be a clip id or null"))?)),
+    };
+    let clips: Vec<ClipId> = match u64_p(p, "clip") {
+        Some(c) => vec![ClipId(c)],
+        None => s.state.selection.clone(),
+    };
+    if clips.is_empty() {
+        return Err(bad(cmd, "select clips or pass `clip`"));
+    }
+    set_parents(s, cmd, &clips, parent)
+}
+
+/// Set (or clear) the parent of `clips` as one undo step. A clip may not become its own ancestor.
+fn set_parents(s: &mut Session, cmd: &str, clips: &[ClipId], parent: Option<ClipId>) -> Result<Value> {
+    let seq = s.active_sequence().ok_or(EngineError::NoSequence)?;
+    for c in clips {
+        if seq.find_item(*c).is_none() {
+            return Err(bad(cmd, format!("no clip {}", c.0)));
+        }
+    }
+    if let Some(pc) = parent {
+        if seq.find_item(pc).is_none() {
+            return Err(bad(cmd, format!("no clip {}", pc.0)));
+        }
+        let mut cur = Some(pc);
+        for _ in 0..64 {
+            let Some(c) = cur else { break };
+            if clips.contains(&c) {
+                return Err(bad(cmd, "a clip cannot be its own parent or ancestor"));
+            }
+            cur = seq.find_item(c).and_then(|(_, it)| it.parent);
+        }
+    }
+    let ids = clips.to_vec();
+    s.edit_sequence(if parent.is_some() { "Set Parent" } else { "Clear Parent" }, move |q, _, _| {
+        for c in &ids {
+            let (_, it) = q.find_item_mut(*c).ok_or(filmcraft_edit::EditError::NoItem(*c))?;
+            it.parent = parent;
+        }
+        Ok(())
+    })?;
+    Ok(json!({"clips": clips.iter().map(|c| c.0).collect::<Vec<_>>(), "parent": parent.map(|c| c.0)}))
+}
+
 fn new_shape_cmd(s: &mut Session, p: &Value, shape: &str) -> Result<Value> {
     let mut q = p.clone();
     q["shape"] = json!(shape);
@@ -849,6 +933,46 @@ fn menu_commands() -> Vec<CommandSpec> {
     const D: &[&str] = &["Graphics", "Distribute"];
     const SEL: &[&str] = &["Graphics", "Select"];
     vec![
+        spec(
+            "graphics.newNull",
+            "Null Object",
+            &["Graphics", "New Layer"],
+            None,
+            r#"{"seconds":f64=5,"time":ticks?,"track":n?}"#,
+            has_seq,
+            new_null,
+        ),
+        spec(
+            "graphics.parentToNull",
+            "Parent to Null Object",
+            &["Graphics", "Parent"],
+            None,
+            r#"{}  (select the clips and one Null Object)"#,
+            has_seq,
+            parent_to_null,
+        ),
+        spec(
+            "graphics.setParent",
+            "Set Parent",
+            &["Graphics", "Parent"],
+            None,
+            r#"{"clip":id? (default: the selected clips),"parent":id|null}"#,
+            has_seq,
+            set_parent,
+        ),
+        spec(
+            "graphics.clearParent",
+            "Clear Parent",
+            &["Graphics", "Parent"],
+            None,
+            r#"{"clip":id? (default: the selected clips)}"#,
+            has_seq,
+            |s, p| {
+                let mut p = if p.is_object() { p.clone() } else { json!({}) };
+                p["parent"] = Value::Null;
+                set_parent(s, &p)
+            },
+        ),
         spec(
             "graphics.newVerticalText",
             "Vertical Text",
