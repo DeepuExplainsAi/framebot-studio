@@ -31,11 +31,8 @@ pub const ISSUES: &str = "https://www.framebotai.com";
 pub const LINED_SCRIPT_HELP: &str = "https://www.framebotai.com";
 
 /// (command id, label, url) for every link, in menu order.
-pub const ALL: [(&str, &str, &str); 5] = [
-    ("help.discord", "FrameBot AI Website…", DISCORD),
+pub const ALL: [(&str, &str, &str); 2] = [
     ("help.website", "FrameBot AI Website", WEBSITE),
-    ("help.appPage", "FrameBot AI website", APP_PAGE),
-    ("help.github", "FrameBot AI home", GITHUB),
     ("help.reportIssue", "Report an Issue…", ISSUES),
 ];
 

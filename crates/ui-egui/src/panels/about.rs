@@ -108,8 +108,6 @@ pub(crate) fn info() -> AboutInfo {
     .community(AboutLink::new(tl!("FrameBot AI Website").to_owned(), links::DISCORD).icon(IconId::new("chat")))
     .links([
         AboutLink::new("framebotai.com", links::WEBSITE).icon(globe()),
-        AboutLink::new(tl!("FrameBot AI on framebotai.com").to_owned(), links::APP_PAGE).icon(globe()),
-        AboutLink::new(tl!("FrameBot AI website").to_owned(), links::GITHUB).icon(code()),
         AboutLink::new(tl!("Report an issue").to_owned(), links::ISSUES).icon(code()),
     ])
     .built_with(tl!("MIT OR Apache-2.0. Fonts: Inter, Noto Serif and JetBrains Mono (SIL OFL 1.1).").to_owned())

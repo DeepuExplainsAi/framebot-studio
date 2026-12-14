@@ -1147,7 +1147,7 @@ pub fn commands() -> Vec<CommandSpec> {
             "Text",
             &["Graphics", "New Layer"],
             Some("Cmd+T"),
-            r#"{"text":str="New Text","position":[x,y]? (point text: its alignment point on the first baseline; with `box`: the box's top-left corner),"box":[w,h]? (paragraph text wrapped in a box this size),"clip":id?,"newClip":bool?,"vertical":bool=false,"size":px=100,"font":str?,"fontStyle":str?,"seconds":f64=5,"track":index?,"time":ticks?}"#,
+            r#"{"text":str="New Text","position":[x,y]? (point text: its alignment point on the first baseline; with `box`: the box's top-left corner),"box":[w,h]? (paragraph text wrapped in a box this size),"align":"left|center|right|justify" (default center when no position or box is given),"clip":id?,"newClip":bool?,"vertical":bool=false,"size":px=100,"font":str?,"fontStyle":str?,"seconds":f64=5,"track":index?,"time":ticks?}"#,
             has_seq,
             |s, p| {
                 let text = str_p(p, "text").unwrap_or("New Text").to_string();
@@ -1165,6 +1165,18 @@ pub fn commands() -> Vec<CommandSpec> {
                     }
                 }
                 layer.params.insert("ligatures".into(), Param::new(ParamValue::Bool(gp.ligatures)));
+                // No position given: the text sits at the frame centre, so it is centred on it too (not hanging off the right edge).
+                let align = match str_p(p, "align").map(str::to_ascii_lowercase).as_deref() {
+                    Some("left") => Some(0),
+                    Some("center" | "centre") => Some(1),
+                    Some("right") => Some(2),
+                    Some("justify") => Some(3),
+                    _ if p.get("position").is_none() && p.get("box").is_none() => Some(1),
+                    _ => None,
+                };
+                if let Some(a) = align {
+                    layer.params.insert("align".into(), Param::new(ParamValue::Choice(a)));
+                }
                 if !gp.default_font.trim().is_empty() {
                     layer.params.insert("font".into(), Param::new(ParamValue::Text(gp.default_font.trim().into())));
                 }

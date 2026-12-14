@@ -2,7 +2,7 @@ name: check
 on:
   workflow_dispatch:
   push:
-    branches: [fbproj]
+    branches: [fbproj, polish]
 jobs:
   check:
     runs-on: ubuntu-latest
