@@ -3340,8 +3340,8 @@
 	VBR, 1 pass	VBR, jeden průchod
 	VBR, 2 pass	VBR, dva průchody
 	CRF (constant quality)	CRF (konstantní kvalita)
-	Vimeo 1080p Full HD	Vimeo 1080p Full HD
-	Vimeo 2160p 4K Ultra HD	Vimeo 2160p 4K Ultra HD
+	Web HQ 1080p Full HD	Web HQ 1080p Full HD
+	Web HQ 2160p 4K Ultra HD	Web HQ 2160p 4K Ultra HD
 	Voice-over Record	Nahrát hlasový komentář
 	Voiceover	Hlasový komentář
 	WAV, stereo 48 kHz 16-bit PCM	WAV, stereo 48 kHz 16bitové PCM
@@ -3354,8 +3354,8 @@
 	Web & Social	Web a sociální sítě
 	Work Area	Pracovní oblast
 	Write Automation	Zapsat automatizaci
-	YouTube 1080p Full HD	YouTube 1080p Full HD
-	YouTube 2160p 4K Ultra HD	YouTube 2160p 4K Ultra HD
+	Web 1080p Full HD	Web 1080p Full HD
+	Web 2160p 4K Ultra HD	Web 2160p 4K Ultra HD
 	Zoom Program Monitor to 100%	Nastavit programový monitor na 100 %
 	Zoom Program Monitor to Fit	Přizpůsobit zobrazení programového monitoru
 	Zoom Source Monitor to 100%	Nastavit zdrojový monitor na 100 %

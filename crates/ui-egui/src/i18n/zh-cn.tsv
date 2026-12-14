@@ -3359,8 +3359,8 @@
 	VBR, 1 pass	VBR，1 遍
 	VBR, 2 pass	VBR，2 遍
 	CRF (constant quality)	CRF（恒定质量）
-	Vimeo 1080p Full HD	Vimeo 1080p 全高清
-	Vimeo 2160p 4K Ultra HD	Vimeo 2160p 4K 超高清
+	Web HQ 1080p Full HD	Web HQ 1080p 全高清
+	Web HQ 2160p 4K Ultra HD	Web HQ 2160p 4K 超高清
 	Voice-over Record	画外音录制
 	Voiceover	画外音
 	WAV, stereo 48 kHz 16-bit PCM	WAV，立体声 48 kHz 16 位 PCM
@@ -3373,8 +3373,8 @@
 	Web & Social	网络与社交
 	Work Area	工作区域
 	Write Automation	写入自动化
-	YouTube 1080p Full HD	YouTube 1080p 全高清
-	YouTube 2160p 4K Ultra HD	YouTube 2160p 4K 超高清
+	Web 1080p Full HD	Web 1080p 全高清
+	Web 2160p 4K Ultra HD	Web 2160p 4K 超高清
 	Zoom Program Monitor to 100%	将节目监视器缩放至 100%
 	Zoom Program Monitor to Fit	将节目监视器缩放至适配
 	Zoom Source Monitor to 100%	将源监视器缩放至 100%

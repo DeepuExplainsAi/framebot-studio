@@ -3352,8 +3352,8 @@
 	VBR, 1 pass	VBR, 1 проход
 	VBR, 2 pass	VBR, 2 прохода
 	CRF (constant quality)	CRF (постоянное качество)
-	Vimeo 1080p Full HD	Vimeo 1080p, Full HD
-	Vimeo 2160p 4K Ultra HD	Vimeo 2160p, 4K Ultra HD
+	Web HQ 1080p Full HD	Web HQ 1080p, Full HD
+	Web HQ 2160p 4K Ultra HD	Web HQ 2160p, 4K Ultra HD
 	Voice-over Record	Запись закадрового голоса
 	Voiceover	Закадровый голос
 	WAV, stereo 48 kHz 16-bit PCM	WAV, стерео, PCM 48 кГц, 16 бит
@@ -3366,8 +3366,8 @@
 	Web & Social	Интернет и соцсети
 	Work Area	Рабочая область
 	Write Automation	Записать автоматизацию
-	YouTube 1080p Full HD	YouTube 1080p, Full HD
-	YouTube 2160p 4K Ultra HD	YouTube 2160p, 4K Ultra HD
+	Web 1080p Full HD	Web 1080p, Full HD
+	Web 2160p 4K Ultra HD	Web 2160p, 4K Ultra HD
 	Zoom Program Monitor to 100%	Масштабировать монитор программы до 100 %
 	Zoom Program Monitor to Fit	Вписать монитор программы в окно
 	Zoom Source Monitor to 100%	Масштабировать монитор источника до 100 %
