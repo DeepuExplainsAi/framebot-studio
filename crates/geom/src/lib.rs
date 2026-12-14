@@ -2,6 +2,7 @@
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
+pub mod camera;
 pub mod d3;
 pub use d3::{Mat4, Vec3, camera_matrix, default_camera_zoom, look_at, orientation_arc_deg, orientation_slerp, vec3};
 
