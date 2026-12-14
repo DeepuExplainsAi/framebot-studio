@@ -810,8 +810,8 @@ fn h264_presets_hit_their_bitrates() {
     let dir = Scratch::new("bitrate");
     for (preset, target_kbps, max_kbps) in [
         ("Match Source – Adaptive High Bitrate", 1920.0 * 1080.0 * (24000.0 / 1001.0) * 0.2 / 1000.0, 1.5),
-        ("YouTube 1080p Full HD", 16_000.0, 20.0 / 16.0),
-        ("Vimeo 1080p Full HD", 18_000.0, 24.0 / 18.0),
+        ("Web 1080p Full HD", 16_000.0, 20.0 / 16.0),
+        ("Web HQ 1080p Full HD", 18_000.0, 24.0 / 18.0),
     ] {
         let path = dir.path(&format!("{}.mp4", filmcraft_export::presets::preset_key(preset)));
         s.execute(
@@ -836,14 +836,14 @@ fn user_presets_persist_with_favourites_import_and_export() {
     // a custom preset from a built-in plus overrides
     s.execute(
         "export.presets.save",
-        json!({"name": "Review 720p", "from": "YouTube 1080p Full HD", "width": 1280, "height": 720, "bitrateKbps": 5000, "description": "client review"}),
+        json!({"name": "Review 720p", "from": "Web 1080p Full HD", "width": 1280, "height": 720, "bitrateKbps": 5000, "description": "client review"}),
     )
     .unwrap();
     let got = s.execute("export.presets.get", json!({"name": "review 720P"})).unwrap();
     assert_eq!(got["builtin"], false);
     assert_eq!(got["settings"]["frameSize"], json!([1280, 720]));
     assert_eq!(got["settings"]["bitrateKbps"], 5000);
-    assert!(s.execute("export.presets.save", json!({"name": "YouTube 1080p Full HD"})).is_err(), "built-in names are reserved");
+    assert!(s.execute("export.presets.save", json!({"name": "Web 1080p Full HD"})).is_err(), "built-in names are reserved");
     assert!(s.execute("export.presets.delete", json!({"name": "Apple ProRes 422 HQ"})).is_err(), "built-ins cannot be deleted");
     // favourites
     s.execute("export.presets.favorite", json!({"name": "Apple ProRes 422 HQ"})).unwrap();
@@ -1178,7 +1178,7 @@ fn ranges_resolve_and_sidecar_captions_are_written() {
     let bare = frames(&mut s, json!({"preset": "Animated GIF 640×360", "startSeconds": 0, "endSeconds": 2}));
     assert_eq!(bare, 30, "start/end times without `range` are a custom range, not the In/Out or whole sequence");
     assert!(s.execute("export.resolve", json!({"startSeconds": 1})).is_err(), "a start without an end is an error");
-    let res = s.execute("export.resolve", json!({"preset": "YouTube 2160p 4K Ultra HD"})).unwrap();
+    let res = s.execute("export.resolve", json!({"preset": "Web 2160p 4K Ultra HD"})).unwrap();
     assert_eq!(res["output"]["width"], 3840);
     assert!(res["summary"]["video"].as_str().unwrap().contains("3840x2160"));
     assert!(res["summary"]["estimated_bytes"].as_u64().unwrap() > 1_000_000);

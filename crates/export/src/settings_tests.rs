@@ -1375,7 +1375,7 @@ fn builtin_presets_are_valid_and_unique() {
 #[test]
 fn short_form_presets_are_vertical_and_loudness_normalized() {
     for (name, kbps, max_kbps) in
-        [("TikTok 1080×1920", 10_000, 12_000), ("Instagram Reels 1080×1920", 8_000, 10_000), ("YouTube Shorts 1080×1920", 12_000, 16_000)]
+        [("Vertical Clip 1080×1920", 10_000, 12_000), ("Vertical Reel 1080×1920", 8_000, 10_000), ("Vertical Short 1080×1920", 12_000, 16_000)]
     {
         let p = presets::find_builtin(name).unwrap_or_else(|| panic!("{name} is a built-in preset"));
         let s = &p.settings;

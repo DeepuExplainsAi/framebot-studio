@@ -47,7 +47,6 @@ static CREDITS: LazyLock<Credits> = LazyLock::new(|| {
         .iter()
         .map(|row| {
             let mut contributor = Contributor::new(row.login)
-                .profile(format!("https://github.com/{}", row.login))
                 .counts(row.prs, row.commits)
                 .lines(row.lines_added, row.lines_deleted)
                 .binary(row.binary_added, row.binary_deleted)

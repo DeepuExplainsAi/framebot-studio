@@ -112,7 +112,7 @@ fn export_mode_settings_and_summary() {
     assert_eq!(st["preset"], filmcraft_engine::export::presets::DEFAULT_PRESET);
     assert!(!st["fileName"].as_str().unwrap().is_empty());
     // a 4K preset shows in the summary
-    d.ok("ui.set", json!({"export": {"preset": "YouTube 2160p 4K Ultra HD"}}));
+    d.ok("ui.set", json!({"export": {"preset": "Web 2160p 4K Ultra HD"}}));
     d.frames(3);
     let sum = d.ok("ui.elements", json!({"prefix": "export.summary.video"}))[0]["label"].as_str().unwrap().to_string();
     let (width, height) = d.app().ui.export.settings.frame_size.unwrap();
@@ -300,7 +300,7 @@ fn export_button_and_quick_export_popup() {
     d.exec("markers.markOut", json!({"seconds": 0.2}));
     d.click("header.quickExport");
     assert!(d.has("quickExport.path"));
-    for id in ["quickExport.path", "quickExport.go", "quickExport.preset.Match Source – Adaptive High Bitrate", "quickExport.preset.YouTube 1080p Full HD"] {
+    for id in ["quickExport.path", "quickExport.go", "quickExport.preset.Match Source – Adaptive High Bitrate", "quickExport.preset.Web 1080p Full HD"] {
         assert!(d.has(id), "{id}");
     }
     d.snapshot("export-quick");
