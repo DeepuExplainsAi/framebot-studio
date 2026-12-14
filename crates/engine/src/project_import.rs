@@ -7,7 +7,7 @@ use serde_json::{Value, json};
 use crate::{EngineError, MediaPool, Result, Services, Session};
 
 pub(crate) fn is_project_file(path: &str) -> bool {
-    std::path::Path::new(path).extension().is_some_and(|ext| ext.eq_ignore_ascii_case("fcproj"))
+    std::path::Path::new(path).extension().is_some_and(|ext| ext.eq_ignore_ascii_case("fbproj") || ext.eq_ignore_ascii_case("fcproj"))
 }
 
 pub(crate) fn read(services: &dyn Services, path: &str) -> Result<filmcraft_format::Loaded> {

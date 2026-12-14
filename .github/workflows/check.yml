@@ -2,7 +2,7 @@ name: check
 on:
   workflow_dispatch:
   push:
-    branches: [parent-null]
+    branches: [fbproj]
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -21,6 +21,8 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - name: wasm check
         run: CRAFT_FONTS_DIR="$PWD/craft-fonts" cargo check -p filmcraft-web --target wasm32-unknown-unknown
+      - name: geom 3D tests
+        run: cargo test -p filmcraft-geom
       - name: render and project tests
         run: CRAFT_FONTS_DIR="$PWD/craft-fonts" cargo test -p filmcraft-render parent_tests
       - name: test targets compile

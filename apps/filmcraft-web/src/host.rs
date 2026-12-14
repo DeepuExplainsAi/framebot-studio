@@ -62,16 +62,17 @@ const APP: &str = "filmcraft";
 
 /// The file name used when an open request carries no usable one: an untitled project — what
 /// a host that never names a file still opens (FrameBot AI's document is its project file).
-const DEFAULT_OPEN_NAME: &str = "Untitled.fcproj";
+const DEFAULT_OPEN_NAME: &str = "Untitled.fbproj";
 
 /// The extension that makes a host's file open like File › Open; anything else imports like a
 /// file dropped on the page.
-const PROJECT_EXT: &str = ".fcproj";
+const PROJECT_EXTS: [&str; 2] = [".fbproj", ".fcproj"];
 
 /// Is this host file a project (open like File › Open) rather than media to import (like a
 /// drop)? The app's own drop rule: the name's extension, case-insensitive.
 pub fn is_project(name: &str) -> bool {
-    name.to_ascii_lowercase().ends_with(PROJECT_EXT)
+    let n = name.to_ascii_lowercase();
+    PROJECT_EXTS.iter().any(|e| n.ends_with(e))
 }
 
 /// The largest `filmcraft:open` payload, refused before any byte is copied. FrameBot AI has no

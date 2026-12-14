@@ -186,8 +186,8 @@ fn save_as(d: &mut Driver) {
     let requests = d.files.requests();
     let request = requests.last().unwrap();
     assert_eq!(request.kind, PickKind::Save);
-    assert_eq!(request.suggested_extension.as_deref(), Some("fcproj"));
-    assert!(request.filters.iter().any(|f| f.extensions.iter().any(|e| e == "fcproj")));
+    assert_eq!(request.suggested_extension.as_deref(), Some("fbproj"));
+    assert!(request.filters.iter().any(|f| f.extensions.iter().any(|e| e == "fbproj")));
     d.answer(Picked::Saved { path: path.clone(), file_type: None });
     assert!(path.is_file());
     assert_eq!(d.app().session.path.as_deref(), Some(s(&path).as_str()));

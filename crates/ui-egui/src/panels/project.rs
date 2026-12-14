@@ -794,7 +794,7 @@ fn show_body(app: &mut FilmcraftApp, ui: &mut egui::Ui, panel: Panel) {
     let prefix = prefix_of(panel);
     // A bin panel's path starts at the project file as the Project panel's does, as production's header reads
     // ("Demo.fcproj / Footage"); its first crumb is the bin the panel opened on, which is as far up as it goes.
-    let mut root_label = format!("{}.fcproj", app.session.project.name);
+    let mut root_label = format!("{}.fbproj", app.session.project.name);
     for name in bin_path(&app.session.project.root, top) {
         root_label.push_str(" / ");
         root_label.push_str(&name);

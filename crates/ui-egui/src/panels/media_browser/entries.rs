@@ -135,7 +135,7 @@ const RESTING_FRACTION: f32 = 0.3;
 /// The files a drag carries out of the browser: not folders, and not FrameBot AI projects (File ▸
 /// Import or Import from the browser brings a project in; a drag does not).
 fn draggable(entries: &[Entry]) -> std::collections::HashSet<String> {
-    let project = |path: &str| std::path::Path::new(path).extension().is_some_and(|ext| ext.eq_ignore_ascii_case("fcproj"));
+    let project = |path: &str| std::path::Path::new(path).extension().is_some_and(|ext| ext.eq_ignore_ascii_case("fbproj") || ext.eq_ignore_ascii_case("fcproj"));
     entries.iter().filter(|entry| !entry.is_dir && !project(&entry.path)).map(|entry| entry.path.clone()).collect()
 }
 

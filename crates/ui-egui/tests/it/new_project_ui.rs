@@ -20,7 +20,7 @@ impl Driver {
     /// The demo project, saved and unchanged, with the window set to open on an empty folder.
     fn demo() -> Self {
         let mut d = Self::with(demo_session());
-        let current = d.file("open/current.fcproj");
+        let current = d.file("open/current.fbproj");
         std::fs::create_dir_all(current.parent().unwrap()).unwrap();
         std::fs::create_dir_all(d.file("new")).unwrap();
         d.exec("file.saveAs", json!({"path": current}));
@@ -138,7 +138,7 @@ fn home_s_card_creates_a_project_that_is_already_saved() {
     assert_eq!(d.field("name"), "Trailer");
     d.key("Enter");
     assert!(!d.window());
-    let file = d.file("new/Trailer.fcproj");
+    let file = d.file("new/Trailer.fbproj");
     assert_eq!((d.project().0, d.app().ui.mode), (Some(file.clone()), Mode::Edit));
     assert!(!d.app().session.is_dirty() && file.exists());
     assert_eq!(d.app().session.project.name, "Trailer");
@@ -148,7 +148,7 @@ fn home_s_card_creates_a_project_that_is_already_saved() {
     d.change();
     d.menu("file.save");
     assert!(!d.app().session.is_dirty());
-    let current = d.file("open/current.fcproj");
+    let current = d.file("open/current.fbproj");
     d.exec("file.open", json!({"path": current}));
     d.exec("file.open", json!({"path": file}));
     assert_eq!(d.app().session.project.name, "Trailer");
@@ -175,21 +175,21 @@ fn the_shortcut_opens_the_window_and_escape_closes_it() {
 fn it_never_replaces_a_file() {
     let mut d = Driver::demo();
     let before = d.project();
-    let taken = d.file("new/Untitled.fcproj");
+    let taken = d.file("new/Untitled.fbproj");
     std::fs::write(&taken, b"keep me").unwrap();
     d.open_window();
     assert_eq!(d.field("name"), "Untitled 2", "the suggestion skips the taken name");
     d.set("name", "Untitled");
     d.create();
-    assert!(d.window() && d.says("“Untitled.fcproj” already exists in this folder"));
+    assert!(d.window() && d.says("“Untitled.fbproj” already exists in this folder"));
     save_snapshot(&mut d, 2, "new-project-taken.png");
     assert_eq!(d.project(), before);
     assert_eq!(std::fs::read(&taken).unwrap(), b"keep me");
     // Another name goes through.
-    d.set("name", "Untitled 3.fcproj");
+    d.set("name", "Untitled 3.fbproj");
     d.create();
     assert!(!d.window());
-    assert_eq!(d.project().0, Some(d.file("new/Untitled 3.fcproj")));
+    assert_eq!(d.project().0, Some(d.file("new/Untitled 3.fbproj")));
 }
 
 #[test]
@@ -197,7 +197,7 @@ fn browse_moves_the_location_and_a_suggested_name_follows() {
     let mut d = Driver::demo();
     let other = d.file("other");
     std::fs::create_dir_all(&other).unwrap();
-    std::fs::write(other.join("Untitled.fcproj"), b"taken").unwrap();
+    std::fs::write(other.join("Untitled.fbproj"), b"taken").unwrap();
     let browse = |d: &mut Driver, to: &Path| {
         d.click("newProject.location.browse");
         d.files.answer_next(Picked::Paths(vec![to.to_owned()])).unwrap();
@@ -214,7 +214,7 @@ fn browse_moves_the_location_and_a_suggested_name_follows() {
     assert_eq!((PathBuf::from(d.field("location")), d.field("name")), (new, "Mine".into()));
     browse(&mut d, &other);
     d.create();
-    assert_eq!(d.project().0, Some(other.join("Mine.fcproj")));
+    assert_eq!(d.project().0, Some(other.join("Mine.fbproj")));
     // The next one starts there.
     d.open_window();
     assert_eq!(PathBuf::from(d.field("location")), other);
@@ -228,7 +228,7 @@ fn what_cannot_be_created_says_why_and_keeps_the_project() {
     let new = d.file("new").to_string_lossy().into_owned();
     d.open_window();
     // No name.
-    for name in ["", "  ", ".fcproj"] {
+    for name in ["", "  ", ".fbproj"] {
         d.set("name", name);
         d.create();
         assert!(d.window() && !d.asks_to_save() && d.says("Enter a project name"), "{name:?}");
@@ -242,7 +242,7 @@ fn what_cannot_be_created_says_why_and_keeps_the_project() {
     d.set("name", "Trailer");
     // No folder.
     let missing = d.file("missing");
-    let file = d.file("open/current.fcproj");
+    let file = d.file("open/current.fbproj");
     for location in ["", missing.to_str().unwrap(), file.to_str().unwrap(), "new"] {
         d.set("location", location);
         d.create();
@@ -276,7 +276,7 @@ fn a_folder_that_cannot_be_written_says_so_and_keeps_the_project() {
     std::fs::set_permissions(&locked, std::fs::Permissions::from_mode(0o755)).unwrap();
     d.set("name", "Trailer 2");
     d.create();
-    assert_eq!(d.project().0, Some(locked.join("Trailer 2.fcproj")));
+    assert_eq!(d.project().0, Some(locked.join("Trailer 2.fbproj")));
 }
 
 #[test]
@@ -301,7 +301,7 @@ fn unsaved_changes_are_asked_about_before_anything_is_created() {
     d.create();
     d.confirm("dontSave");
     assert!(!d.window() && !d.asks_to_save());
-    assert_eq!(d.project().0, Some(d.file("new/First.fcproj")));
+    assert_eq!(d.project().0, Some(d.file("new/First.fbproj")));
     assert!(!d.app().session.is_dirty());
     assert_eq!(std::fs::read(&current).unwrap(), saved, "the file is as it was");
     assert!(!d.app().ui.status.contains("Kept the unsaved changes"), "no word of the copy kept as a precaution");
@@ -315,7 +315,7 @@ fn unsaved_changes_are_asked_about_before_anything_is_created() {
     assert!(d.asks_to_save());
     d.confirm("save");
     assert!(!d.window() && !d.asks_to_save());
-    assert_eq!((d.project().0, d.app().ui.mode), (Some(d.file("new/Second.fcproj")), Mode::Edit));
+    assert_eq!((d.project().0, d.app().ui.mode), (Some(d.file("new/Second.fbproj")), Mode::Edit));
     assert!(has_the_change(&current));
 }
 
@@ -333,12 +333,12 @@ fn a_project_never_saved_is_saved_where_the_user_chooses_first() {
     d.frames(4);
     assert!(d.asks_to_save(), "a cancelled Save dialog keeps the question");
     assert_eq!(d.project(), before);
-    let saved = d.file("open/first.fcproj");
+    let saved = d.file("open/first.fbproj");
     d.confirm("save");
     d.files.answer_next(Picked::Saved { path: saved.clone(), file_type: None }).unwrap();
     d.frames(5);
     assert!(!d.window() && !d.asks_to_save());
-    assert_eq!(d.project().0, Some(d.file("new/Next.fcproj")));
+    assert_eq!(d.project().0, Some(d.file("new/Next.fbproj")));
     assert!(has_the_change(&saved));
 }
 
@@ -351,7 +351,7 @@ fn a_create_that_fails_after_the_question_goes_back_to_the_window() {
     d.set("name", "Trailer");
     d.create();
     // Another app takes the name while the question is up.
-    let file = d.file("new/Trailer.fcproj");
+    let file = d.file("new/Trailer.fbproj");
     std::fs::write(&file, b"keep me").unwrap();
     d.confirm("dontSave");
     assert!(d.window() && !d.asks_to_save() && d.says("already exists"));
@@ -362,7 +362,7 @@ fn a_create_that_fails_after_the_question_goes_back_to_the_window() {
     d.create();
     d.confirm("dontSave");
     assert!(!d.window());
-    assert_eq!(d.project().0, Some(d.file("new/Trailer 2.fcproj")));
+    assert_eq!(d.project().0, Some(d.file("new/Trailer 2.fbproj")));
 }
 
 #[test]
@@ -378,13 +378,13 @@ fn a_question_closed_by_a_script_leaves_the_window_usable() {
     assert!(d.window() && !d.asks_to_save());
     d.create();
     assert!(!d.window());
-    assert_eq!(d.project().0, Some(d.file("new/Trailer.fcproj")));
+    assert_eq!(d.project().0, Some(d.file("new/Trailer.fbproj")));
 }
 
 #[test]
 fn a_script_gets_no_window() {
     let mut d = Driver::demo();
-    let file = d.file("new/Script.fcproj");
+    let file = d.file("new/Script.fbproj");
     for params in [json!({}), json!({"name": "Named"}), json!({"path": file})] {
         let (_, epoch) = d.project();
         d.exec("file.newProject", params.clone());
@@ -414,7 +414,7 @@ fn the_folder_is_remembered_after_a_restart() {
     d.set("location", dir.path().to_str().unwrap());
     d.set("name", "Kept");
     d.create();
-    assert_eq!(d.project().0, Some(dir.path().join("Kept.fcproj")));
+    assert_eq!(d.project().0, Some(dir.path().join("Kept.fbproj")));
     drop(d);
     let mut reopened = session();
     reopened.prefs = filmcraft_engine::autosave::Preferences::load(&prefs);
