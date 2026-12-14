@@ -57,7 +57,11 @@
       const el = document.getElementById("fatal");
       document.getElementById("fatal-msg").textContent = msg.split("\n\nStack:")[0];
       el.classList.add("on");
+      // come back by itself, once a minute at most: the recovery journal then offers the unsaved work
+      try { const k = "fb_auto_reload", t = +sessionStorage.getItem(k) || 0; if (Date.now() - t > 60000) { sessionStorage.setItem(k, String(Date.now())); setTimeout(() => location.reload(), 2500); } } catch {}
     };
+    // a lost GPU context freezes the canvas without a panic: treat it like one
+    document.getElementById("filmcraft_canvas").addEventListener("webglcontextlost", (e) => { e.preventDefault(); if (window.filmcraftLoad.readyMs) window.filmcraftFatal("The graphics context was lost (GPU reset or out of video memory)."); });
     document.getElementById("fatal-reload").onclick = () => location.reload();
     const isFatal = (e) => e instanceof WebAssembly.RuntimeError || /panicked at|unreachable|memory access out of bounds/.test(String(e && e.message || e));
     // only after start-up: a failed start is shown in #loading below
@@ -77,6 +81,8 @@
       window.filmcraftLoad.wasmMs = performance.now() - t0;
       await start("filmcraft_canvas");
       window.filmcraftLoad.readyMs = performance.now() - t0;
+      // ask the browser not to evict this site's storage (saved projects + the crash-recovery journal) under disk pressure
+      try { navigator.storage?.persist?.(); } catch {}
     } catch (e) {
       const text = String(e && e.stack || e);
       window.filmcraftLoad.error = String(e);
