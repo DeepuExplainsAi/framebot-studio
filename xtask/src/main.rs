@@ -277,6 +277,11 @@ fn web(args: &[String]) -> Result<(), String> {
     let profile = if dev { "dev" } else { "release" };
     let mut build = Command::new(env!("CARGO"));
     build.args(["build", "--target", "wasm32-unknown-unknown", "-p", "filmcraft-web", "--profile", profile]);
+    if !dev {
+        // WebAssembly SIMD (every current browser): the pixel loops (colour, scaling, mixing) run several lanes at once.
+        let flags = std::env::var("RUSTFLAGS").unwrap_or_default();
+        build.env("RUSTFLAGS", format!("{flags} -C target-feature=+simd128"));
+    }
     run(&mut build)?;
     let out = Command::new("wasm-bindgen")
         .arg("--version")
@@ -300,7 +305,7 @@ fn web(args: &[String]) -> Result<(), String> {
         // optional: smaller and faster (binaryen); skipped when not installed
         let opt = dist.join("filmcraft_web_opt.wasm");
         run(Command::new("wasm-opt")
-            .args(["-O2", "--enable-bulk-memory", "--enable-nontrapping-float-to-int", "--enable-sign-ext", "--enable-mutable-globals"])
+            .args(["-O3", "--enable-simd", "--enable-bulk-memory", "--enable-nontrapping-float-to-int", "--enable-sign-ext", "--enable-mutable-globals"])
             .arg(&bg)
             .arg("-o")
             .arg(&opt))?;
