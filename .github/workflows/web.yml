@@ -1,6 +1,10 @@
 name: web
 on:
   workflow_dispatch:
+    inputs:
+      names:
+        description: 'keep wasm function names (profiling build)'
+        default: 'false'
   push:
     branches: [main, perf]
 jobs:
@@ -26,7 +30,9 @@ jobs:
       - name: binaryen
         run: sudo apt-get update -qq && sudo apt-get install -y -qq binaryen
       - name: Build
-        run: CRAFT_FONTS_DIR="$PWD/craft-fonts" cargo xtask web
+        run: |
+          if [ "${{ inputs.names }}" = "true" ]; then export FC_KEEP_NAMES=1; fi
+          CRAFT_FONTS_DIR="$PWD/craft-fonts" cargo xtask web
       - uses: actions/upload-artifact@v4
         with:
           name: studio-dist

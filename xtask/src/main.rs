@@ -281,6 +281,10 @@ fn web(args: &[String]) -> Result<(), String> {
         // WebAssembly SIMD (every current browser): the pixel loops (colour, scaling, mixing) run several lanes at once.
         let flags = std::env::var("RUSTFLAGS").unwrap_or_default();
         build.env("RUSTFLAGS", format!("{flags} -C target-feature=+simd128"));
+        // FC_KEEP_NAMES=1: diagnostic build that keeps the wasm `name` section, so a browser CPU profile shows function names.
+        if std::env::var_os("FC_KEEP_NAMES").is_some() {
+            build.env("CARGO_PROFILE_RELEASE_STRIP", "false");
+        }
     }
     run(&mut build)?;
     let out = Command::new("wasm-bindgen")
@@ -306,6 +310,7 @@ fn web(args: &[String]) -> Result<(), String> {
         let opt = dist.join("filmcraft_web_opt.wasm");
         run(Command::new("wasm-opt")
             .args(["-O3", "--enable-simd", "--enable-bulk-memory", "--enable-nontrapping-float-to-int", "--enable-sign-ext", "--enable-mutable-globals"])
+            .args(if std::env::var_os("FC_KEEP_NAMES").is_some() { vec!["-g"] } else { vec![] })
             .arg(&bg)
             .arg("-o")
             .arg(&opt))?;
