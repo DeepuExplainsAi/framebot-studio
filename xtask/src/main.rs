@@ -273,14 +273,27 @@ fn target_dir() -> std::path::PathBuf {
 /// Build the web app into `<target>/web/dist` (see docs/web.md).
 fn web(args: &[String]) -> Result<(), String> {
     let dev = args.iter().any(|a| a == "--dev");
+    // --threads: shared-memory (atomics) build for a cross-origin isolated page. Needs nightly + rust-src (build-std). Output: dist-threads/.
+    let threads = args.iter().any(|a| a == "--threads");
     let serve = args.iter().position(|a| a == "--serve").map(|i| args.get(i + 1).and_then(|p| p.parse::<u16>().ok()).unwrap_or(8765));
     let profile = if dev { "dev" } else { "release" };
     let mut build = Command::new(env!("CARGO"));
     build.args(["build", "--target", "wasm32-unknown-unknown", "-p", "filmcraft-web", "--profile", profile]);
+    if threads {
+        build.args(["-Z", "build-std=std,panic_abort"]);
+    }
     if !dev {
         // WebAssembly SIMD (every current browser): the pixel loops (colour, scaling, mixing) run several lanes at once.
         let flags = std::env::var("RUSTFLAGS").unwrap_or_default();
-        build.env("RUSTFLAGS", format!("{flags} -C target-feature=+simd128"));
+        let atomics = if threads {
+            // https://doc.rust-lang.org/beta/unstable-book/compiler-flags/build-std.html and the wasm-bindgen "raytrace-parallel" example:
+            // shared memory + TLS exports so wasm-bindgen can give every worker its own stack and thread-locals.
+            " -C target-feature=+atomics,+bulk-memory,+mutable-globals -C link-arg=--shared-memory -C link-arg=--max-memory=4294967296 -C link-arg=--import-memory \
+              -C link-arg=--export=__wasm_init_tls -C link-arg=--export=__tls_size -C link-arg=--export=__tls_align -C link-arg=--export=__tls_base"
+        } else {
+            ""
+        };
+        build.env("RUSTFLAGS", format!("{flags} -C target-feature=+simd128{atomics}"));
         // FC_KEEP_NAMES=1: diagnostic build that keeps the wasm `name` section, so a browser CPU profile shows function names.
         if std::env::var_os("FC_KEEP_NAMES").is_some() {
             build.env("CARGO_PROFILE_RELEASE_STRIP", "false");
@@ -300,7 +313,7 @@ fn web(args: &[String]) -> Result<(), String> {
     }
     let dir = if dev { "debug" } else { "release" };
     let wasm = target_dir().join("wasm32-unknown-unknown").join(dir).join("filmcraft_web.wasm");
-    let dist = target_dir().join("web").join("dist");
+    let dist = target_dir().join("web").join(if threads { "dist-threads" } else { "dist" });
     let _ = std::fs::remove_dir_all(&dist);
     std::fs::create_dir_all(&dist).map_err(|e| e.to_string())?;
     run(Command::new("wasm-bindgen").args(["--target", "web", "--no-typescript", "--out-dir"]).arg(&dist).arg(&wasm))?;

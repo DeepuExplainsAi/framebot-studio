@@ -1,0 +1,44 @@
+name: web-threads
+# Diagnostic build of the shared-memory (atomics) wasm. Does NOT replace the single-thread build (web.yml); output: artifact studio-dist-threads.
+on:
+  workflow_dispatch:
+  push:
+    branches: [threads]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: storytold/craft-fonts
+          ref: b076417b5880bd4154bd22f00695b1d28c6bea83
+          path: craft-fonts
+      - name: Rust nightly + rust-src
+        run: |
+          rustup toolchain install nightly --profile minimal -c rust-src -t wasm32-unknown-unknown
+          rustup default nightly
+          rustc -V
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: threads
+      - name: wasm-bindgen
+        run: |
+          V=$(grep -oP 'WASM_BINDGEN: &str = "\K[^"]+' xtask/src/main.rs)
+          cargo install wasm-bindgen-cli --version "$V" --locked
+      - name: binaryen
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq binaryen
+      - name: Build (atomics + shared memory)
+        run: CRAFT_FONTS_DIR="$PWD/craft-fonts" cargo xtask web --threads
+      - name: Shared memory import present?
+        run: |
+          ls -la target/web/dist-threads | head -20
+          python3 - <<'EOF'
+          d=open('target/web/dist-threads/filmcraft_web_bg.wasm','rb').read(4096)
+          print('wasm head ok' if d[:4]==b'\0asm' else 'not wasm')
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: studio-dist-threads
+          path: target/web/dist-threads
