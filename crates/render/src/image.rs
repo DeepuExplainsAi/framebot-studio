@@ -18,10 +18,10 @@ impl Image {
         let (w, h, px) = if len == 0 && (w > 0 || h > 0) {
             (0, 0, Vec::new())
         } else {
-            // `vec![0.0; n]` asks the allocator for zeroed memory (fresh wasm pages are already zero),
-            // where `resize` wrote every float; the reservation first keeps an out-of-memory request an empty image.
-            if Vec::<f32>::new().try_reserve_exact(len).is_ok() {
-                (w, h, vec![0.0; len])
+            let mut px = Vec::new();
+            if px.try_reserve_exact(len).is_ok() {
+                px.resize(len, 0.0);
+                (w, h, px)
             } else {
                 (0, 0, Vec::new())
             }
