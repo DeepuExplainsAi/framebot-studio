@@ -323,6 +323,7 @@ fn web(args: &[String]) -> Result<(), String> {
         let opt = dist.join("filmcraft_web_opt.wasm");
         run(Command::new("wasm-opt")
             .args(["-O3", "--enable-simd", "--enable-bulk-memory", "--enable-nontrapping-float-to-int", "--enable-sign-ext", "--enable-mutable-globals"])
+            .args(if threads { vec!["--enable-threads"] } else { vec![] })
             .args(if std::env::var_os("FC_KEEP_NAMES").is_some() { vec!["-g"] } else { vec![] })
             .arg(&bg)
             .arg("-o")
